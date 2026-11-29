@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f0a24b">
+<title>해율이 음독 책장 · 영어 1분 · 국어 3분</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>📚</text></svg>">
+<style>
+  :root{
+    --cream:#fdf7ee; --card:#fffdf9; --ink:#3a2c22; --muted:#8a7466;
+    --amber:#f59e0b; --amber-deep:#d97706;
+    --line:#f0e2d0;
+    --wood-top:#e0ab6d; --wood-mid:#c08444; --wood-low:#9c6229;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.45;
+    background-image:
+      radial-gradient(900px 420px at 12% -8%, #fff8ea 0, rgba(255,248,234,0) 70%),
+      radial-gradient(700px 380px at 100% 4%, #ffeada 0, rgba(255,234,218,0) 65%);
+    min-height:100vh; overflow-x:hidden;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  }
+  body.lock{overflow:hidden}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+  img{max-width:100%}
+  h1,h2,h3,p{margin:0}
+  [hidden]{display:none !important}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:60;background:rgba(253,247,238,.9);
+    backdrop-filter:saturate(1.15) blur(10px);-webkit-backdrop-filter:saturate(1.15) blur(10px);
+    border-bottom:1px solid rgba(231,205,175,.65)}
+  .topbar-in{max-width:1080px;margin:0 auto;padding:calc(7px + env(safe-area-inset-top)) 14px 7px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .logo{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+    background:linear-gradient(145deg,#ffd9a8,#f7b267);box-shadow:0 2px 6px rgba(196,124,47,.35)}
+  .brand-t{min-width:0}
+  .brand b{display:block;font-size:15px;font-weight:850;letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand small{display:block;font-size:10.5px;font-weight:750;color:#a1856f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-actions{display:flex;gap:6px;flex:0 0 auto}
+  .iconbtn{width:37px;height:37px;border-radius:12px;background:#fff7ec;border:1px solid #f0dfc9;
+    display:grid;place-items:center;font-size:16px;line-height:1}
+  .iconbtn:active{background:#ffeeda}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:13px 13px 0}
+
+  /* ---------- hero / progress ---------- */
+  .hero{position:relative;border-radius:24px;padding:17px 15px 15px;overflow:hidden;
+    background:linear-gradient(155deg,#fff7e9 0%,#ffe9d2 52%,#ffdfc3 100%);
+    border:1px solid #f4d7b4;box-shadow:0 10px 26px rgba(190,130,60,.13)}
+  .hero::after{content:"";position:absolute;right:-45px;top:-55px;width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);pointer-events:none}
+  .hero-top{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .eyebrow{font-size:12px;font-weight:850;color:#b07a3c;letter-spacing:.01em}
+  .hero h1{margin:3px 0 0;font-size:clamp(26px,6.8vw,33px);font-weight:900;letter-spacing:-.035em;
+    display:flex;align-items:baseline;gap:3px;line-height:1.1}
+  .hero h1 small{font-size:15px;font-weight:850;color:#9a7a5c;letter-spacing:0}
+  .h1sub{margin-top:4px;font-size:11.5px;font-weight:750;color:#a5856a}
+  .hero-mini{display:flex;gap:7px}
+  .hm{background:rgba(255,255,255,.78);border:1px solid rgba(238,210,180,.95);border-radius:14px;
+    padding:6px 9px 7px;min-width:72px;max-width:112px}
+  .hm .k{font-size:12px;line-height:1.1}
+  .hm b{display:block;font-size:15px;font-weight:850;letter-spacing:-.02em;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .hm small{display:block;font-size:9.5px;font-weight:750;color:#a1856f;white-space:nowrap}
+
+  .langbars{position:relative;display:grid;gap:8px;margin-top:13px;grid-template-columns:1fr}
+  @media (min-width:640px){ .langbars{grid-template-columns:1fr 1fr} }
+  .lb{background:rgba(255,255,255,.85);border:1px solid #f2ddc5;border-radius:15px;padding:8px 11px 9px}
+  .lb-head{display:flex;align-items:center;gap:5px;font-size:12.5px}
+  .lb-head .flag{font-size:14px;line-height:1}
+  .lb-head b{font-weight:850;letter-spacing:-.01em}
+  .lb-head .cnt{margin-left:auto;font-size:11.5px;font-weight:800;color:#7c6653;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lb-head .cnt b{color:#3f2f22;font-size:13px}
+  .bar{height:8px;border-radius:99px;background:#f2e4d3;margin:6px 0 4px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;width:0;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .lb.en .bar i{background:linear-gradient(90deg,#8fc0ff,#3b82f6)}
+  .lb.ko .bar i{background:linear-gradient(90deg,#ffb08a,#ef4d6a)}
+  .lb-sub{font-size:10.5px;font-weight:750;color:#96806d;line-height:1.35;word-break:keep-all}
+
+  .hero-actions{position:relative;display:flex;gap:8px;margin-top:12px}
+  .hero-actions .btn.primary{flex:1 1 auto}
+
+  .btn{border-radius:13px;padding:11px 15px;font-size:13.5px;font-weight:850;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .12s ease,filter .12s ease;white-space:nowrap;text-align:center}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:linear-gradient(150deg,#ff9a3c,#f0742b);color:#fff;box-shadow:0 6px 16px rgba(224,108,33,.32)}
+  .btn.primary:disabled{filter:grayscale(.45) opacity(.62);box-shadow:none}
+  .btn.ghost{background:rgba(255,255,255,.78);border:1px solid #eed3b6;color:#8a5a2b}
+  .btn.soft{background:#fff7ec;border:1px solid #f0dcc4;color:#7d5325}
+  .btn.danger{background:#fff0f1;border:1px solid #ffd3d9;color:#c92b45}
+  .btn.ok{background:#e9f9ef;border:1px solid #bfeacd;color:#1a7a45}
+  .btn.wide{width:100%}
+  .btn.sm{padding:8px 11px;font-size:12px;border-radius:11px}
+  .btn.mini{padding:8px 10px;font-size:11.5px;border-radius:11px}
+  .btn.link{background:none;border:0;color:#b0703a;text-decoration:underline;padding:3px 0;font-size:11.5px}
+
+  /* ---------- filter tabs ---------- */
+  .tabs{display:flex;gap:5px;margin:13px 0 10px;padding:4px;background:#f7e9d7;
+    border:1px solid #efdcc3;border-radius:15px}
+  .tabs button{flex:1 1 0;min-width:0;border-radius:11px;padding:9px 3px;font-size:12.5px;font-weight:850;
+    color:#8d7360;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+  .tabs button.on{background:#fff;color:#4a3423;box-shadow:0 2px 8px rgba(160,110,60,.16)}
+  .tabs button span{font-size:10px;font-weight:850;background:#efdfc9;color:#8a6f54;border-radius:99px;padding:1px 5px;font-variant-numeric:tabular-nums}
+  .tabs button.on span{background:#ffe6cc;color:#b0651f}
+
+  /* ---------- bookcase ---------- */
+  .case{position:relative;border-radius:22px;padding:13px 7px 12px;
+    background:linear-gradient(180deg,#fbeedd 0%,#f6e4cd 100%);
+    border:1px solid #efd9bd;box-shadow:inset 0 1px 0 #fff, 0 10px 24px rgba(160,110,60,.1);overflow:hidden}
+  .case::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:repeating-linear-gradient(90deg,rgba(150,100,50,.035) 0 2px,transparent 2px 7px)}
+  .shelves{position:relative}
+  .srow{padding:0 5px}
+  .sbooks{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));
+    gap:14px 11px;align-items:end;padding-top:2px}
+  .srow::after{content:"";display:block;height:13px;margin:7px -5px 0;border-radius:3px 3px 5px 5px;
+    background:linear-gradient(180deg,var(--wood-top) 0%,var(--wood-mid) 42%,var(--wood-low) 100%);
+    box-shadow:0 7px 9px -3px rgba(100,60,20,.35), inset 0 1px 0 rgba(255,255,255,.5)}
+  .srow + .srow{margin-top:15px}
+
+  .book{display:block;width:100%;min-width:0;text-align:left}
+  .cover{position:relative;aspect-ratio:3/4;border-radius:5px 10px 10px 5px;overflow:hidden;
+    background:linear-gradient(150deg,#f7d9b4,#e8b98a);
+    box-shadow:0 6px 12px rgba(90,55,20,.28), inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .16s ease, box-shadow .16s ease}
+  .book:active .cover{transform:translateY(2px) scale(.99)}
+  @media (hover:hover){
+    .book:hover .cover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 14px 22px rgba(90,55,20,.3)}
+  }
+  .cover img{width:100%;height:100%;object-fit:cover;display:block;background:#f3e3cf}
+  .cover .noimg{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:#a9743f;opacity:.65}
+  .spine{position:absolute;left:0;top:0;bottom:0;width:12px;pointer-events:none;
+    background:linear-gradient(90deg,rgba(60,35,10,.3),rgba(255,255,255,.16) 55%,rgba(60,35,10,.05))}
+  .sheen{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,.08) 100%)}
+  .readb{position:absolute;top:5px;right:5px;font-size:9px;font-weight:850;color:#fff;line-height:1.3;
+    background:linear-gradient(140deg,#2fbf74,#1a9c5b);border-radius:99px;padding:2px 6px;
+    box-shadow:0 2px 6px rgba(20,110,65,.35);white-space:nowrap}
+  .durpill{position:absolute;left:5px;right:5px;bottom:5px;font-size:9px;font-weight:800;color:#fff;line-height:1.35;
+    background:rgba(45,28,12,.62);border-radius:99px;padding:2px 5px;text-align:center;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .durpill.none{background:rgba(45,28,12,.38)}
+  .cmeta{padding:6px 1px 0}
+  .ctitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:12px;font-weight:850;line-height:1.32;letter-spacing:-.01em;word-break:keep-all;color:#3d2e21}
+  .crow{display:flex;align-items:center;gap:5px;margin-top:3px;flex-wrap:wrap}
+  .langbadge{font-size:9px;font-weight:850;border-radius:99px;padding:1.5px 5px;white-space:nowrap;line-height:1.4}
+  .langbadge.en{background:#e6f0ff;color:#1d5fbf}
+  .langbadge.ko{background:#ffe8ee;color:#c22a4c}
+  .taken{font-size:9px;font-weight:800;color:#8d7360;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  .addtile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    aspect-ratio:3/4;border-radius:7px 11px 11px 7px;border:2px dashed #d8b78c;
+    background:rgba(255,255,255,.5);color:#a0764a;font-weight:850;font-size:10.5px;
+    text-align:center;padding:5px;line-height:1.3}
+  .addtile b{font-size:23px;font-weight:600;line-height:1}
+  .addtile:active{background:rgba(255,255,255,.85)}
+
+  .empty{position:relative;padding:22px 14px 8px;text-align:center;color:#8a6f54}
+  .empty .big{font-size:38px;line-height:1}
+  .empty b{display:block;font-size:14.5px;margin-top:6px;color:#5b4130;font-weight:850}
+  .empty p{margin:4px auto 0;font-size:12px;max-width:300px;word-break:keep-all}
+  .empty .btn{margin-top:10px}
+
+  .case-note{margin:11px 2px 0;font-size:11px;font-weight:700;color:#9a836d;line-height:1.5;word-break:keep-all}
+  .case-note a{color:#b0703a;font-weight:850;text-decoration:underline;cursor:pointer}
+  .warn{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff4e5;border:1px solid #f6d6a8;
+    font-size:11.5px;font-weight:700;color:#8a5a15;line-height:1.5}
+  footer{text-align:center;font-size:11px;color:#a99480;margin:20px 0 4px}
+
+  /* ---------- sheets ---------- */
+  .sheet{position:fixed;inset:0;z-index:900;display:none;align-items:flex-end;justify-content:center;
+    background:rgba(52,32,16,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .sheet.open{display:flex}
+  .sheet-card{width:100%;max-width:600px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:#fffdf9;border-radius:22px 22px 0 0;
+    padding:15px 15px calc(18px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 40px rgba(50,30,10,.25);animation:up .22s ease}
+  .sheet-card.wide{max-width:720px}
+  @keyframes up{from{transform:translateY(26px);opacity:.55}to{transform:none;opacity:1}}
+  @media (min-width:720px){
+    .sheet{align-items:center;padding:22px}
+    .sheet-card{border-radius:22px;max-height:88vh;animation:pop .18s ease}
+    @keyframes pop{from{transform:scale(.97);opacity:.6}to{transform:none;opacity:1}}
+  }
+  #detailSheet{z-index:900}
+  #uploadSheet{z-index:930}
+  #editSheet{z-index:940}
+  #goalSheet{z-index:945}
+  #infoSheet{z-index:950}
+  #recSheet{z-index:960}
+  #confirmSheet{z-index:990}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+  .sheet-head h2{font-size:16.5px;font-weight:900;letter-spacing:-.02em}
+  .x{flex:0 0 auto;width:33px;height:33px;border-radius:11px;background:#f7ecdd;color:#8a6a4a;
+    display:grid;place-items:center;font-size:14px;font-weight:800}
+  .x:active{background:#efdcc4}
+
+  .field{margin-top:12px}
+  .field > label{display:block;font-size:12px;font-weight:850;color:#6f5540;margin-bottom:6px}
+  .field > label .opt{font-size:10px;font-weight:750;color:#a89078;background:#f6ecdf;border-radius:99px;padding:1px 6px;margin-left:4px}
+  .field input[type=text],.field input[type=number]{
+    width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #e9d9c5;background:#fff;
+    font-size:14px;font-weight:650;color:#3d2e21;outline:none}
+  .field input[type=text]:focus,.field input[type=number]:focus{border-color:#f2b071;box-shadow:0 0 0 3px rgba(245,158,11,.13)}
+  .field input[readonly]{background:#faf3e9;color:#7c6653}
+  .hint{margin-top:6px;font-size:11px;font-weight:700;color:#9c8571;line-height:1.5;word-break:keep-all}
+  .hint b{color:#b0703a}
+
+  .seg{display:flex;gap:6px;padding:4px;background:#f7ecdd;border-radius:13px;border:1px solid #efdfcb}
+  .seg button{flex:1 1 0;min-width:0;border-radius:10px;padding:9px 4px;font-size:12.5px;font-weight:850;color:#8d7360;
+    display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+  .seg button small{font-size:10px;font-weight:800;background:#efdfc9;color:#8a6f54;border-radius:99px;padding:1px 5px}
+  .seg button.on{background:#fff;color:#4a3423;box-shadow:0 2px 7px rgba(160,110,60,.16)}
+  .seg button.on small{background:#ffe6cc;color:#b0651f}
+  .seg button:disabled{opacity:.75}
+
+  .pick-row{display:flex;gap:7px;flex-wrap:wrap}
+  .pick-row .btn{flex:1 1 auto}
+  .picked{display:flex;gap:10px;align-items:center;margin-top:9px;padding:9px;border-radius:13px;
+    background:#fff8ee;border:1px solid #f2dfc7}
+  .picked img,.picked .pthumb{flex:0 0 auto;width:54px;height:72px;border-radius:7px;object-fit:cover;background:#f0dfc8;
+    display:grid;place-items:center;font-size:20px;color:#a9743f}
+  .picked .pinfo{flex:1 1 auto;min-width:0}
+  .picked .pname{display:block;font-size:12px;font-weight:850;color:#4a3423;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .picked .pdur{display:block;font-size:11.5px;font-weight:800;color:#8a6a4a;margin-top:2px;font-variant-numeric:tabular-nums}
+  .picked .pdur em{font-style:normal;font-weight:850}
+  .picked .pdur .ok{color:#1a8a55}
+  .picked .pdur .short{color:#c2701c}
+  .picked .pbar{height:5px;border-radius:99px;background:#f1e2d0;margin-top:5px;overflow:hidden}
+  .picked .pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb168,#f08a2c)}
+  .picked .px{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#fff0f1;color:#c92b45;
+    display:grid;place-items:center;font-size:12px;font-weight:800;align-self:flex-start}
+
+  .coverpick{display:flex;gap:11px;align-items:center}
+  .coverprev{flex:0 0 auto;width:58px;height:77px;border-radius:7px;background:#f5e8d6;border:1px dashed #dcc0a0;
+    display:grid;place-items:center;font-size:20px;color:#b58a5d;overflow:hidden}
+  .coverprev img{width:100%;height:100%;object-fit:cover}
+  .coverpick .cpacts{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+
+  .sheet-actions{display:flex;gap:8px;margin-top:16px}
+  .sheet-actions .btn{flex:1 1 auto}
+
+  /* ---------- recorder ---------- */
+  .rectop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+  .rectag{font-size:11.5px;font-weight:850;background:#fff2e0;border:1px solid #f6d9b3;color:#a8601a;
+    border-radius:99px;padding:3px 9px}
+  .rechint{font-size:11px;font-weight:700;color:#9c8571}
+  .recstage{position:relative;border-radius:16px;overflow:hidden;background:#150e08;aspect-ratio:3/4;max-height:52vh}
+  @media (min-width:620px){ .recstage{aspect-ratio:16/9} }
+  .recstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#150e08}
+  #recPreview.mirror{transform:scaleX(-1)}
+  .recmeter{position:absolute;left:9px;bottom:9px;display:flex;align-items:baseline;gap:4px;
+    background:rgba(28,18,10,.66);color:#fff;border-radius:11px;padding:5px 10px;
+    font-variant-numeric:tabular-nums;font-weight:850;font-size:17px;line-height:1.2;pointer-events:none}
+  .recmeter span{font-size:11px;font-weight:750;opacity:.8}
+  .recbadge{position:absolute;right:9px;top:9px;background:rgba(28,18,10,.62);color:#fff;
+    font-size:9.5px;font-weight:850;letter-spacing:.04em;border-radius:99px;padding:3px 8px;pointer-events:none}
+  .recbadge.rec{background:#e0342f}
+  .recbar{height:8px;border-radius:99px;background:#f1e3d2;overflow:hidden;margin-top:10px}
+  .recbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb168,#e8483f);transition:width .12s linear}
+  .recmsg{margin-top:8px;font-size:12px;font-weight:750;color:#8a6a4a;line-height:1.5;word-break:keep-all}
+  .recmsg b{color:#b0703a}
+  .recmsg.err{color:#c2304a}
+  .recacts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .recacts .btn{flex:1 1 120px}
+
+  /* ---------- detail ---------- */
+  .dtop{display:flex;gap:13px;align-items:flex-start}
+  .dcover{flex:0 0 auto;width:96px;aspect-ratio:3/4;border-radius:6px 11px 11px 6px;overflow:hidden;
+    background:#f3e3cf;box-shadow:0 8px 16px rgba(90,55,20,.24);position:relative}
+  .dcover img{width:100%;height:100%;object-fit:cover;display:block}
+  .dinfo{flex:1 1 auto;min-width:0}
+  .dline{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .ddur{font-size:10.5px;font-weight:800;color:#8a6a4a;background:#f8eddd;border-radius:99px;padding:2px 8px}
+  .dtitle{margin-top:5px;font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+  .dmeta{margin-top:4px;font-size:11.5px;font-weight:750;color:#8d7360;line-height:1.5;word-break:keep-all}
+  .dacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+  .dacts .btn{flex:1 1 auto}
+  .playwrap{margin-top:13px}
+  .playwrap video{width:100%;aspect-ratio:16/9;background:#1c1510;border-radius:15px;display:block}
+  .plabel{margin-top:6px;font-size:11.5px;font-weight:800;color:#8a6a4a;font-variant-numeric:tabular-nums;text-align:center}
+  .takeshead{display:flex;align-items:center;justify-content:space-between;margin-top:15px}
+  .takeshead b{font-size:13px;font-weight:850;color:#5b4130}
+  .takeshead span{font-size:11px;font-weight:750;color:#9c8571}
+  .take{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 10px;border-radius:13px;
+    background:#fffaf3;border:1px solid #f2e2cd;margin-top:7px}
+  .take.on{background:#fff4e3;border-color:#f2c995;box-shadow:0 0 0 2px rgba(245,158,11,.14)}
+  .tno{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:#f6e3cb;color:#8a5a2b;
+    display:grid;place-items:center;font-size:11px;font-weight:850;font-variant-numeric:tabular-nums}
+  .tinfo{flex:1 1 auto;min-width:0}
+  .tinfo b{display:block;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tinfo small{display:block;font-size:10.5px;color:#8d7360;font-weight:750;font-variant-numeric:tabular-nums}
+  .tbar{height:4px;border-radius:99px;background:#f1e2d0;margin-top:4px;overflow:hidden;max-width:170px}
+  .tbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8fc0ff,#4a90e2)}
+  .playic{flex:0 0 auto;font-size:13px;color:#b0703a;font-weight:850}
+  .tdel{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:#fff0f1;color:#c92b45;
+    font-size:11px;font-weight:800;display:grid;place-items:center}
+  .tempty{margin-top:9px;padding:14px;border-radius:13px;background:#fff8ee;border:1px dashed #e6cdae;
+    text-align:center;font-size:12px;font-weight:750;color:#96795d;line-height:1.5}
+
+  /* ---------- goals / info ---------- */
+  .goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .goal-grid label{display:block;font-size:11.5px;font-weight:850;color:#6f5540}
+  .goal-grid label span{display:block;margin-bottom:5px}
+  .goal-grid input{margin-top:5px;width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid #e9d9c5;
+    background:#fff;font-size:16px;font-weight:800;color:#3d2e21;outline:none;font-variant-numeric:tabular-nums}
+  .goal-grid input:focus{border-color:#f2b071;box-shadow:0 0 0 3px rgba(245,158,11,.13)}
+  .info-list{margin:0;padding-left:0;list-style:none}
+  .info-list li{position:relative;padding-left:17px;margin-top:9px;font-size:12px;font-weight:700;
+    color:#7c6653;line-height:1.55;word-break:keep-all}
+  .info-list li::before{content:"•";position:absolute;left:4px;top:0;color:#d9a765;font-weight:900}
+  .info-list b{color:#4a3423}
+  .usage{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fdf3e5;border:1px solid #f2dfc7;
+    font-size:11.5px;font-weight:750;color:#8a6a4a}
+  .usage b{color:#5b4130}
+  .clist{font-size:12px;font-weight:750;color:#6f5540;line-height:1.6;margin-top:6px}
+  .clist b{color:#b0703a}
+
+  /* ---------- toast ---------- */
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    z-index:1000;background:rgba(48,32,18,.93);color:#fff;font-size:12.5px;font-weight:800;
+    padding:10px 15px;border-radius:999px;max-width:88vw;text-align:center;opacity:0;
+    transition:opacity .2s ease,transform .2s ease;pointer-events:none;line-height:1.4}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="logo">📚</div>
+      <div class="brand-t">
+        <b>해율이 음독 책장</b>
+        <small>영어책 1분 · 국어책 3분</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="iconbtn" id="btnGoal" type="button" aria-label="목표 권수 설정" title="목표 권수">🎯</button>
+      <button class="iconbtn" id="btnInfo" type="button" aria-label="저장 안내" title="저장 안내">ℹ️</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-label="독서 현황">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">오늘도 한 권, 소리 내어 읽어 볼까요?</div>
+        <h1>읽은 책 <span id="statBooks">0</span><small>권</small></h1>
+        <div class="h1sub" id="statShelf">책장 0권</div>
+      </div>
+      <div class="hero-mini">
+        <div class="hm">
+          <span class="k">🎬</span>
+          <b id="statVideos">0</b>
+          <small>음독 영상</small>
+        </div>
+        <div class="hm">
+          <span class="k">⏱</span>
+          <b id="statTime">0분</b>
+          <small>누적 음독</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="langbars">
+      <div class="lb en">
+        <div class="lb-head">
+          <span class="flag">🇺🇸</span><b>영어책</b>
+          <span class="cnt"><b id="read-en">0</b>/<span id="goal-en">30</span>권</span>
+        </div>
+        <div class="bar"><i id="bar-en"></i></div>
+        <div class="lb-sub" id="sub-en">🎬 0편 · 기준 1:00</div>
+      </div>
+      <div class="lb ko">
+        <div class="lb-head">
+          <span class="flag">🇰🇷</span><b>국어책</b>
+          <span class="cnt"><b id="read-ko">0</b>/<span id="goal-ko">30</span>권</span>
+        </div>
+        <div class="bar"><i id="bar-ko"></i></div>
+        <div class="lb-sub" id="sub-ko">🎬 0편 · 기준 3:00</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn primary" id="btnAdd" type="button">＋ 음독 영상 올리기</button>
+      <button class="btn ghost" id="btnGoal2" type="button">목표 수정</button>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="언어 필터">
+    <button type="button" data-f="all" class="on" role="tab">전체 <span id="cnt-all">0</span></button>
+    <button type="button" data-f="en" role="tab">🇺🇸 영어책 <span id="cnt-en">0</span></button>
+    <button type="button" data-f="ko" role="tab">🇰🇷 국어책 <span id="cnt-ko">0</span></button>
+  </div>
+
+  <div id="storeWarn" class="warn" hidden>⚠️ 이 브라우저에서는 저장 공간(IndexedDB)을 쓸 수 없어요. 시크릿 모드가 아닌지 확인해 주세요.</div>
+
+  <section class="case" id="case" aria-label="전면 책장">
+    <div class="empty" id="empty" hidden>
+      <div class="big">🧸</div>
+      <b>아직 책장이 비어 있어요</b>
+      <p>해율이의 음독 영상을 올리면 영상 첫 화면이 표지가 되어 책장에 딱 서요.</p>
+      <button class="btn soft sm" id="btnEmptyAdd" type="button">＋ 첫 음독 영상 올리기</button>
+    </div>
+    <div class="shelves" id="shelves"></div>
+  </section>
+
+  <p class="case-note">⏱ 영어책은 1분, 국어책은 3분이 기준이에요. 표지·영상은 이 기기에만 저장되고 기기끼리 저절로 맞춰지지 않아요. <a id="noteInfo" role="button" tabindex="0">저장 안내</a></p>
+
+  <footer>Pickle이 해율이를 위해 만든 음독 책장이에요 🥒</footer>
+</main>
+
+<!-- ============ 업로드 시트 ============ -->
+<div class="sheet" id="uploadSheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="upTitle">
+    <div class="sheet-head">
+      <h2 id="upTitle">음독 책 올리기</h2>
+      <button class="x" type="button" data-close="uploadSheet" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="field" id="upBookField">
+      <label for="upName">책 제목</label>
+      <input id="upName" type="text" placeholder="예: What Is Red? / 무지개 물고기" maxlength="60" autocomplete="off" enterkeyhint="done">
+    </div>
+
+    <div class="field" id="upLangField">
+      <label>구분</label>
+      <div class="seg" id="upLang">
+        <button type="button" data-lang="en" class="on">🇺🇸 영어책 <small>1분</small></button>
+        <button type="button" data-lang="ko">🇰🇷 국어책 <small>3분</small></button>
+      </div>
+      <p class="hint" id="upLangHint">영어책은 <b>1분</b> 동안 소리 내어 읽는 게 기준이에요. (짧아도·길어도 괜찮아요)</p>
+    </div>
+
+    <div class="field">
+      <label>음독 영상</label>
+      <div class="picker">
+        <div class="pick-row">
+          <button class="btn soft" id="btnPickFile" type="button">🎬 영상 파일 고르기</button>
+          <button class="btn soft" id="btnRecord" type="button">🎥 바로 녹화 (1분)</button>
+        </div>
+        <div class="picked" id="upPicked" hidden>
+          <div class="pthumb" id="upPickedThumb">🎬</div>
+          <div class="pinfo">
+            <span class="pname" id="upPickedName">video.mp4</span>
+            <span class="pdur" id="upPickedDur">0:00 / 1:00</span>
+            <div class="pbar"><i id="upPickedBar" style="width:0%"></i></div>
+          </div>
+          <button class="px" id="upPickedX" type="button" aria-label="영상 빼기">✕</button>
+        </div>
+        <p class="hint">MP4 · MOV · WebM 모두 돼요. 표지를 안 올리면 <b>영상 첫 화면</b>이 표지가 돼요.</p>
+      </div>
+      <input type="file" id="fileVideo" accept="video/*" hidden>
+    </div>
+
+    <div class="field">
+      <label for="btnPickCover">표지 사진 <span class="opt">선택</span></label>
+      <div class="coverpick">
+        <div class="coverprev" id="coverPrev">🖼</div>
+        <div class="cpacts">
+          <button class="btn soft sm" id="btnPickCover" type="button">표지 사진 고르기</button>
+          <button class="btn link" id="btnClearCover" type="button" hidden>표지 빼고 영상 첫 화면 쓰기</button>
+          <p class="hint" style="margin:0">책 표지를 찍어 두면 책장이 더 예뻐져요.</p>
+        </div>
+      </div>
+      <input type="file" id="fileCover" accept="image/*" hidden>
+    </div>
+
+    <div class="field">
+      <label for="upMemo">메모 <span class="opt">선택</span></label>
+      <input id="upMemo" type="text" placeholder="예: 오늘 처음 끝까지 읽었어요!" maxlength="80">
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn primary wide" id="btnSave" type="button">책장에 올리기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 녹화 시트 ============ -->
+<div class="sheet" id="recSheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="recHead">
+    <div class="sheet-head">
+      <h2 id="recHead">바로 녹화하기</h2>
+      <button class="x" type="button" data-close="recSheet" aria-label="닫기">✕</button>
+    </div>
+    <div class="rectop">
+      <span class="rectag" id="recTag">🇺🇸 영어책 · 기준 1:00</span>
+      <span class="rechint" id="recHint">1분을 채우면 자동으로 멈춰요</span>
+    </div>
+    <div class="recstage">
+      <video id="recPreview" class="mirror" muted playsinline autoplay></video>
+      <video id="recResult" playsinline controls hidden></video>
+      <div class="recmeter" id="recMeter"><b id="recElapsed">0:00</b><span>/</span><span id="recTargetTxt">1:00</span></div>
+      <div class="recbadge" id="recBadge">READY</div>
+    </div>
+    <div class="recbar"><i id="recBar"></i></div>
+    <p class="recmsg" id="recMsg">카메라와 마이크를 준비하고 있어요…</p>
+    <div class="recacts">
+      <button class="btn primary" id="recStartBtn" type="button" disabled>● 녹화 시작</button>
+      <button class="btn danger" id="recStopBtn" type="button" hidden>■ 그만 찍기</button>
+      <button class="btn soft" id="recAgainBtn" type="button" hidden>↺ 다시 찍기</button>
+      <button class="btn primary" id="recUseBtn" type="button" hidden>이 영상 쓰기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 책 상세 시트 ============ -->
+<div class="sheet" id="detailSheet" aria-hidden="true">
+  <div class="sheet-card wide" role="dialog" aria-modal="true" aria-labelledby="dHead">
+    <div class="sheet-head">
+      <h2 id="dHead">음독 노트</h2>
+      <button class="x" type="button" data-close="detailSheet" aria-label="닫기">✕</button>
+    </div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<!-- ============ 수정 시트 ============ -->
+<div class="sheet" id="editSheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="edHead">
+    <div class="sheet-head">
+      <h2 id="edHead">책 정보 수정</h2>
+      <button class="x" type="button" data-close="editSheet" aria-label="닫기">✕</button>
+    </div>
+    <div class="field">
+      <label for="edName">책 제목</label>
+      <input id="edName" type="text" maxlength="60" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="edMemo">메모 <span class="opt">선택</span></label>
+      <input id="edMemo" type="text" maxlength="80" placeholder="예: 이번엔 혼자 읽었어요">
+    </div>
+    <div class="field">
+      <label>표지 사진</label>
+      <div class="coverpick">
+        <div class="coverprev" id="edCoverPrev">🖼</div>
+        <div class="cpacts">
+          <button class="btn soft sm" id="edPickCover" type="button">표지 사진 바꾸기</button>
+          <button class="btn link" id="edAutoCover" type="button">영상 첫 화면으로 되돌리기</button>
+        </div>
+      </div>
+      <input type="file" id="edFileCover" accept="image/*" hidden>
+    </div>
+    <p class="hint" id="edHint"></p>
+    <div class="sheet-actions">
+      <button class="btn primary wide" id="edSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 목표 시트 ============ -->
+<div class="sheet" id="goalSheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="goalHead">
+    <div class="sheet-head">
+      <h2 id="goalHead">목표 권수</h2>
+      <button class="x" type="button" data-close="goalSheet" aria-label="닫기">✕</button>
+    </div>
+    <p class="hint">1년 동안 읽고 싶은 권수예요. 언제든 바꿀 수 있어요.</p>
+    <div class="goal-grid">
+      <label for="goalEn"><span>🇺🇸 영어책</span><input id="goalEn" type="number" min="1" max="999" inputmode="numeric"></label>
+      <label for="goalKo"><span>🇰🇷 국어책</span><input id="goalKo" type="number" min="1" max="999" inputmode="numeric"></label>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn primary" id="btnSaveGoals" type="button">저장</button>
+      <button class="btn soft" type="button" data-close="goalSheet">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 저장 안내 시트 ============ -->
+<div class="sheet" id="infoSheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="infoHead">
+    <div class="sheet-head">
+      <h2 id="infoHead">저장 · 기준 안내</h2>
+      <button class="x" type="button" data-close="infoSheet" aria-label="닫기">✕</button>
+    </div>
+    <ul class="info-list">
+      <li><b>영상과 표지는 이 기기 브라우저 안(IndexedDB)</b>에만 저장돼요. 새로고침하거나 앱을 껐다 켜도 그대로 남아요.</li>
+      <li><b>폰과 패드 사이에 자동으로 옮겨지지 않아요.</b> 영상을 올린 그 기기·그 브라우저에서 열어 주세요.</li>
+      <li>저장 공간은 기기 브라우저가 허용한 만큼이에요. 공간이 부족하면 오래된 항목이 지워질 수 있어요.</li>
+      <li>기준 길이: <b>영어책 1분 · 국어책 3분</b>. 영상이 조금 짧거나 길어도 그대로 올릴 수 있고, 카드에는 <b>실제 길이 / 기준</b>이 함께 표시돼요.</li>
+      <li>삭제한 책·영상은 되돌릴 수 없어요.</li>
+    </ul>
+    <div class="usage" id="usageTxt">이 기기 저장 사용량 확인 중…</div>
+    <div class="sheet-actions">
+      <button class="btn soft wide" type="button" data-close="infoSheet">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 확인 시트 ============ -->
+<div class="sheet" id="confirmSheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="cfHead">
+    <div class="sheet-head">
+      <h2 id="cfHead">확인</h2>
+      <button class="x" type="button" data-close="confirmSheet" aria-label="닫기">✕</button>
+    </div>
+    <p class="clist" id="cfMsg">정말 지울까요?</p>
+    <div class="sheet-actions">
+      <button class="btn danger" id="cfOk" type="button">지우기</button>
+      <button class="btn soft" type="button" data-close="confirmSheet">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= constants & helpers ================= */
+  var DB_NAME = 'haeyuli-reading-videos', DB_VER = 1;
+  var TARGET = { en: 60, ko: 180 };           // 영어책 1분, 국어책 3분
+  var LANG_LABEL = { en: '🇺🇸 영어책', ko: '🇰🇷 국어책' };
+
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+  function uid(){ return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+
+  function fmtDur(sec){
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' + s : s);
+  }
+  function fmtLong(sec){
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    if (h > 0) return h + '시간 ' + m + '분';
+    if (m > 0) return m + '분' + (s ? ' ' + s + '초' : '');
+    return s + '초';
+  }
+  function fmtSize(bytes){
+    bytes = Number(bytes) || 0;
+    if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + 'MB';
+    if (bytes >= 1024) return Math.round(bytes / 1024) + 'KB';
+    return bytes + 'B';
+  }
+  function fmtDate(ts){
+    try {
+      var d = new Date(ts || Date.now());
+      return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+    } catch(e){ return ''; }
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2400);
+  }
+
+  /* ================= IndexedDB ================= */
+  var dbp = null;
+  function db(){
+    if (!dbp) {
+      dbp = new Promise(function(res, rej){
+        var r;
+        try { r = indexedDB.open(DB_NAME, DB_VER); } catch(e){ rej(e); return; }
+        r.onupgradeneeded = function(){
+          var d = r.result;
+          if (!d.objectStoreNames.contains('books')) d.createObjectStore('books', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('videos')) {
+            var s = d.createObjectStore('videos', { keyPath: 'id' });
+            s.createIndex('bookId', 'bookId', { unique: false });
+          }
+          if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', { keyPath: 'k' });
+        };
+        r.onsuccess = function(){ res(r.result); };
+        r.onerror = function(){ rej(r.error); };
+        r.onblocked = function(){ rej(new Error('blocked')); };
+      });
+    }
+    return dbp;
+  }
+  function store(name, mode){
+    return db().then(function(d){ return d.transaction(name, mode).objectStore(name); });
+  }
+  function reqP(req){
+    return new Promise(function(res, rej){
+      req.onsuccess = function(){ res(req.result); };
+      req.onerror = function(){ rej(req.error); };
+    });
+  }
+  function dbAll(name){ return store(name, 'readonly').then(function(s){ return reqP(s.getAll()); }).then(function(v){ return v || []; }); }
+  function dbGet(name, key){ return store(name, 'readonly').then(function(s){ return reqP(s.get(key)); }); }
+  function dbPut(name, val){ return store(name, 'readwrite').then(function(s){ return reqP(s.put(val)); }); }
+  function dbDel(name, key){ return store(name, 'readwrite').then(function(s){ return reqP(s.delete(key)); }); }
+
+  /* ================= app state ================= */
+  var state = {
+    books: [],
+    videos: [],
+    goals: { en: 30, ko: 30 },
+    filter: 'all',
+    loaded: false
+  };
+  var detailId = null, detailURL = null;
+  var openSheetCount = 0;
+
+  /* ================= video probing ================= */
+  function waitEvent(el, ev, ms){
+    return new Promise(function(res, rej){
+      var done = false;
+      function ok(){ if (done) return; done = true; cleanup(); res(); }
+      function bad(){ if (done) return; done = true; cleanup(); rej(new Error('media')); }
+      function cleanup(){
+        clearTimeout(t);
+        el.removeEventListener(ev, ok);
+        el.removeEventListener('error', bad);
+      }
+      var t = setTimeout(function(){ if (done) return; done = true; cleanup(); rej(new Error('timeout')); }, ms);
+      el.addEventListener(ev, ok);
+      el.addEventListener('error', bad);
+    });
+  }
+
+  function snapshot(video){
+    try {
+      if (!video.videoWidth || !video.videoHeight) return null;
+      var maxW = 560;
+      var w = Math.min(maxW, video.videoWidth);
+      var h = Math.round(video.videoHeight * w / video.videoWidth);
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      var ctx = c.getContext('2d');
+      ctx.drawImage(video, 0, 0, w, h);
+      var score = 60;
+      try {
+        var d = ctx.getImageData(0, 0, w, h).data, sum = 0, n = 0;
+        for (var i = 0; i < d.length; i += 4 * 101) {
+          sum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          n++;
+        }
+        if (n) score = sum / n;
+      } catch(e){}
+      return { dataUrl: c.toDataURL('image/jpeg', 0.84), score: score };
+    } catch(e){ return null; }
+  }
+
+  function probeVideo(blob){
+    return new Promise(function(resolve){
+      var url;
+      try { url = URL.createObjectURL(blob); } catch(e){ resolve({ duration: 0, thumb: null }); return; }
+      var v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      var finished = false;
+      function finish(out){
+        if (finished) return;
+        finished = true;
+        try { v.removeAttribute('src'); v.load(); } catch(e){}
+        try { URL.revokeObjectURL(url); } catch(e){}
+        resolve(out);
+      }
+      (function run(){
+        var dur = 0, thumb = null;
+        var chain = Promise.resolve();
+        if (v.readyState < 1) {
+          v.src = url;
+          chain = chain.then(function(){ return waitEvent(v, 'loadedmetadata', 8000); });
+        } else {
+          v.src = url;
+        }
+        chain.then(function(){
+          dur = (isFinite(v.duration) && v.duration > 0) ? v.duration : 0;
+          if (!dur) {
+            // MediaRecorder WebM sometimes reports Infinity; seek far to force a duration.
+            return new Promise(function(res){
+              var to = setTimeout(res, 3500);
+              function done(){ clearTimeout(to); v.removeEventListener('seeked', done); res(); }
+              v.addEventListener('seeked', done);
+              try { v.currentTime = 1e7; } catch(e){ clearTimeout(to); res(); }
+            }).then(function(){
+              if (!(isFinite(v.duration) && v.duration > 0)) {
+                dur = v.currentTime > 0 ? v.currentTime : 0;
+              } else {
+                dur = v.duration;
+              }
+              if (!isFinite(dur) || dur > 86400) dur = 0;
+            });
+          }
+        }).then(function(){
+          var times = [0.08, 0.7, 1.6];
+          if (dur) times.push(dur * 0.35, dur * 0.62);
+          var best = -1;
+          var seq = Promise.resolve();
+          times.forEach(function(t){
+            seq = seq.then(function(){
+              if (best > 55) return;
+              if (dur && t >= dur) return;
+              return new Promise(function(res){
+                var to = setTimeout(res, 2200);
+                function done(){ clearTimeout(to); v.removeEventListener('seeked', done); res(); }
+                v.addEventListener('seeked', done);
+                try { v.currentTime = t; } catch(e){ clearTimeout(to); res(); }
+                if (Math.abs(v.currentTime - t) < 0.01 && v.readyState >= 2) {
+                  clearTimeout(to); v.removeEventListener('seeked', done); res();
+                }
+              }).then(function(){
+                var s = snapshot(v);
+                if (s && s.score > best) { best = s.score; thumb = s.dataUrl; }
+              });
+            });
+          });
+          return seq;
+        }).then(function(){
+          finish({ duration: dur, thumb: thumb });
+        }).catch(function(){
+          finish({ duration: dur, thumb: thumb });
+        });
+      })();
+    });
+  }
+
+  function fileToCover(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var maxW = 700, maxH = 933;
+          var w = img.naturalWidth || 600, h = img.naturalHeight || 800;
+          var r = Math.min(maxW / w, maxH / h, 1);
+          w = Math.max(1, Math.round(w * r)); h = Math.max(1, Math.round(h * r));
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          var out = c.toDataURL('image/jpeg', 0.86);
+          URL.revokeObjectURL(url);
+          resolve(out);
+        } catch(e){
+          URL.revokeObjectURL(url);
+          reject(e);
+        }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('image')); };
+      img.src = url;
+    });
+  }
+
+  /* ================= data load ================= */
+  function load(){
+    return Promise.all([dbAll('books'), dbAll('videos'), dbGet('meta', 'goals')]).then(function(r){
+      state.books = r[0];
+      state.videos = r[1];
+      var g = r[2];
+      if (g && g.v) {
+        state.goals = { en: clamp(parseInt(g.v.en, 10) || 30, 1, 999), ko: clamp(parseInt(g.v.ko, 10) || 30, 1, 999) };
+      }
+      state.loaded = true;
+    });
+  }
+
+  function videosOf(bookId){
+    return state.videos.filter(function(v){ return v.bookId === bookId; })
+      .sort(function(a, b){ return (a.createdAt || 0) - (b.createdAt || 0); });
+  }
+  function latestVideo(bookId){
+    var vs = videosOf(bookId);
+    return vs.length ? vs[vs.length - 1] : null;
+  }
+
+  /* ================= stats ================= */
+  function renderStats(){
+    var books = state.books, vids = state.videos;
+    var read = books.filter(function(b){ return b.read; }).length;
+    var totalSec = vids.reduce(function(s, v){ return s + (Number(v.duration) || 0); }, 0);
+
+    $('#statBooks').textContent = read;
+    $('#statVideos').textContent = vids.length;
+    $('#statTime').textContent = totalSec > 0 ? fmtLong(totalSec) : '0분';
+    var nEn = books.filter(function(b){ return b.lang === 'en'; }).length;
+    var nKo = books.filter(function(b){ return b.lang === 'ko'; }).length;
+    $('#statShelf').textContent = '책장 ' + books.length + '권 · 영어 ' + nEn + ' / 국어 ' + nKo;
+
+    ['en', 'ko'].forEach(function(l){
+      var bs = books.filter(function(b){ return b.lang === l; });
+      var rd = bs.filter(function(b){ return b.read; }).length;
+      var goal = state.goals[l] || 0;
+      var pct = goal > 0 ? Math.min(100, (rd / goal) * 100) : 0;
+      var map = {};
+      bs.forEach(function(b){ map[b.id] = 1; });
+      var vs = vids.filter(function(v){ return map[v.bookId]; });
+      var sec = vs.reduce(function(s, v){ return s + (Number(v.duration) || 0); }, 0);
+
+      $('#read-' + l).textContent = rd;
+      $('#goal-' + l).textContent = goal;
+      $('#bar-' + l).style.width = pct.toFixed(1) + '%';
+      $('#sub-' + l).textContent = vs.length
+        ? '🎬 ' + vs.length + '편 · 누적 ' + (sec > 0 ? fmtLong(sec) : '0분') + ' · 기준 ' + fmtDur(TARGET[l])
+        : '🎬 0편 · 기준 ' + fmtDur(TARGET[l]);
+    });
+  }
+
+  function renderTabs(){
+    var all = state.books.length;
+    var en = state.books.filter(function(b){ return b.lang === 'en'; }).length;
+    var ko = state.books.filter(function(b){ return b.lang === 'ko'; }).length;
+    $('#cnt-all').textContent = all;
+    $('#cnt-en').textContent = en;
+    $('#cnt-ko').textContent = ko;
+    $$('.tabs button').forEach(function(btn){
+      var on = btn.getAttribute('data-f') === state.filter;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  /* ================= bookshelf ================= */
+  var lastCols = 0;
+  function colsFor(w){
+    if (w < 560) return 3;
+    if (w < 760) return 4;
+    if (w < 1000) return 5;
+    return 6;
+  }
+
+  function bookCardHTML(b){
+    var vs = videosOf(b.id);
+    var last = vs.length ? vs[vs.length - 1] : null;
+    var target = TARGET[b.lang] || 60;
+    var durTxt = last && Number(last.duration) > 0
+      ? fmtDur(last.duration) + ' / ' + fmtDur(target)
+      : (vs.length ? '길이 미확인' : '영상 없음');
+    var cover = b.cover
+      ? '<img src="' + b.cover + '" alt="" loading="lazy" decoding="async">'
+      : '<span class="noimg">' + (b.lang === 'ko' ? '📖' : '📕') + '</span>';
+    return '' +
+      '<button class="book" type="button" data-id="' + esc(b.id) + '" aria-label="' + esc(b.title) + ' 음독 노트 열기">' +
+        '<div class="cover">' + cover +
+          '<span class="spine"></span><span class="sheen"></span>' +
+          (b.read ? '<span class="readb">✅ 완독</span>' : '') +
+          '<span class="durpill' + (vs.length ? '' : ' none') + '">' + esc(durTxt) + '</span>' +
+        '</div>' +
+        '<div class="cmeta">' +
+          '<div class="ctitle">' + esc(b.title) + '</div>' +
+          '<div class="crow">' +
+            '<span class="langbadge ' + b.lang + '">' + (b.lang === 'en' ? '🇺🇸 영어' : '🇰🇷 국어') + '</span>' +
+            '<span class="taken">🎬 ' + vs.length + '회</span>' +
+          '</div>' +
+        '</div>' +
+      '</button>';
+  }
+
+  function addTileHTML(){
+    var label = state.filter === 'ko' ? '국어책' : (state.filter === 'en' ? '영어책' : '음독 영상');
+    return '<button class="addtile" type="button" id="addTile"><b>＋</b><span>' + label + '<br>올리기</span></button>';
+  }
+
+  function renderShelf(){
+    var list = state.books.filter(function(b){
+      return state.filter === 'all' || b.lang === state.filter;
+    }).sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+
+    var cols = colsFor(document.documentElement.clientWidth || window.innerWidth || 360);
+    lastCols = cols;
+    $('#case').style.setProperty('--cols', String(cols));
+
+    var wrap = $('#shelves');
+    wrap.innerHTML = '';
+
+    $('#empty').hidden = list.length > 0;
+
+    var items = list.map(function(b){ return { type: 'book', b: b }; });
+    if (list.length) items.push({ type: 'add' });
+
+    if (!items.length) return;
+
+    var rows = [];
+    for (var i = 0; i < items.length; i += cols) rows.push(items.slice(i, i + cols));
+
+    rows.forEach(function(row, ri){
+      var rowEl = document.createElement('div');
+      rowEl.className = 'srow';
+      var booksEl = document.createElement('div');
+      booksEl.className = 'sbooks';
+      // align the last row's tiles to the bottom of the shelf
+      row.forEach(function(it){
+        if (it.type === 'book') {
+          var tmp = document.createElement('div');
+          tmp.innerHTML = bookCardHTML(it.b);
+          booksEl.appendChild(tmp.firstChild);
+        } else {
+          var tmp2 = document.createElement('div');
+          tmp2.innerHTML = addTileHTML();
+          booksEl.appendChild(tmp2.firstChild);
+        }
+      });
+      rowEl.appendChild(booksEl);
+      wrap.appendChild(rowEl);
+    });
+  }
+
+  function renderAll(){
+    renderStats();
+    renderTabs();
+    renderShelf();
+  }
+
+  /* ================= sheets ================= */
+  function openSheet(sel){
+    var el = $(sel);
+    if (!el || el.classList.contains('open')) return;
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+    openSheetCount++;
+    document.body.classList.add('lock');
+  }
+  function closeSheet(sel){
+    var el = $(sel);
+    if (!el || !el.classList.contains('open')) return;
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+    openSheetCount = Math.max(0, openSheetCount - 1);
+    if (!openSheetCount) document.body.classList.remove('lock');
+  }
+  function closeTopSheet(){
+    var order = ['#confirmSheet', '#recSheet', '#editSheet', '#goalSheet', '#infoSheet', '#uploadSheet', '#detailSheet'];
+    for (var i = 0; i < order.length; i++) {
+      var el = $(order[i]);
+      if (el && el.classList.contains('open')) {
+        if (order[i] === '#recSheet') closeRecorder();
+        else if (order[i] === '#detailSheet') closeDetail();
+        else { if (order[i] === '#uploadSheet') clearUploadMemory(); closeSheet(order[i]); }
+        return;
+      }
+    }
+  }
+
+  /* ================= upload flow ================= */
+  var up = null;
+  var edit = null;
+
+  function blankUpload(lang){
+    return {
+      mode: 'new',
+      bookId: null,
+      lang: lang || 'en',
+      file: null,
+      fileDur: 0,
+      fileThumb: null,
+      recorded: null,
+      cover: null,
+      coverChosen: false,
+      busy: false
+    };
+  }
+
+  function openUpload(opts){
+    opts = opts || {};
+    up = blankUpload(opts.lang || (state.filter === 'all' ? 'en' : state.filter));
+    if (opts.bookId) {
+      var b = state.books.find(function(x){ return x.id === opts.bookId; });
+      if (b) {
+        up.mode = 'take';
+        up.bookId = b.id;
+        up.lang = b.lang;
+      }
+    }
+
+    $('#upTitle').textContent = up.mode === 'take' ? '음독 영상 추가' : '음독 책 올리기';
+    $('#upLangField').hidden = up.mode === 'take';
+    $('#upMemo').value = '';
+    $('#fileVideo').value = '';
+    $('#fileCover').value = '';
+
+    if (up.mode === 'take') {
+      var bk = state.books.find(function(x){ return x.id === up.bookId; });
+      $('#upBookField').innerHTML =
+        '<label>책</label>' +
+        '<div class="hint" style="margin-top:2px"><b>' + esc(bk ? bk.title : '') + '</b> · ' +
+        (bk ? LANG_LABEL[bk.lang] + ' · 기준 ' + fmtDur(TARGET[bk.lang]) : '') + '</div>';
+    } else {
+      $('#upBookField').innerHTML =
+        '<label for="upName">책 제목</label>' +
+        '<input id="upName" type="text" placeholder="예: What Is Red? / 무지개 물고기" maxlength="60" autocomplete="off" enterkeyhint="done">';
+    }
+
+    setUpLang(up.lang);
+    setUpCover(null);
+    setUpPicked(null);
+    $('#btnSave').disabled = false;
+    $('#btnSave').textContent = up.mode === 'take' ? '이 책에 영상 올리기' : '책장에 올리기';
+
+    openSheet('#uploadSheet');
+    setTimeout(function(){
+      if (up.mode === 'new') { try { $('#upName').focus(); } catch(e){} }
+    }, 260);
+  }
+
+  function setUpLang(lang){
+    up.lang = lang;
+    $$('#upLang button').forEach(function(btn){
+      btn.classList.toggle('on', btn.getAttribute('data-lang') === lang);
+    });
+    $('#upLangHint').innerHTML = lang === 'en'
+      ? '영어책은 <b>1분</b> 동안 소리 내어 읽는 게 기준이에요. (짧아도·길어도 괜찮아요)'
+      : '국어책은 <b>3분</b> 동안 소리 내어 읽는 게 기준이에요. (짧아도·길어도 괜찮아요)';
+    $('#btnRecord').textContent = '🎥 바로 녹화 (' + (lang === 'en' ? '1분' : '3분') + ')';
+    if (up.file || up.recorded) setUpPicked(currentSourceInfo());
+  }
+
+  function currentSourceInfo(){
+    if (up.recorded) {
+      return { kind: 'record', name: '방금 녹화한 영상', dur: up.recorded.duration, thumb: up.recorded.thumb, size: up.recorded.blob.size };
+    }
+    if (up.file) {
+      return { kind: 'file', name: up.file.name, dur: up.fileDur, thumb: up.fileThumb, size: up.file.size, loading: !up.fileDur && !up.fileThumb };
+    }
+    return null;
+  }
+
+  function setUpPicked(info){
+    var box = $('#upPicked');
+    if (!info) { box.hidden = true; return; }
+    box.hidden = false;
+    var target = TARGET[up.lang] || 60;
+    var dur = Number(info.dur) || 0;
+    $('#upPickedName').textContent = info.name + (info.size ? ' · ' + fmtSize(info.size) : '');
+    var durEl = $('#upPickedDur');
+    if (!dur) {
+      durEl.innerHTML = '<span>길이 확인 중…</span>';
+      $('#upPickedBar').style.width = '0%';
+    } else {
+      var pct = Math.min(100, (dur / target) * 100);
+      var diff = Math.round(dur - target);
+      var cls = diff >= 0 ? 'ok' : 'short';
+      var note = diff >= 0
+        ? (diff <= 3 ? '기준 딱 맞아요 👍' : '기준보다 ' + fmtLong(diff) + ' 길어요')
+        : '기준보다 ' + fmtLong(-diff) + ' 짧아요';
+      durEl.innerHTML = '<em>' + fmtDur(dur) + '</em> / ' + fmtDur(target) + ' <span class="' + cls + '">· ' + note + '</span>';
+      $('#upPickedBar').style.width = pct.toFixed(1) + '%';
+    }
+    var th = $('#upPickedThumb');
+    if (info.thumb) th.innerHTML = '<img src="' + info.thumb + '" alt="">';
+    else th.innerHTML = info.kind === 'record' ? '🎥' : '🎬';
+  }
+
+  function setUpCover(dataUrl){
+    var prev = $('#coverPrev');
+    if (dataUrl) {
+      prev.innerHTML = '<img src="' + dataUrl + '" alt="">';
+      $('#btnClearCover').hidden = false;
+    } else {
+      prev.innerHTML = '🖼';
+      $('#btnClearCover').hidden = true;
+    }
+  }
+
+  function resetUpload(){
+    if (up) { up.file = null; up.fileDur = 0; up.fileThumb = null; up.recorded = null; }
+    setUpPicked(null);
+  }
+
+  function clearUploadMemory(){
+    if (!up) return;
+    up.file = null; up.fileDur = 0; up.fileThumb = null;
+    up.recorded = null; up.cover = null; up.coverChosen = false;
+  }
+
+  async function onVideoFile(file){
+    if (!file) return;
+    var okType = /^video\//.test(file.type || '') || /\.(mp4|mov|m4v|webm|3gp|mkv|avi)$/i.test(file.name || '');
+    if (!okType) { toast('영상 파일을 골라 주세요'); return; }
+    up.recorded = null;
+    up.file = file;
+    up.fileDur = 0;
+    up.fileThumb = null;
+    setUpPicked({ kind: 'file', name: file.name, dur: 0, thumb: null, size: file.size, loading: true });
+    var p = await probeVideo(file);
+    if (!up || up.file !== file) return;
+    up.fileDur = p.duration || 0;
+    up.fileThumb = p.thumb || null;
+    setUpPicked(currentSourceInfo());
+  }
+
+  async function onCoverFile(file){
+    if (!file) return;
+    if (!/^image\//.test(file.type || '')) { toast('사진 파일을 골라 주세요'); return; }
+    try {
+      var data = await fileToCover(file);
+      up.cover = data;
+      up.coverChosen = true;
+      setUpCover(data);
+    } catch(e){
+      toast('이 사진은 브라우저가 못 읽어요. JPG·PNG로 골라 주세요.');
+    }
+  }
+
+  async function saveUpload(){
+    if (!up || up.busy) return;
+
+    var book = null, title = '';
+    if (up.mode === 'take') {
+      book = state.books.find(function(b){ return b.id === up.bookId; });
+      if (!book) { toast('책을 찾지 못했어요. 다시 열어 주세요.'); return; }
+      title = book.title;
+    } else {
+      title = ($('#upName').value || '').trim();
+      if (!title) { toast('책 제목을 적어 주세요'); try { $('#upName').focus(); } catch(e){} return; }
+    }
+
+    var blob = null, dur = 0, thumb = null, fname = '';
+    if (up.recorded) {
+      blob = up.recorded.blob; dur = up.recorded.duration || 0; thumb = up.recorded.thumb || null;
+      fname = 'recorded-' + Date.now() + '.webm';
+    } else if (up.file) {
+      blob = up.file; dur = up.fileDur || 0; thumb = up.fileThumb || null; fname = up.file.name || '';
+    }
+    if (!blob) { toast('음독 영상을 먼저 골라 주세요'); return; }
+
+    var btn = $('#btnSave');
+    up.busy = true;
+    btn.disabled = true;
+    btn.textContent = '올리는 중…';
+
+    try {
+      if (!thumb && !up.cover) {
+        var p = await probeVideo(blob);
+        if (!dur) dur = p.duration || 0;
+        thumb = p.thumb || null;
+      }
+      if (navigator.storage && navigator.storage.persist) {
+        try { await navigator.storage.persist(); } catch(e){}
+      }
+      var now = Date.now();
+      if (!book) {
+        book = {
+          id: uid(),
+          title: title,
+          lang: up.lang,
+          memo: ($('#upMemo').value || '').trim(),
+          createdAt: now,
+          updatedAt: now,
+          read: false,
+          cover: up.cover || thumb || null
+        };
+        await dbPut('books', book);
+      } else {
+        book.updatedAt = now;
+        if (!book.cover && (up.cover || thumb)) book.cover = up.cover || thumb;
+        if (up.cover) book.cover = up.cover;
+        await dbPut('books', book);
+      }
+      var vid = {
+        id: uid(),
+        bookId: book.id,
+        blob: blob,
+        mime: blob.type || '',
+        name: fname,
+        size: blob.size || 0,
+        duration: Number(dur) || 0,
+        createdAt: now,
+        memo: up.mode === 'new' ? book.memo : ''
+      };
+      await dbPut('videos', vid);
+
+      await load();
+      renderAll();
+      clearUploadMemory();
+      closeSheet('#uploadSheet');
+      if ($('#detailSheet').classList.contains('open') && detailId === book.id) renderDetail();
+      toast(up.mode === 'take' ? '음독 영상을 추가했어요 🎬' : '책장에 올렸어요! 🎉');
+      updateUsage();
+      up.busy = false;
+    } catch(e){
+      console.error(e);
+      up.busy = false;
+      toast('올리지 못했어요. 저장 공간을 확인해 주세요.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = up.mode === 'take' ? '이 책에 영상 올리기' : '책장에 올리기';
+    }
+  }
+
+  /* ================= recorder ================= */
+  var rec = {
+    stream: null,
+    mr: null,
+    chunks: [],
+    t0: 0,
+    timer: null,
+    target: 60,
+    elapsed: 0,
+    thumb: null,
+    blob: null,
+    url: null,
+    running: false,
+    ready: false
+  };
+
+  function recSupported(){
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  }
+
+  function pickMime(){
+    var list = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=h264', 'video/webm', 'video/mp4'];
+    for (var i = 0; i < list.length; i++) {
+      try { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch(e){}
+    }
+    return '';
+  }
+
+  function recResetUI(){
+    $('#recMeter').hidden = false;
+    $('#recElapsed').textContent = '0:00';
+    $('#recBar').style.width = '0%';
+    $('#recBadge').textContent = 'READY';
+    $('#recBadge').classList.remove('rec');
+    $('#recStartBtn').hidden = false;
+    $('#recStopBtn').hidden = true;
+    $('#recAgainBtn').hidden = true;
+    $('#recUseBtn').hidden = true;
+    $('#recResult').hidden = true;
+    $('#recPreview').hidden = false;
+    $('#recPreview').classList.add('mirror');
+    $('#recStartBtn').disabled = !rec.ready;
+  }
+
+  function stopStream(){
+    if (rec.stream) {
+      try { rec.stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
+      rec.stream = null;
+    }
+  }
+
+  async function openRecorder(){
+    var lang = up ? up.lang : 'en';
+    rec.target = TARGET[lang] || 60;
+    rec.ready = false;
+    rec.elapsed = 0;
+    rec.blob = null;
+    rec.thumb = null;
+    rec.chunks = [];
+    if (rec.url) { try { URL.revokeObjectURL(rec.url); } catch(e){} rec.url = null; }
+    $('#recTag').textContent = LANG_LABEL[lang] + ' · 기준 ' + fmtDur(rec.target);
+    $('#recTargetTxt').textContent = fmtDur(rec.target);
+    $('#recHint').textContent = (lang === 'en' ? '1분' : '3분') + '을 채우면 자동으로 멈춰요';
+    $('#recMsg').classList.remove('err');
+    $('#recMsg').textContent = '카메라와 마이크를 준비하고 있어요…';
+    $('#recResult').removeAttribute('src');
+    recResetUI();
+    openSheet('#recSheet');
+
+    if (!recSupported()) {
+      $('#recMsg').classList.add('err');
+      $('#recMsg').innerHTML = '이 브라우저에서는 바로 녹화를 쓸 수 없어요.<br>파일로 올리거나 <b>https 주소</b>에서 다시 열어 주세요.';
+      $('#recStartBtn').disabled = true;
+      return;
+    }
+
+    try {
+      rec.stream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+        video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }
+      });
+      var pv = $('#recPreview');
+      pv.srcObject = rec.stream;
+      try { await pv.play(); } catch(e){}
+      rec.ready = true;
+      $('#recStartBtn').disabled = false;
+      $('#recMsg').innerHTML = '준비됐어요! <b>' + fmtDur(rec.target) + '</b>을 채우면 자동으로 멈춰요. 먼저 다 읽었으면 바로 멈춰도 돼요.';
+    } catch(e){
+      rec.ready = false;
+      $('#recStartBtn').disabled = true;
+      $('#recMsg').classList.add('err');
+      var n = e && e.name;
+      if (n === 'NotAllowedError' || n === 'SecurityError') {
+        $('#recMsg').innerHTML = '카메라·마이크 권한이 필요해요.<br>주소창의 자물쇠(권한)에서 <b>허용</b>으로 바꾸고 다시 열어 주세요.';
+      } else if (n === 'NotFoundError' || n === 'DevicesNotFoundError') {
+        $('#recMsg').innerHTML = '카메라나 마이크를 찾지 못했어요.<br>파일로 올리기를 이용해 주세요.';
+      } else {
+        $('#recMsg').innerHTML = '녹화를 시작하지 못했어요.<br>파일로 올리기를 이용해 주세요.';
+      }
+    }
+  }
+
+  function recTick(){
+    var el = (performance.now() - rec.t0) / 1000;
+    rec.elapsed = el;
+    $('#recElapsed').textContent = fmtDur(el);
+    var p = Math.min(1, el / rec.target);
+    $('#recBar').style.width = (p * 100).toFixed(1) + '%';
+    if (!rec.thumb && el > 2.4) {
+      var s = snapshot($('#recPreview'));
+      if (s) rec.thumb = s.dataUrl;
+    }
+    if (el >= rec.target) stopRec(true);
+  }
+
+  function startRec(){
+    if (!rec.ready || !rec.stream || rec.running) return;
+    var mime = pickMime();
+    var opts = { videoBitsPerSecond: 2200000, audioBitsPerSecond: 96000 };
+    if (mime) opts.mimeType = mime;
+    try {
+      rec.mr = new MediaRecorder(rec.stream, opts);
+    } catch(e){
+      try { rec.mr = new MediaRecorder(rec.stream); } catch(e2){
+        $('#recMsg').classList.add('err');
+        $('#recMsg').textContent = '이 브라우저에서는 녹화 형식을 지원하지 않아요. 파일로 올려 주세요.';
+        return;
+      }
+    }
+    rec.chunks = [];
+    rec.thumb = null;
+    rec.blob = null;
+    rec.mr.ondataavailable = function(e){ if (e.data && e.data.size) rec.chunks.push(e.data); };
+    rec.mr.onstop = onRecStop;
+    rec.mr.start(1000);
+    rec.running = true;
+    rec.t0 = performance.now();
+    rec.elapsed = 0;
+    $('#recStartBtn').hidden = true;
+    $('#recStopBtn').hidden = false;
+    $('#recAgainBtn').hidden = true;
+    $('#recUseBtn').hidden = true;
+    $('#recResult').hidden = true;
+    $('#recPreview').hidden = false;
+    $('#recBadge').textContent = '● REC';
+    $('#recBadge').classList.add('rec');
+    $('#recMsg').innerHTML = '읽는 모습을 찍고 있어요. <b>' + fmtDur(rec.target) + '</b>이 되면 자동으로 멈춰요.';
+    clearInterval(rec.timer);
+    rec.timer = setInterval(recTick, 100);
+  }
+
+  function stopRec(auto){
+    if (!rec.running) return;
+    rec.running = false;
+    clearInterval(rec.timer);
+    try { if (rec.mr && rec.mr.state !== 'inactive') rec.mr.stop(); } catch(e){}
+    stopStream();
+    $('#recStopBtn').hidden = true;
+    $('#recBadge').textContent = auto ? 'DONE' : 'STOP';
+    $('#recBadge').classList.remove('rec');
+    if (auto) $('#recMsg').innerHTML = '목표 시간을 채웠어요! 👏 이대로 올릴까요?';
+  }
+
+  function onRecStop(){
+    var type = (rec.mr && rec.mr.mimeType) || 'video/webm';
+    var blob = new Blob(rec.chunks, { type: type });
+    if (!blob.size) {
+      $('#recMsg').classList.add('err');
+      $('#recMsg').textContent = '녹화된 영상이 비어 있어요. 다시 찍어 주세요.';
+      $('#recStartBtn').hidden = false;
+      $('#recStartBtn').disabled = !rec.ready;
+      return;
+    }
+    rec.blob = blob;
+    if (rec.url) { try { URL.revokeObjectURL(rec.url); } catch(e){} }
+    rec.url = URL.createObjectURL(blob);
+    var rv = $('#recResult');
+    setupPlayer(rv, false);
+    rv.src = rec.url;
+    rv.hidden = false;
+    $('#recPreview').hidden = true;
+    $('#recMeter').hidden = true;
+    $('#recAgainBtn').hidden = false;
+    $('#recUseBtn').hidden = false;
+
+    var dur = rec.elapsed || 0;
+    var diff = Math.round(dur - rec.target);
+    var note = diff >= 0
+      ? (diff <= 3 ? '기준에 딱 맞아요 👍' : '기준보다 ' + fmtLong(diff) + ' 길어요')
+      : '기준보다 ' + fmtLong(-diff) + ' 짧아요';
+    if (!$('#recMsg').classList.contains('err')) {
+      $('#recMsg').innerHTML = '<b>' + fmtDur(dur) + '</b> 녹화했어요 · ' + note + '. 미리 보기를 확인해 보세요.';
+    }
+  }
+
+  function recAgain(){
+    if (rec.url) { try { URL.revokeObjectURL(rec.url); } catch(e){} rec.url = null; }
+    rec.blob = null;
+    rec.elapsed = 0;
+    rec.thumb = null;
+    $('#recResult').removeAttribute('src');
+    $('#recMsg').classList.remove('err');
+    $('#recMsg').textContent = '다시 준비할게요…';
+    $('#recAgainBtn').hidden = true;
+    $('#recUseBtn').hidden = true;
+    // reopen camera
+    stopStream();
+    openRecorder();
+  }
+
+  function recUse(){
+    if (!rec.blob) return;
+    var blob = rec.blob;
+    var dur = rec.elapsed || 0;
+    var thumb = rec.thumb || null;
+    up.recorded = { blob: blob, duration: dur, thumb: thumb };
+    up.file = null;
+    up.fileDur = 0;
+    up.fileThumb = null;
+    if (rec.url) { try { URL.revokeObjectURL(rec.url); } catch(e){} rec.url = null; }
+    rec.blob = null;
+    stopStream();
+    closeSheet('#recSheet');
+    setUpPicked(currentSourceInfo());
+    if (up.mode === 'new' && !($('#upName').value || '').trim()) {
+      try { $('#upName').focus(); } catch(e){}
+    }
+    toast('녹화한 영상을 담았어요 🎥');
+  }
+
+  function closeRecorder(){
+    clearInterval(rec.timer);
+    rec.running = false;
+    try { if (rec.mr && rec.mr.state !== 'inactive') { rec.mr.onstop = null; rec.mr.stop(); } } catch(e){}
+    stopStream();
+    if (rec.url) { try { URL.revokeObjectURL(rec.url); } catch(e){} rec.url = null; }
+    rec.blob = null;
+    rec.ready = false;
+    var rv = $('#recResult');
+    if (rv) { rv.pause && rv.pause(); rv.removeAttribute('src'); }
+    closeSheet('#recSheet');
+  }
+
+  /* ================= detail ================= */
+  function openDetail(id){
+    detailId = id;
+    renderDetail();
+    openSheet('#detailSheet');
+  }
+
+  function renderDetail(){
+    var b = state.books.find(function(x){ return x.id === detailId; });
+    if (!b) { closeDetail(); return; }
+    var vs = videosOf(b.id);
+    var target = TARGET[b.lang] || 60;
+    var total = vs.reduce(function(s, v){ return s + (Number(v.duration) || 0); }, 0);
+    var last = vs.length ? vs[vs.length - 1] : null;
+    var body = $('#detailBody');
+
+    var coverHTML = b.cover
+      ? '<img src="' + b.cover + '" alt="">'
+      : '<span style="display:grid;place-items:center;width:100%;height:100%;font-size:26px;color:#a9743f">' + (b.lang === 'ko' ? '📖' : '📕') + '</span>';
+
+    var meta = '🎬 음독 ' + vs.length + '회' + (total ? ' · 누적 ' + fmtLong(total) : '') +
+      (last && Number(last.duration) ? ' · 최근 ' + fmtDur(last.duration) + ' / ' + fmtDur(target) : '') +
+      (b.memo ? '' : '') +
+      ' · ' + fmtDate(b.createdAt);
+
+    var takesHTML = '';
+    if (vs.length) {
+      takesHTML = vs.slice().reverse().map(function(v, idx){
+        var n = vs.length - idx;
+        var d = Number(v.duration) || 0;
+        var pct = d ? Math.min(100, (d / target) * 100) : 0;
+        return '' +
+          '<button class="take" type="button" data-vid="' + esc(v.id) + '">' +
+            '<span class="tno">' + n + '</span>' +
+            '<span class="tinfo">' +
+              '<b>' + n + '회차 · ' + fmtDate(v.createdAt) + '</b>' +
+              '<small>' + (d ? fmtDur(d) + ' / ' + fmtDur(target) + ' · 기준 ' + (d >= target ? '충족 ✅' : Math.round((d / target) * 100) + '%') : '길이 미확인') +
+                (v.size ? ' · ' + fmtSize(v.size) : '') + '</small>' +
+              '<span class="tbar"><i style="width:' + pct.toFixed(1) + '%"></i></span>' +
+            '</span>' +
+            '<span class="playic">▶</span>' +
+            '<span class="tdel" role="button" data-delvid="' + esc(v.id) + '" aria-label="이 영상 지우기">🗑</span>' +
+          '</button>';
+      }).join('');
+    } else {
+      takesHTML = '<div class="tempty">아직 음독 영상이 없어요.<br>＋ 버튼으로 첫 영상을 올려 주세요.</div>';
+    }
+
+    body.innerHTML = '' +
+      '<div class="dtop">' +
+        '<div class="dcover">' + coverHTML + '</div>' +
+        '<div class="dinfo">' +
+          '<div class="dline"><span class="langbadge ' + b.lang + '">' + (b.lang === 'en' ? '🇺🇸 영어책' : '🇰🇷 국어책') + '</span>' +
+            '<span class="ddur">기준 ' + fmtDur(target) + '</span></div>' +
+          '<h3 class="dtitle">' + esc(b.title) + '</h3>' +
+          '<div class="dmeta">' + esc(meta) + '</div>' +
+          (b.memo ? '<div class="dmeta">📝 ' + esc(b.memo) + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="dacts">' +
+        '<button class="btn mini ' + (b.read ? 'ok' : '') + '" id="dRead" type="button">' + (b.read ? '✅ 완독했어요' : '⬜ 완독 표시') + '</button>' +
+        '<button class="btn mini soft" id="dAdd" type="button">＋ 영상 추가</button>' +
+        '<button class="btn mini soft" id="dEdit" type="button">수정</button>' +
+        '<button class="btn mini danger" id="dDel" type="button">삭제</button>' +
+      '</div>' +
+      (vs.length
+        ? '<div class="playwrap"><video id="dVideo" controls playsinline preload="metadata"' + (b.cover ? ' poster="' + b.cover + '"' : '') + '></video>' +
+          '<div class="plabel" id="dPlayLabel">' + (last ? vs.length + '회차 · ' + fmtDur(last.duration) + ' / ' + fmtDur(target) : '') + '</div></div>'
+        : '') +
+      '<div class="takeshead"><b>음독 기록</b><span>' + vs.length + '회 · 기준 ' + fmtDur(target) + '</span></div>' +
+      takesHTML;
+
+    if (vs.length) {
+      var vidsDesc = vs.slice().reverse();
+      playTake(vidsDesc[0].id, b, vidsDesc[0], vs.length, target, true);
+    }
+
+    var readBtn = $('#dRead');
+    if (readBtn) readBtn.addEventListener('click', async function(){
+      b.read = !b.read;
+      b.updatedAt = Date.now();
+      await dbPut('books', b);
+      await load();
+      renderAll();
+      renderDetail();
+      toast(b.read ? '완독! 정말 잘했어요 🎉' : '완독 표시를 풀었어요');
+    });
+
+    var addBtn = $('#dAdd');
+    if (addBtn) addBtn.addEventListener('click', function(){ openUpload({ bookId: b.id }); });
+
+    var editBtn = $('#dEdit');
+    if (editBtn) editBtn.addEventListener('click', function(){ openEdit(b.id); });
+
+    var delBtn = $('#dDel');
+    if (delBtn) delBtn.addEventListener('click', function(){
+      confirmAction('‘' + b.title + '’ 책과 음독 영상 ' + vs.length + '개를 지울까요? 되돌릴 수 없어요.', async function(){
+        await deleteBook(b.id);
+        closeDetail();
+        await load();
+        renderAll();
+        toast('책을 지웠어요');
+      });
+    });
+
+    $$('.take', body).forEach(function(el){
+      el.addEventListener('click', function(ev){
+        var delId = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-delvid') : null;
+        if (delId) {
+          ev.stopPropagation();
+          var v = state.videos.find(function(x){ return x.id === delId; });
+          confirmAction('이 음독 영상(' + (v ? fmtDur(v.duration) + ' · ' + fmtDate(v.createdAt) : '') + ')을 지울까요?', async function(){
+            await dbDel('videos', delId);
+            await load();
+            renderAll();
+            renderDetail();
+            toast('영상을 지웠어요');
+          });
+          return;
+        }
+        var vid = el.getAttribute('data-vid');
+        var num = parseInt(el.querySelector('.tno').textContent, 10) || 1;
+        var v2 = state.videos.find(function(x){ return x.id === vid; });
+        if (v2) playTake(vid, b, v2, num, target, false);
+      });
+    });
+  }
+
+  function playTake(vid, b, v, num, target, silent){
+    var el = $('#dVideo');
+    if (!el) return;
+    if (detailURL) { try { URL.revokeObjectURL(detailURL); } catch(e){} detailURL = null; }
+    try { detailURL = URL.createObjectURL(v.blob); } catch(e){ return; }
+    setupPlayer(el, !silent);
+    el.src = detailURL;
+    try { el.currentTime = 0; } catch(e){}
+    if (!silent) tryPlayEl(el);
+    var lab = $('#dPlayLabel');
+    if (lab) lab.textContent = num + '회차 · ' + fmtDur(v.duration) + ' / ' + fmtDur(target) + ' 기준';
+    $$('.take', $('#detailBody')).forEach(function(t){
+      t.classList.toggle('on', t.getAttribute('data-vid') === vid);
+    });
+  }
+
+  function tryPlayEl(el){
+    try {
+      var pr = el.play();
+      if (pr && pr.catch) pr.catch(function(){});
+    } catch(e){}
+  }
+
+  // MediaRecorder WebM often has no duration metadata (Infinity). Seeking to the end once
+  // makes Chrome compute the real duration, after which the player can scrub and show the length.
+  function setupPlayer(el, autoplay){
+    el.__wantPlay = !!autoplay;
+    if (el.__fixed) return;
+    el.__fixed = true;
+    el.addEventListener('loadedmetadata', function(){
+      if (!isFinite(el.duration) && el.currentTime < 1) {
+        try { el.currentTime = 1e7; } catch(e){}
+      }
+    });
+    el.addEventListener('seeked', function(){
+      if (el.currentTime > 3600) {
+        try { el.currentTime = 0; } catch(e){}
+        if (el.__wantPlay) { el.__wantPlay = false; tryPlayEl(el); }
+      }
+    });
+    el.addEventListener('durationchange', function(){
+      if (isFinite(el.duration) && el.__wantPlay) { el.__wantPlay = false; tryPlayEl(el); }
+    });
+  }
+
+  function closeDetail(){
+    var el = $('#dVideo');
+    if (el) { try { el.pause(); } catch(e){} el.removeAttribute('src'); try { el.load(); } catch(e){} }
+    if (detailURL) { try { URL.revokeObjectURL(detailURL); } catch(e){} detailURL = null; }
+    closeSheet('#detailSheet');
+    if (!openSheetCount) detailId = null;
+  }
+
+  function deleteBook(id){
+    return new Promise(function(resolve, reject){
+      store('videos', 'readwrite').then(function(s){
+        var idx = s.index('bookId');
+        var req = idx.openCursor(IDBKeyRange.only(id));
+        req.onsuccess = function(){
+          var c = req.result;
+          if (c) { c.delete(); c.continue(); } else {
+            dbDel('books', id).then(resolve, reject);
+          }
+        };
+        req.onerror = function(){ reject(req.error); };
+      }, reject);
+    });
+  }
+
+  /* ================= edit ================= */
+  function openEdit(id){
+    var b = state.books.find(function(x){ return x.id === id; });
+    if (!b) return;
+    edit = { id: id, cover: undefined };
+    $('#edName').value = b.title || '';
+    $('#edMemo').value = b.memo || '';
+    $('#edHint').textContent = '표지를 바꾸지 않으면 지금 표지(' + (b.cover ? '사진/영상 첫 화면' : '기본') + ')가 그대로 유지돼요.';
+    var prev = $('#edCoverPrev');
+    prev.innerHTML = b.cover ? '<img src="' + b.cover + '" alt="">' : '🖼';
+    openSheet('#editSheet');
+  }
+
+  async function saveEdit(){
+    if (!edit) return;
+    var b = state.books.find(function(x){ return x.id === edit.id; });
+    if (!b) return;
+    var name = ($('#edName').value || '').trim();
+    if (!name) { toast('책 제목을 적어 주세요'); return; }
+    b.title = name;
+    b.memo = ($('#edMemo').value || '').trim();
+    b.updatedAt = Date.now();
+    if (edit.cover === 'auto') {
+      var last = latestVideo(b.id);
+      b.cover = last ? (last.thumb || b.cover) : b.cover;
+    } else if (typeof edit.cover === 'string') {
+      b.cover = edit.cover;
+    }
+    await dbPut('books', b);
+    await load();
+    renderAll();
+    closeSheet('#editSheet');
+    if ($('#detailSheet').classList.contains('open') && detailId === b.id) renderDetail();
+    toast('저장했어요');
+  }
+
+  /* ================= goals ================= */
+  function openGoals(){
+    $('#goalEn').value = state.goals.en;
+    $('#goalKo').value = state.goals.ko;
+    openSheet('#goalSheet');
+  }
+  async function saveGoals(){
+    var en = clamp(parseInt($('#goalEn').value, 10) || 30, 1, 999);
+    var ko = clamp(parseInt($('#goalKo').value, 10) || 30, 1, 999);
+    state.goals = { en: en, ko: ko };
+    await dbPut('meta', { k: 'goals', v: { en: en, ko: ko } });
+    renderStats();
+    closeSheet('#goalSheet');
+    toast('목표를 ' + en + '권 · ' + ko + '권으로 저장했어요');
+  }
+
+  /* ================= storage usage ================= */
+  function updateUsage(){
+    var el = $('#usageTxt');
+    if (!el) return;
+    if (!navigator.storage || !navigator.storage.estimate) {
+      el.innerHTML = '이 브라우저에서는 사용량을 표시할 수 없어요.';
+      return;
+    }
+    navigator.storage.estimate().then(function(est){
+      var usage = Number(est.usage) || 0;
+      var quota = Number(est.quota) || 0;
+      var persisted = '';
+      if (navigator.storage.persisted) {
+        navigator.storage.persisted().then(function(p){
+          $('#usageTxt').innerHTML = '이 기기 저장 사용량 <b>' + fmtSize(usage) + '</b>' +
+            (quota ? ' / 허용 ' + (quota / 1073741824).toFixed(1) + 'GB' : '') +
+            (p ? ' · <b>자동 삭제 방지 켜짐</b>' : '');
+        }).catch(function(){
+          $('#usageTxt').innerHTML = '이 기기 저장 사용량 <b>' + fmtSize(usage) + '</b>';
+        });
+      } else {
+        el.innerHTML = '이 기기 저장 사용량 <b>' + fmtSize(usage) + '</b>';
+      }
+    }).catch(function(){
+      el.innerHTML = '저장 사용량을 확인하지 못했어요.';
+    });
+  }
+
+  /* ================= confirm ================= */
+  var confirmCb = null;
+  function confirmAction(msg, cb, okText){
+    confirmCb = cb;
+    $('#cfMsg').textContent = msg;
+    $('#cfOk').textContent = okText || '지우기';
+    openSheet('#confirmSheet');
+  }
+
+  /* ================= events ================= */
+  function bind(){
+    // tabs
+    $$('.tabs button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        state.filter = btn.getAttribute('data-f');
+        renderTabs();
+        renderShelf();
+      });
+    });
+
+    // shelf cards
+    $('#shelves').addEventListener('click', function(e){
+      var add = e.target.closest ? e.target.closest('.addtile') : null;
+      if (add) {
+        openUpload({ lang: state.filter === 'all' ? 'en' : state.filter });
+        return;
+      }
+      var card = e.target.closest ? e.target.closest('.book') : null;
+      if (card) openDetail(card.getAttribute('data-id'));
+    });
+
+    // header buttons
+    $('#btnAdd').addEventListener('click', function(){
+      openUpload({ lang: state.filter === 'all' ? 'en' : state.filter });
+    });
+    $('#btnEmptyAdd').addEventListener('click', function(){
+      openUpload({ lang: state.filter === 'all' ? 'en' : state.filter });
+    });
+    $('#btnGoal').addEventListener('click', openGoals);
+    $('#btnGoal2').addEventListener('click', openGoals);
+    $('#btnInfo').addEventListener('click', function(){ openSheet('#infoSheet'); updateUsage(); });
+    $('#noteInfo').addEventListener('click', function(){ openSheet('#infoSheet'); updateUsage(); });
+    $('#noteInfo').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { openSheet('#infoSheet'); updateUsage(); } });
+
+    // sheet close buttons & backdrops
+    $$('.sheet').forEach(function(sh){
+      sh.addEventListener('click', function(e){
+        if (e.target !== sh) return;
+        var id = sh.id;
+        if (id === 'recSheet') closeRecorder();
+        else if (id === 'detailSheet') closeDetail();
+        else { if (id === 'uploadSheet') clearUploadMemory(); closeSheet('#' + id); }
+      });
+    });
+    $$('[data-close]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-close');
+        if (id === 'recSheet') closeRecorder();
+        else if (id === 'detailSheet') closeDetail();
+        else { if (id === 'uploadSheet') clearUploadMemory(); closeSheet('#' + id); }
+      });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') { e.preventDefault(); closeTopSheet(); }
+    });
+
+    // confirm
+    $('#cfOk').addEventListener('click', function(){
+      var cb = confirmCb;
+      confirmCb = null;
+      closeSheet('#confirmSheet');
+      if (cb) Promise.resolve().then(cb).catch(function(err){ console.error(err); });
+    });
+
+    // upload sheet
+    $('#upLang').addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-lang]') : null;
+      if (!b) return;
+      setUpLang(b.getAttribute('data-lang'));
+    });
+    $('#btnPickFile').addEventListener('click', function(){ $('#fileVideo').click(); });
+    $('#fileVideo').addEventListener('change', function(e){
+      var f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      onVideoFile(f);
+    });
+    $('#upPickedX').addEventListener('click', resetUpload);
+    $('#btnPickCover').addEventListener('click', function(){ $('#fileCover').click(); });
+    $('#fileCover').addEventListener('change', function(e){
+      var f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      onCoverFile(f);
+    });
+    $('#btnClearCover').addEventListener('click', function(){
+      if (!up) return;
+      up.cover = null; up.coverChosen = false;
+      setUpCover(null);
+    });
+    $('#btnSave').addEventListener('click', saveUpload);
+    $('#btnRecord').addEventListener('click', openRecorder);
+
+    // recorder
+    $('#recStartBtn').addEventListener('click', startRec);
+    $('#recStopBtn').addEventListener('click', function(){ stopRec(false); });
+    $('#recAgainBtn').addEventListener('click', recAgain);
+    $('#recUseBtn').addEventListener('click', recUse);
+
+    // edit
+    $('#edPickCover').addEventListener('click', function(){ $('#edFileCover').click(); });
+    $('#edFileCover').addEventListener('change', async function(e){
+      var f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!f || !edit) return;
+      try {
+        var data = await fileToCover(f);
+        edit.cover = data;
+        $('#edCoverPrev').innerHTML = '<img src="' + data + '" alt="">';
+        $('#edHint').textContent = '새 표지로 바뀝니다. 저장을 눌러 주세요.';
+      } catch(err){ toast('이 사진은 브라우저가 못 읽어요. JPG·PNG로 골라 주세요.'); }
+    });
+    $('#edAutoCover').addEventListener('click', function(){
+      if (!edit) return;
+      edit.cover = 'auto';
+      $('#edCoverPrev').innerHTML = '🎬';
+      $('#edHint').textContent = '영상 첫 화면을 표지로 다시 씁니다. 저장을 눌러 주세요.';
+    });
+    $('#edSave').addEventListener('click', saveEdit);
+
+    // goals
+    $('#btnSaveGoals').addEventListener('click', saveGoals);
+
+    // resize
+    var rt = null;
+    window.addEventListener('resize', function(){
+      clearTimeout(rt);
+      rt = setTimeout(function(){
+        var c = colsFor(document.documentElement.clientWidth || window.innerWidth);
+        if (c !== lastCols) renderShelf();
+      }, 180);
+    });
+
+    // release camera when tab hidden
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden && rec.running) stopRec(false);
+    });
+  }
+
+  /* ================= boot ================= */
+  async function boot(){
+    bind();
+    try {
+      await load();
+      $('#storeWarn').hidden = true;
+    } catch(e){
+      console.error('storage', e);
+      $('#storeWarn').hidden = false;
+    }
+    renderAll();
+    updateUsage();
+    // useful for automated checks / debugging
+    window.__readingApp = {
+      state: state,
+      reload: async function(){ await load(); renderAll(); },
+      addBook: async function(book, blobs){
+        await dbPut('books', book);
+        if (blobs) for (var i = 0; i < blobs.length; i++) await dbPut('videos', blobs[i]);
+        await load(); renderAll();
+      }
+    };
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
