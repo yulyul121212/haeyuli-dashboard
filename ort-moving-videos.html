@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f0a24b">
+<title>오알티 움직이는 영상 · Oxford Reading Tree Stage 1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🦊</text></svg>">
+<style>
+  :root{
+    --cream:#fdf7ee; --card:#fffdf9; --ink:#3a2c22; --muted:#8a7466;
+    --amber:#f59e0b; --amber-deep:#d97706; --line:#f0e2d0;
+    --green:#2f9e6a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.45;
+    background-image:
+      radial-gradient(900px 420px at 10% -8%, #fff8ea 0, rgba(255,248,234,0) 70%),
+      radial-gradient(700px 380px at 100% 2%, #ffeada 0, rgba(255,234,218,0) 65%);
+    min-height:100vh; overflow-x:hidden;
+    padding-bottom:calc(26px + env(safe-area-inset-bottom));
+  }
+  body.lock{overflow:hidden}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+  img{max-width:100%;display:block}
+  h1,h2,h3,p{margin:0}
+  [hidden]{display:none !important}
+
+  .topbar{position:sticky;top:0;z-index:60;background:rgba(253,247,238,.92);
+    backdrop-filter:saturate(1.15) blur(10px);-webkit-backdrop-filter:saturate(1.15) blur(10px);
+    border-bottom:1px solid rgba(231,205,175,.7)}
+  .topbar-in{max-width:1080px;margin:0 auto;padding:calc(7px + env(safe-area-inset-top)) 13px 7px;
+    display:flex;align-items:center;gap:9px}
+  .back{flex:0 0 auto;width:37px;height:37px;border-radius:12px;background:#fff7ec;border:1px solid #f0dfc9;
+    display:grid;place-items:center;font-size:17px;line-height:1;text-decoration:none;color:inherit}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto}
+  .logo{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+    background:linear-gradient(145deg,#ffd9a8,#f7b267);box-shadow:0 2px 6px rgba(196,124,47,.32)}
+  .brand-t{min-width:0}
+  .brand b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand small{display:block;font-size:10.5px;font-weight:700;color:#a1856f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wrap{max-width:1080px;margin:0 auto;padding:13px 13px 0}
+
+  .hero{position:relative;border-radius:24px;padding:16px 15px 14px;overflow:hidden;
+    background:linear-gradient(155deg,#fff7e9 0%,#ffe9d2 52%,#ffe0c5 100%);
+    border:1px solid #f4d7b4;box-shadow:0 10px 26px rgba(190,130,60,.13)}
+  .hero h1{font-size:clamp(19px,5.2vw,26px);font-weight:850;letter-spacing:-.03em;word-break:keep-all}
+  .hero p{margin-top:5px;font-size:13px;color:#7c6250;word-break:keep-all}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{font-size:11.5px;font-weight:750;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.8);
+    border:1px solid #f3ddc3;color:#8a6b4c}
+  .chip.on{background:#fff;border-color:#e9b877;color:#a05a08}
+
+  h2{display:flex;align-items:center;gap:8px;margin:22px 2px 11px;font-size:16px;font-weight:850;letter-spacing:-.02em}
+  h2 .n{font-size:11.5px;font-weight:800;color:#9a7c62;background:#f7e9d8;border-radius:999px;padding:2px 8px}
+
+  /* featured */
+  .feat{display:flex;flex-direction:column;gap:11px;padding:12px;border-radius:20px;background:var(--card);
+    border:1px solid var(--line);box-shadow:0 4px 14px rgba(190,140,80,.1)}
+  .feat-thumb{position:relative;border-radius:14px;overflow:hidden;background:#f6e7d4;aspect-ratio:16/9}
+  .feat-thumb img{width:100%;height:100%;object-fit:cover}
+  .playbtn{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.28))}
+  .playbtn span{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.94);
+    display:grid;place-items:center;font-size:23px;color:#d97706;padding-left:4px;
+    box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .feat-body{min-width:0}
+  .feat-body .k{font-size:11.5px;font-weight:800;color:#c2762a;letter-spacing:.02em}
+  .feat-body .t{display:block;margin-top:2px;font-size:17px;font-weight:850;letter-spacing:-.02em;word-break:keep-all}
+  .feat-body .d{margin-top:4px;font-size:12.5px;color:var(--muted);word-break:keep-all}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:13px;
+    font-size:13.5px;font-weight:800;text-decoration:none;color:inherit;background:#fff7ec;border:1px solid #f0dfc9}
+  .btn.primary{background:linear-gradient(150deg,#f8b452,#ef8f1f);border-color:#e08a1c;color:#fff;
+    box-shadow:0 4px 12px rgba(224,138,28,.32)}
+  .btn:active{transform:scale(.985)}
+
+  /* compilation cards */
+  .wide{display:grid;gap:11px;grid-template-columns:1fr}
+  @media (min-width:620px){ .wide{grid-template-columns:1fr 1fr} }
+  .wcard{display:flex;gap:11px;align-items:center;padding:10px;border-radius:18px;background:var(--card);
+    border:1px solid var(--line);box-shadow:0 3px 10px rgba(190,140,80,.09);text-align:left;width:100%}
+  .wcard .th{position:relative;flex:0 0 auto;width:112px;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:#f6e7d4}
+  .wcard .th img{width:100%;height:100%;object-fit:cover}
+  .wcard .th .pl{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.22);
+    color:#fff;font-size:19px}
+  .wcard .bb{min-width:0;flex:1 1 auto}
+  .wcard .tt{display:block;font-size:14px;font-weight:850;letter-spacing:-.02em;word-break:keep-all}
+  .wcard .dd{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);font-weight:700}
+
+  /* toolbar */
+  .tools{display:flex;gap:7px;align-items:center;margin:0 0 11px}
+  .search{flex:1 1 auto;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+    border-radius:13px;padding:0 11px;height:42px}
+  .search input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:inherit}
+  .search input::placeholder{color:#b9a695}
+  .filter{flex:0 0 auto;height:42px;padding:0 12px;border-radius:13px;background:#fff;border:1px solid var(--line);
+    font-size:12.5px;font-weight:800;color:#8a7466}
+  .filter.on{background:#fff2df;border-color:#e9b877;color:#a05a08}
+  .progress{display:flex;align-items:center;gap:8px;margin:0 2px 12px;font-size:12px;font-weight:750;color:#9a7c62}
+  .pbar{flex:1 1 auto;height:7px;border-radius:999px;background:#f4e6d4;overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffc978,#f2911d);transition:width .3s}
+
+  /* grid */
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (min-width:560px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (min-width:840px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .card{position:relative;display:block;width:100%;text-align:left;border-radius:16px;overflow:hidden;
+    background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px rgba(190,140,80,.08);
+    transition:transform .12s ease}
+  .card:active{transform:scale(.98)}
+  .card .th{position:relative;aspect-ratio:16/9;background:linear-gradient(140deg,#f7e3c8,#efd0aa);overflow:hidden}
+  .card .th img{width:100%;height:100%;object-fit:cover}
+  .card .th .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.18));opacity:0;transition:opacity .15s}
+  .card:hover .th .pl,.card:focus-visible .th .pl{opacity:1}
+  .card .th .pl i{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.94);
+    display:grid;place-items:center;font-style:normal;font-size:15px;color:#d97706;padding-left:2px}
+  .card .dur{position:absolute;right:6px;bottom:6px;background:rgba(24,17,10,.78);color:#fff;
+    font-size:10.5px;font-weight:800;padding:1.5px 5px;border-radius:6px;letter-spacing:.01em}
+  .card .no{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.92);color:#a8641a;
+    font-size:10.5px;font-weight:900;min-width:20px;height:20px;border-radius:7px;display:grid;place-items:center;padding:0 4px}
+  .card .cap{padding:8px 9px 10px}
+  .card .tt{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;
+    word-break:keep-all;overflow-wrap:anywhere;min-height:2.6em}
+  .card .st{display:inline-flex;align-items:center;gap:3px;margin-top:5px;font-size:10.5px;font-weight:800;color:#bda28b}
+  .card.seen .st{color:var(--green)}
+  .card.seen{border-color:#cfe9dc}
+  .empty{padding:26px 10px;text-align:center;font-size:13px;color:#a08a78}
+
+  .note{margin-top:20px;padding:13px 15px;border-radius:16px;background:#fffdf8;border:1px dashed #e7d6be;
+    font-size:12px;color:#7a6555;word-break:keep-all}
+  .note b{color:#4a382b}
+  .note ul{margin:7px 0 0;padding-left:17px}
+  .note li{margin:4px 0}
+  .note a{color:#b5691c;font-weight:750}
+  footer{text-align:center;font-size:11.5px;color:#b7a494;margin:20px 0 4px}
+
+  /* player overlay */
+  .ov{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;
+    background:rgba(28,20,12,.86);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    padding:10px calc(10px + env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-right))}
+  .ov-in{width:100%;max-width:880px;margin:0 auto}
+  .ov-top{display:flex;align-items:center;gap:10px;margin-bottom:9px;color:#fff}
+  .ov-top .ttl{flex:1 1 auto;min-width:0}
+  .ov-top .ttl b{display:block;font-size:14.5px;font-weight:850;letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ov-top .ttl small{display:block;font-size:11px;color:#e3d3bf}
+  .x{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);
+    color:#fff;font-size:18px;display:grid;place-items:center}
+  .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;
+    box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .ov-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .ov-actions .btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:#fff;font-size:12.5px;padding:9px 12px}
+  .ov-actions .btn.primary{background:linear-gradient(150deg,#f8b452,#ef8f1f);border-color:#e08a1c;color:#fff}
+  @media (max-width:420px){ .ov-actions .btn{flex:1 1 auto;justify-content:center} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="back" href="index.html" aria-label="놀이터로 돌아가기">←</a>
+    <div class="brand">
+      <div class="logo">🦊</div>
+      <div class="brand-t">
+        <b>오알티 움직이는 영상</b>
+        <small>Oxford Reading Tree Stage 1 · 54편</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>책이 움직이는 영상으로!</h1>
+    <p>핫세맘이 알려준 오알티(Oxford Reading Tree) Stage 1 애니메이션 모음이에요. 누르면 바로 재생되고, 본 영상은 ✓로 표시돼요.</p>
+    <div class="chips">
+      <span class="chip on">🦊 Stage 1 · 54편</span>
+      <span class="chip">🎬 몰아보기 2편</span>
+      <span class="chip" id="chipSeen">✓ 본 영상 0편</span>
+    </div>
+  </div>
+
+  <h2>핫세맘이 보낸 영상 <span class="n">1</span></h2>
+  <div class="feat">
+    <button class="feat-thumb" data-open="HebqDYFZmPM" aria-label="Stage 1 The Headache 재생">
+      <img src="https://i.ytimg.com/vi/HebqDYFZmPM/hqdefault.jpg" alt="Stage 1 - The Headache 표지" loading="lazy">
+      <span class="playbtn"><span>▶</span></span>
+    </button>
+    <div class="feat-body">
+      <span class="k">Stage 1 · 1분 3초</span>
+      <span class="t">The Headache</span>
+      <span class="d">핫세맘이 "오알티 움직이는 영상정보"로 보내준 그 영상이에요. 킵퍼 가족 이야기로 시작해 보세요.</span>
+      <div class="row">
+        <button class="btn primary" data-open="HebqDYFZmPM">▶ 바로 재생</button>
+        <a class="btn" href="https://youtu.be/HebqDYFZmPM" target="_blank" rel="noopener">YouTube에서 열기</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>몰아보기 <span class="n">2</span></h2>
+  <div class="wide" id="wideList"></div>
+
+  <h2>Stage 1 그림책 <span class="n" id="countN">54</span></h2>
+  <div class="tools">
+    <label class="search">
+      <span aria-hidden="true">🔎</span>
+      <input id="q" type="search" placeholder="책 이름으로 찾기 (예: Floppy)" autocomplete="off">
+    </label>
+    <button class="filter" id="onlyUnseen" aria-pressed="false">안 본 것만</button>
+  </div>
+  <div class="progress">
+    <span id="pTxt">0 / 54</span>
+    <span class="pbar"><i id="pBar"></i></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>그런 책은 없어요. 다른 이름으로 찾아볼까요?</div>
+
+  <div class="note">
+    <b>알아 두세요</b>
+    <ul>
+      <li>영상은 <b>Booky Cartoons</b> 유튜브 채널의 원본을 그대로 틀어요. 페이지에 영상을 따로 저장하지 않아요.</li>
+      <li>유튜브에서 재생되기 때문에 <b>광고가 나올 수 있어요.</b> 영상이 안 보이면 <b>YouTube에서 열기</b>를 눌러 주세요.</li>
+      <li>채널에 Stage 1 이 <b>54권</b> 올라와 있고, 1~20편·21~40편은 <b>몰아보기</b>로도 볼 수 있어요.</li>
+      <li>✓ 표시(본 영상)는 이 기기 브라우저에만 저장돼요.</li>
+    </ul>
+  </div>
+
+  <footer>Pickle이 해율이를 위해 만든 페이지예요 🥒</footer>
+</div>
+
+<!-- player -->
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="영상 재생">
+  <div class="ov-in">
+    <div class="ov-top">
+      <div class="ttl"><b id="ovTitle">—</b><small id="ovSub">—</small></div>
+      <button class="x" id="ovClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="frame" id="ovFrame"></div>
+    <div class="ov-actions">
+      <button class="btn" id="ovPrev">◀ 이전</button>
+      <button class="btn primary" id="ovNext">다음 영상 ▶</button>
+      <a class="btn" id="ovYT" href="#" target="_blank" rel="noopener">YouTube에서 열기</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // 채널(@BookyCartoons) 공개 영상 목록 (2026-11-29 확인)
+  var VIDEOS = [
+    {id:"ceV9aJvCDSY", t:"1–20 of Oxford Reading Tree Level 1", d:"16:22", kind:"comp"},
+    {id:"SrWq04MydcA", t:"21-40 of Oxford Reading Tree Level 1", d:"18:30", kind:"comp"},
+    {id:"cAlB8cFPcwc", t:"The Ice Cream", d:"0:34"},
+    {id:"QtlhFEAuOXs", t:"Can You See Me?", d:"0:34"},
+    {id:"6VMphcqsOiw", t:"Floppy’s Bone", d:"0:52"},
+    {id:"GmpCPTwW3t8", t:"The Sand Castle", d:"0:57"},
+    {id:"aCV6G674fvc", t:"Go Away, Cat", d:"0:43"},
+    {id:"N8xxR1vxoog", t:"Go On, Mum!", d:"0:49"},
+    {id:"RzXc4WsaGMM", t:"Top Dog", d:"0:51"},
+    {id:"IeDDrW2Yszs", t:"Look After Me", d:"0:44"},
+    {id:"ss88egA_YB4", t:"What Dogs Like", d:"0:46"},
+    {id:"R1w9CYrT2jk", t:"Presents for Dad", d:"0:46"},
+    {id:"Cq9N6pg5y_0", t:"Kipper‘s Diary", d:"1:06"},
+    {id:"C5MZSatO_Eo", t:"Big Feet", d:"0:59"},
+    {id:"lu8QpXQfM20", t:"Go Away, Floppy", d:"0:40"},
+    {id:"0yH768CoN3E", t:"The Mud Pie", d:"0:38"},
+    {id:"XBckuGQO560", t:"Reds and Blues", d:"0:47"},
+    {id:"UlWKTIHUPmM", t:"Hide and Seek", d:"0:47"},
+    {id:"5YKX3IxKsew", t:"Shopping", d:"0:46"},
+    {id:"FKqWZivliXc", t:"What a DIN!", d:"0:38"},
+    {id:"zSfA2dANtbs", t:"See Me Skip", d:"0:35"},
+    {id:"xpRi2l_DlF4", t:"Look at Me", d:"0:34"},
+    {id:"adCfKAdf7CY", t:"Goal!", d:"0:55"},
+    {id:"7AHpVfeLT2I", t:"Making Faces", d:"0:49"},
+    {id:"H5jz2TsNlJY", t:"The Journey", d:"1:03"},
+    {id:"J5lfshinCqg", t:"Who Did That?", d:"0:43"},
+    {id:"APLW3ZHeknU", t:"What a Mess!", d:"0:50"},
+    {id:"yKOqYkF51Zc", t:"The Pet Shop", d:"0:40"},
+    {id:"CvAt7sU5DU8", t:"Good Old Mum", d:"0:44"},
+    {id:"UpS4Eag4rE4", t:"Push!", d:"1:01"},
+    {id:"yYS6HjxEGFY", t:"Fancy Dress", d:"0:59"},
+    {id:"NiborjNsAAI", t:"At The Park", d:"0:53"},
+    {id:"HebqDYFZmPM", t:"The Headache", d:"1:03"},
+    {id:"kTMwXIj0aLs", t:"I See", d:"1:09"},
+    {id:"CA0P9sai6u0", t:"Up You Go", d:"1:15"},
+    {id:"8A5rh0yYHlA", t:"Get Dad", d:"1:06"},
+    {id:"eOjSWISb-j8", t:"Floppy Did This!", d:"1:00"},
+    {id:"3ozSBXVagUk", t:"Get On", d:"0:44"},
+    {id:"5xgEki0_6D8", t:"Is It?", d:"0:59"},
+    {id:"B9A7RehAfzU", t:"Fun At The Beach", d:"0:42"},
+    {id:"onyvT5s8HkI", t:"The Pancake", d:"0:39"},
+    {id:"-MTlRzCpKmE", t:"A Good Trick", d:"0:46"},
+    {id:"R2Yb0ydw4l4", t:"Six In A Bed", d:"0:41"},
+    {id:"St7G0FQEO2I", t:"Who Is It?", d:"0:40"},
+    {id:"uMFJbH4tsb4", t:"Floppy, Floppy", d:"0:42"},
+    {id:"zGxXHtLqmtQ", t:"The Hedgehog", d:"0:51"},
+    {id:"o_q9mCvHbnw", t:"Fetch!", d:"0:55"},
+    {id:"bYOeRkiPC-c", t:"The Apple", d:"0:49"},
+    {id:"Rrdmdz8czcM", t:"The Big Box", d:"0:54"},
+    {id:"HXn0j_EEAmo", t:"The Street Fair", d:"1:03"},
+    {id:"zzNu_G3_1Uw", t:"The Library", d:"0:46"},
+    {id:"LMMrc5dYeFc", t:"The Lost Teddy", d:"0:50"},
+    {id:"lwL8qVZ71sU", t:"Look Out!", d:"0:36"},
+    {id:"Rfrws-NbdsE", t:"The Swing Ball", d:"0:51"},
+    {id:"21NJow5yJiQ", t:"Getting Up", d:"0:36"},
+    {id:"mZBLFmLOsB4", t:"At School", d:"0:46"}
+  ];
+
+  var STORIES = VIDEOS.filter(function(v){ return v.kind !== "comp"; });
+  var STORE = "ort-moving-seen-v1";
+  var seen = {};
+  try { seen = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch(e){ seen = {}; }
+
+  var grid = document.getElementById("grid");
+  var wideList = document.getElementById("wideList");
+  var empty = document.getElementById("empty");
+  var q = document.getElementById("q");
+  var onlyUnseen = document.getElementById("onlyUnseen");
+  var pTxt = document.getElementById("pTxt");
+  var pBar = document.getElementById("pBar");
+  var chipSeen = document.getElementById("chipSeen");
+  var countN = document.getElementById("countN");
+  var filterUnseen = false;
+
+  function thumb(id, cls){
+    var img = document.createElement("img");
+    img.loading = "lazy";
+    img.alt = "";
+    img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/mqdefault.jpg";
+    img.addEventListener("error", function(){
+      img.style.display = "none";
+      if (img.parentNode) img.parentNode.style.background = "linear-gradient(140deg,#f7e3c8,#e9c79c)";
+    });
+    return img;
+  }
+
+  function seenCount(){
+    var n = 0;
+    for (var i = 0; i < STORIES.length; i++){ if (seen[STORIES[i].id]) n++; }
+    return n;
+  }
+
+  function saveSeen(){
+    try { localStorage.setItem(STORE, JSON.stringify(seen)); } catch(e){}
+  }
+
+  function refreshProgress(){
+    var n = seenCount(), total = STORIES.length;
+    pTxt.textContent = n + " / " + total;
+    pBar.style.width = (total ? (n / total * 100) : 0) + "%";
+    chipSeen.textContent = "✓ 본 영상 " + n + "편";
+    countN.textContent = String(total);
+  }
+
+  // 몰아보기
+  var comps = VIDEOS.filter(function(v){ return v.kind === "comp"; });
+  comps.forEach(function(v){
+    var b = document.createElement("button");
+    b.className = "wcard";
+    b.type = "button";
+    b.setAttribute("data-open", v.id);
+    var th = document.createElement("div");
+    th.className = "th";
+    th.appendChild(thumb(v.id));
+    var pl = document.createElement("span");
+    pl.className = "pl"; pl.textContent = "▶";
+    th.appendChild(pl);
+    var bb = document.createElement("div");
+    bb.className = "bb";
+    var tt = document.createElement("span");
+    tt.className = "tt";
+    tt.textContent = v.id === "ceV9aJvCDSY" ? "1~20편 몰아보기" : "21~40편 몰아보기";
+    var dd = document.createElement("span");
+    dd.className = "dd";
+    dd.textContent = (v.id === "ceV9aJvCDSY" ? "20권이 16분에 쭉" : "20권이 18분에 쭉") + " · " + v.d;
+    bb.appendChild(tt); bb.appendChild(dd);
+    b.appendChild(th); b.appendChild(bb);
+    wideList.appendChild(b);
+  });
+
+  // 그림책 목록
+  var cards = [];
+  STORIES.forEach(function(v, i){
+    var b = document.createElement("button");
+    b.className = "card";
+    b.type = "button";
+    b.setAttribute("data-open", v.id);
+    b.setAttribute("data-id", v.id);
+    b.setAttribute("aria-label", "Stage 1 " + v.t + " " + v.d + " 재생");
+
+    var th = document.createElement("div");
+    th.className = "th";
+    th.appendChild(thumb(v.id));
+    var no = document.createElement("span");
+    no.className = "no"; no.textContent = String(i + 1);
+    var pl = document.createElement("span");
+    pl.className = "pl";
+    var ic = document.createElement("i"); ic.textContent = "▶";
+    pl.appendChild(ic);
+    var dur = document.createElement("span");
+    dur.className = "dur"; dur.textContent = v.d;
+    th.appendChild(no); th.appendChild(pl); th.appendChild(dur);
+
+    var cap = document.createElement("div");
+    cap.className = "cap";
+    var tt = document.createElement("span");
+    tt.className = "tt"; tt.textContent = v.t;
+    var st = document.createElement("span");
+    st.className = "st";
+    st.textContent = seen[v.id] ? "✓ 봤어요" : "○ 아직";
+    cap.appendChild(tt); cap.appendChild(st);
+
+    b.appendChild(th); b.appendChild(cap);
+    if (seen[v.id]) b.classList.add("seen");
+
+    b.addEventListener("click", function(){ open(v); });
+    grid.appendChild(b);
+    cards.push({el: b, v: v, st: st, no: i + 1});
+  });
+
+  function applyFilter(){
+    var term = (q.value || "").trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var okTerm = !term || c.v.t.toLowerCase().indexOf(term) !== -1 || String(c.no) === term;
+      var okSeen = !filterUnseen || !seen[c.v.id];
+      var show = okTerm && okSeen;
+      c.el.hidden = !show;
+      if (show) shown++;
+    });
+    empty.hidden = shown !== 0;
+  }
+
+  q.addEventListener("input", applyFilter);
+  onlyUnseen.addEventListener("click", function(){
+    filterUnseen = !filterUnseen;
+    onlyUnseen.classList.toggle("on", filterUnseen);
+    onlyUnseen.setAttribute("aria-pressed", filterUnseen ? "true" : "false");
+    applyFilter();
+  });
+
+  // 재생 오버레이
+  var ov = document.getElementById("ov");
+  var ovFrame = document.getElementById("ovFrame");
+  var ovTitle = document.getElementById("ovTitle");
+  var ovSub = document.getElementById("ovSub");
+  var ovYT = document.getElementById("ovYT");
+  var current = -1;
+  var lastFocus = null;
+
+  function byId(id){
+    for (var i = 0; i < VIDEOS.length; i++){ if (VIDEOS[i].id === id) return i; }
+    return -1;
+  }
+
+  function open(v){
+    var idx = byId(v.id);
+    if (idx < 0) return;
+    current = idx;
+    lastFocus = document.activeElement;
+    ovTitle.textContent = v.kind === "comp" ? (v.id === "ceV9aJvCDSY" ? "1~20편 몰아보기" : "21~40편 몰아보기") : ("Stage 1 · " + v.t);
+    ovSub.textContent = (v.kind === "comp" ? "Oxford Reading Tree Level 1 · " : "") + v.d;
+    ovYT.href = "https://youtu.be/" + v.id;
+
+    ovFrame.innerHTML = "";
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id) +
+            "?autoplay=1&rel=0&playsinline=1&modestbranding=1";
+    f.title = v.t;
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    ovFrame.appendChild(f);
+
+    ov.hidden = false;
+    document.body.classList.add("lock");
+    document.getElementById("ovClose").focus();
+
+    if (v.kind !== "comp" && !seen[v.id]){
+      seen[v.id] = Date.now();
+      saveSeen();
+      var c = null;
+      for (var i = 0; i < cards.length; i++){ if (cards[i].v.id === v.id){ c = cards[i]; break; } }
+      if (c){ c.el.classList.add("seen"); c.st.textContent = "✓ 봤어요"; }
+      refreshProgress();
+      applyFilter();
+    }
+  }
+
+  function closeOv(){
+    ov.hidden = true;
+    ovFrame.innerHTML = "";
+    document.body.classList.remove("lock");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.querySelectorAll("[data-open]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var id = el.getAttribute("data-open");
+      var idx = byId(id);
+      if (idx >= 0) open(VIDEOS[idx]);
+    });
+  });
+
+  document.getElementById("ovClose").addEventListener("click", closeOv);
+  ov.addEventListener("click", function(e){ if (e.target === ov) closeOv(); });
+  document.addEventListener("keydown", function(e){
+    if (ov.hidden) return;
+    if (e.key === "Escape") closeOv();
+    if (e.key === "ArrowRight") document.getElementById("ovNext").click();
+    if (e.key === "ArrowLeft") document.getElementById("ovPrev").click();
+  });
+  document.getElementById("ovNext").addEventListener("click", function(){
+    var n = (current + 1) % VIDEOS.length;
+    open(VIDEOS[n]);
+  });
+  document.getElementById("ovPrev").addEventListener("click", function(){
+    var n = (current - 1 + VIDEOS.length) % VIDEOS.length;
+    open(VIDEOS[n]);
+  });
+
+  refreshProgress();
+  applyFilter();
+})();
+</script>
+</body>
+</html>
