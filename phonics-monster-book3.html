@@ -1080,10 +1080,11 @@ document.addEventListener('click', function(e){
   var bd=t.closest('[data-blend]');
   if(bd){
     e.preventDefault(); e.stopPropagation();
-    var box=bd.closest('.word, .pair, .blkrow');
-    var onEl=box?box.querySelector('.blk[data-part="on"]'):null;
-    var rEl=box?box.querySelector('.blk[data-part="rime"]'):null;
     var w=bd.getAttribute('data-blend');
+    var box=bd.closest('.word, .pairblk, .blkrow');
+    var q=(window.CSS && CSS.escape) ? CSS.escape(w) : w;
+    var onEl=box?box.querySelector('.blk[data-part="on"][data-w="'+q+'"]'):null;
+    var rEl=box?box.querySelector('.blk[data-part="rime"][data-w="'+q+'"]'):null;
     var sp=splitWord(w);
     runSeq([
       {say:sayOnset(sp.on), el:onEl, gap:380},
