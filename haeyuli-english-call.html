@@ -704,6 +704,7 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
   /* ================= 상태 ================= */
   var S = {
     screen: 'home', topic: null, turn: 0, gen: 0, busy: false, answered: false,
+    bookWait: null, bookMicT: null,
     code: 'HAEYUL2026', photos: [], progress: {},
     rate: 'normal', muted: false, ko: false, stars: 0,
     boardCards: [], boardIdx: 0, boardCap: { en: '', ko: '' },
@@ -1124,6 +1125,13 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
     return false;
   }
   function idleWait(msg) {
+    if (S.bookWait) {
+      /* 책 읽기: 조용해도 자동으로 넘어가지 않고 계속 기다린다 */
+      setStatus(SR ? '듣고 있어요 🎤 · 따라 말해 봐요' : '따라 말해 보고 ▶ 다음을 눌러요');
+      if (SR && S.auto) armBookMic(S.gen);
+      else toast(msg || '준비되면 🎤 마이크를 누르거나 ▶ 다음을 눌러 주세요!');
+      return;
+    }
     setStatus('🎤 누르면 다시 들을 수 있어요');
     toast(msg || '준비되면 🎤 마이크를 누르거나 아래 버튼을 눌러 말해 보세요!');
   }
@@ -1133,7 +1141,7 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
       idleWait('아직 말이 안 들렸어요. 준비되면 🎤 마이크를 누르거나 아래 버튼을 눌러 말해 보세요!');
       return;
     }
-    if (echoLike || isTeacherEcho(clean)) {
+    if ((echoLike || isTeacherEcho(clean)) && !S.bookWait) {
       idleWait('선생님 말소리가 들렸어요. 이번엔 해율이 목소리로 들려줄래? 🎤');
       return;
     }
@@ -1335,6 +1343,10 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
   function showHint() {
     var turn = currentTurn();
     if (!turn || !turn.hint) return;
+    if (isBookMode()) { /* 책 읽기에서는 지금 따라 말할 페이지 문장을 보여 준다 */
+      showHintLine(S.bookWait ? S.bookWait.target : bookTarget(turn));
+      return;
+    }
     $('#hintKo').textContent = turn.hint.ko;
     $('#hintSay').textContent = turn.hint.say;
     $('#hintCard').classList.add('on');
@@ -1375,9 +1387,10 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
   }
 
   /* ================= 책 읽기(따라 읽기) =================
-     책 주제는 페이지를 읽어 주고 "따라 해 봐"라고 한 뒤
-     마이크를 기다리지 않고 틈 없이 바로 다음 페이지로 넘어간다.
-     일반 회화(색깔·동물·사진)는 지금처럼 아이 발화를 기다린다. */
+     책 주제도 일반 회화와 똑같이, "Try saying it!" 뒤에 아이가 실제로
+     따라 말할 때까지 마이크를 켜고 넉넉히 기다린다. 자동으로 넘어가지 않는다.
+     - 아이가 따라 말하면 → 칭찬 + 별 1개 + 다음 페이지
+     - 아직 못 말하면   → 계속 기다리며, ▶ 다음 / 💡 힌트 / 🔁 다시 로 직접 넘길 수 있다 */
   function isBookMode() { return !!(S.topic && S.topic.book && !S.topic.dynamic); }
   function isBookLastTurn() {
     var turns = currentTurns();
@@ -1397,6 +1410,82 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
     }
     return out;
   }
+  /* 따라 말할 한 문장 (페이지 글이 두 문장이면 첫 문장만 따라 한다) */
+  function bookTarget(turn) {
+    var cap = String((turn && turn.cap && turn.cap.en) || '').trim();
+    var lines = bookReadLines(turn);
+    var src = cap || String((lines[0] && lines[0].en) || '').trim();
+    if (!src) return '';
+    var m = src.match(/^(.+?[.!?])(?:\s|$)/);
+    return (m ? m[1] : src).trim();
+  }
+  function clearBookMic() {
+    if (S.bookMicT) { clearTimeout(S.bookMicT); S.bookMicT = null; }
+  }
+  /* 대기 중 마이크가 꺼져 있으면 다시 켠다 — 아이가 말할 때까지 계속 들을 준비 */
+  function armBookMic(gen) {
+    clearBookMic();
+    if (gen !== S.gen || !S.bookWait) return;
+    if (!SR) { setStatus('따라 말해 보고 ▶ 다음을 눌러요'); return; }
+    if (!S.auto) return;
+    if (S.bookWait.tries >= 12) { setStatus('🎤 마이크를 누르면 다시 들려요 · ▶ 다음도 돼요'); return; }
+    if (S.listening || S.speaking || S.busy) {
+      S.bookMicT = setTimeout(function () { armBookMic(gen); }, 600);
+      return;
+    }
+    S.bookWait.tries += 1;
+    startListening();
+    S.bookMicT = setTimeout(function () { armBookMic(gen); }, 1200);
+  }
+  /* 따라 말하기 대기 화면: 마이크를 켜고, 아이가 말할 때까지 멈춰 있는다 */
+  function bookWaitForChild(target, gen) {
+    S.bookWait = { target: target, tries: 0, at: Date.now() };
+    S.busy = false; S.answered = false;
+    showChildLine('');
+    renderBookChips(target);
+    if (target) showHintLine(target);
+    setStatus(SR ? '듣고 있어요 🎤 · 따라 말해 봐요' : '따라 말해 보고 ▶ 다음을 눌러요');
+    armBookMic(gen);
+  }
+  /* 마이크가 없어도 누를 수 있는 "따라 말하기" 버튼 */
+  function renderBookChips(target) {
+    var row = $('#answerRow');
+    row.innerHTML = '';
+    if (!target) return;
+    var b = document.createElement('button');
+    b.className = 'chip';
+    b.type = 'button';
+    b.textContent = '🎤 ' + target;
+    b.addEventListener('click', function () {
+      if (S.busy || !S.bookWait) return;
+      submitAnswer(S.bookWait.target, 'touch');
+    });
+    row.appendChild(b);
+    row.scrollLeft = 0;
+  }
+  /* 아이가 따라 말했을 때: 칭찬 + 별 1개 + 다음 페이지 */
+  async function bookFollowDone(said) {
+    var w = S.bookWait;
+    if (!w) return;
+    S.bookWait = null;
+    clearBookMic();
+    S.busy = true; S.answered = true;
+    stopListening();
+    setChipsEnabled(false);
+    var gen = ++S.gen;
+    if (said) showChildLine(said);
+    awardStar();
+    var pr = pick(PRAISE);
+    pushBubble(pr.en, pr.ko);
+    await speakAndWait(pr.en);
+    if (gen !== S.gen) return;
+    await sleep(220);
+    if (gen !== S.gen) return;
+    S.turn += 1;
+    saveProgress();
+    nextStep();
+  }
+
   async function readBookStep(turn, gen) {
     var last = isBookLastTurn();
     var lines = bookReadLines(turn);
@@ -1421,7 +1510,7 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
     }
 
     /* 2) "따라 해 봐" 안내 + 따라 할 문장을 한 번 더 천천히 */
-    var target = String((turn.cap && turn.cap.en) || (lines[0] && lines[0].en) || '').trim();
+    var target = bookTarget(turn);
     pushBubble('Try saying it!', '같이 따라 해 봐!');
     await speakAndWait('Try saying it!');
     if (gen !== S.gen) return;
@@ -1430,14 +1519,11 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
       await speakAndWait(target, 0.66);
       if (gen !== S.gen) return;
     }
-
-    /* 3) 기다리지 않고 바로 다음 페이지 */
-    awardStar();
-    await sleep(260);
+    await sleep(240);
     if (gen !== S.gen) return;
-    S.turn += 1;
-    saveProgress();
-    nextStep();
+
+    /* 3) 여기서 바로 넘어가지 않는다 — 아이가 따라 말할 때까지 마이크를 켜고 기다린다 */
+    bookWaitForChild(target, gen);
   }
 
   function applyTurnCard(turn) {
@@ -1464,6 +1550,7 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
   async function nextStep() {
     if (!S.topic) return;
     var gen = ++S.gen;
+    S.bookWait = null; clearBookMic();
     S.busy = true; S.answered = false;
     setChipsEnabled(false);
     clearHint();
@@ -1528,8 +1615,10 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
   async function submitAnswer(text, via) {
     if (!S.topic || S.busy || S.answered) return;
     if (isBookMode()) {
-      /* 책 읽기는 멈추지 않는다 — 아이가 따라 말하면 보여 주기만 하고 흐름은 계속 */
-      if (via === 'voice' && meaningfulSpeech(text)) showChildLine(text);
+      /* 책 읽기: 따라 말하기 대기 중에 아이가 말했을 때만 다음 페이지로 넘어간다 */
+      if (!S.bookWait) return;
+      if (via === 'voice' && !meaningfulSpeech(text)) return;
+      await bookFollowDone(via === 'voice' ? String(text || '').replace(/\s+/g, ' ').trim() : S.bookWait.target);
       return;
     }
     if (via === 'voice') {
@@ -1575,6 +1664,7 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
   }
 
   function endTopic() {
+    S.bookWait = null; clearBookMic();
     stopListening();
     cancelSpeech();
     var tp = S.topic;
@@ -1601,6 +1691,7 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
     S.topic = tp;
     S.turn = 0;
     S.gen += 1;
+    S.bookWait = null; clearBookMic();
     S.photoIdx = 0;
     S.busy = true; S.answered = false;
     S.stars = 0;
@@ -1629,6 +1720,7 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
   }
   function leaveCall() {
     S.gen += 1;
+    S.bookWait = null; clearBookMic();
     cancelSpeech();
     stopListening();
     stopCamera();
@@ -1818,6 +1910,7 @@ const ASSETS = {"pickle": {"smile": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
     });
     $('#btnNext').addEventListener('click', function () {
       if (!S.topic) return;
+      S.bookWait = null; clearBookMic();
       S.gen += 1; cancelSpeech(); stopListening();
       S.turn += 1;
       saveProgress();
