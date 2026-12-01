@@ -1478,6 +1478,7 @@
     if(on){
       requestWake();
       document.getElementById('plannerHint').textContent = '보기 전용';
+      if(T.remain <= 0) T.manual = false;   // 끝난 타이머는 지금 일정으로 되돌리기
       syncAutoTimer();
     }else{
       releaseWake();
