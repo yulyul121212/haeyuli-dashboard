@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>해율이 하루 계획표 · 타이머 · 알람</title>
-<meta name="description" content="해율이의 하루를 동그란 원형 계획표로 한눈에 보고, 시간이 줄어드는 타이머와 알람까지 한 화면에서.">
+<meta name="description" content="해율이의 하루를 시간순 긴 바 계획표로 한눈에 보고, 시간이 줄어드는 타이머와 알람까지 한 화면에서.">
 <meta name="theme-color" content="#ff8a3d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -126,6 +126,91 @@
   .arc.done{opacity:.42}
   .arc.now{filter:brightness(1.06) drop-shadow(0 0 5px rgba(255,255,255,.95))}
   .handDot{filter:drop-shadow(0 1px 3px rgba(0,0,0,.25))}
+
+  /* ── 긴 바 타임라인 (기본 보기) ── */
+  .viewSwitch{display:flex;gap:4px;background:#f6efe6;border-radius:999px;padding:4px;flex:0 0 auto}
+  .vchip{
+    border:0;background:transparent;cursor:pointer;border-radius:999px;
+    padding:8px 11px;min-height:38px;font-size:12.5px;font-weight:900;color:#8a7f72;
+    display:inline-flex;align-items:center;gap:4px;white-space:nowrap;letter-spacing:-.01em;
+  }
+  .vchip.on{background:#fff;color:#c4551a;box-shadow:0 2px 8px rgba(140,88,40,.16)}
+  .vchip:active{transform:scale(.97)}
+
+  .barView{min-width:0}
+  .tlScroll{
+    max-height:clamp(340px, 72dvh, 820px);
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;padding-right:2px;scrollbar-width:thin;
+  }
+  .tlScroll.fadeTop{-webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 22px, #000 100%);mask-image:linear-gradient(to bottom, transparent 0, #000 22px, #000 100%)}
+  .tlScroll.fadeBot{-webkit-mask-image:linear-gradient(to bottom, #000 0, #000 calc(100% - 22px), transparent 100%);mask-image:linear-gradient(to bottom, #000 0, #000 calc(100% - 22px), transparent 100%)}
+  .tlScroll.fadeTop.fadeBot{-webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);mask-image:linear-gradient(to bottom, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%)}
+  .tl{position:relative;padding:8px 0 6px}
+  .tlRows{display:flex;flex-direction:column;gap:10px}
+  .tlrow{position:relative;display:flex;height:var(--h,72px);min-width:0}
+  .tlbar{
+    flex:1 1 auto;min-width:0;width:100%;height:100%;
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;
+    border:0;cursor:pointer;text-align:left;color:var(--ink);
+    border-radius:18px;padding:8px 10px 8px 12px;
+    position:relative;overflow:hidden;
+    transition:transform .12s ease, opacity .2s ease;
+  }
+  .tlbar:active{transform:scale(.995)}
+  .tlicon{
+    width:38px;height:38px;border-radius:13px;background:#fff;
+    display:grid;place-items:center;font-size:21px;line-height:1;
+    box-shadow:0 2px 6px rgba(120,80,40,.10);
+  }
+  .tltxt{min-width:0;display:block}
+  .tltxt b{
+    display:block;font-size:16.5px;font-weight:900;letter-spacing:-.02em;line-height:1.24;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .tltxt .tltime{
+    display:block;font-size:12.5px;font-weight:800;color:#8a7f72;margin-top:1px;
+    font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .tlstar{
+    width:36px;height:36px;border-radius:12px;border:0;cursor:pointer;
+    background:rgba(255,255,255,.92);font-size:17px;line-height:1;
+    display:grid;place-items:center;box-shadow:0 1px 4px rgba(120,80,40,.12);
+  }
+  .tlstar:active{transform:scale(.94)}
+  .tlbar.done{opacity:.55}
+  .tlbar.done .tltxt b{text-decoration:line-through;color:#8f877c}
+  .tlbar.cur{outline:3px solid rgba(255,95,143,.55);outline-offset:-3px}
+  .tlgap{
+    display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;min-width:0;
+    border:2px dashed #eeddc9;border-radius:14px;background:#fffdf9;
+    color:#a3978a;font-size:12px;font-weight:800;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .tlgap b{color:#8a7f72;font-weight:900}
+  .tlempty{
+    border:2px dashed var(--line);border-radius:18px;padding:22px 14px;text-align:center;
+    color:var(--muted);font-size:13.5px;font-weight:800;line-height:1.55;background:#fffdfb;
+  }
+  .tlempty b{color:#5b5348}
+  .nowline{
+    position:absolute;left:0;right:0;height:0;border-top:2.5px solid #ff5f8f;
+    pointer-events:none;z-index:6;
+    box-shadow:0 -1.5px 0 rgba(255,255,255,.9);
+    transition:top .4s linear;
+  }
+  .nowline .nowdot{
+    position:absolute;left:-1px;top:-6.5px;width:11px;height:11px;border-radius:50%;
+    background:#ff5f8f;box-shadow:0 0 0 2.5px #fff;
+  }
+  .nowline .nowpill{
+    position:absolute;right:6px;top:-11.5px;height:23px;padding:0 9px;
+    display:none;align-items:center;border-radius:999px;
+    background:#fff;border:1.5px solid #ff5f8f;color:#e5325b;
+    font-size:11px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;
+    box-shadow:0 2px 8px rgba(255,95,143,.28);
+  }
+  .nowline.showpill .nowpill{display:inline-flex}
 
   .prog{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;font-weight:800;color:#8a7f72}
   .prog .bar{flex:1 1 auto;height:8px;border-radius:999px;background:#f4ece3;overflow:hidden}
@@ -397,7 +482,7 @@
   body.widget .layout{
     gap:6px;height:100%;min-height:0;
     grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto minmax(0,1fr);
+    grid-template-rows:minmax(0,3fr) minmax(0,2fr);
     align-items:stretch;
   }
   body.widget .panel{
@@ -410,7 +495,19 @@
   body.widget .editOnly,
   body.widget .widgetHide{display:none !important}
   body.widget .tabs{display:none !important}
-  body.widget #planView{display:contents}
+  body.widget #plannerPanel{align-items:stretch;justify-content:flex-start}
+  body.widget #planView{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%}
+  body.widget .barView{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%}
+  body.widget .tlScroll{flex:1 1 auto;max-height:none;min-height:0;overflow-y:auto;overflow-x:hidden}
+  body.widget .tlRows{gap:12px}
+  body.widget .tlrow{min-height:calc(var(--h,72px) + 18px)}
+  body.widget .tlbar{border-radius:20px;padding:10px 14px}
+  body.widget .tlicon{width:46px;height:46px;border-radius:15px;font-size:26px}
+  body.widget .tltxt b{font-size:clamp(17px,2.6dvh,24px)}
+  body.widget .tltxt .tltime{font-size:clamp(12.5px,1.75dvh,16px)}
+  body.widget .tlstar{display:none}
+  body.widget .viewSwitch{display:none !important}
+  body.widget #ringView{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
   body.widget #hwView{display:none !important}
   body.widget .banner{margin-bottom:4px;padding:6px 10px;border-radius:14px;width:100%}
   body.widget .banner .bemo{font-size:20px}
@@ -454,7 +551,7 @@
   <div class="wrap">
     <div class="brand">
       <span class="eyebrow">🥒 해율이 하루 계획표</span>
-      <h1>오늘 하루를 동그랗게</h1>
+      <h1>오늘 하루를 길게, 한눈에</h1>
       <span class="sub" id="hdrSub"><b id="hdrDate">12월 1일 화요일</b> · 지금 <b id="hdrClock">오후 4:00</b></span>
     </div>
     <div class="hbtns">
@@ -476,9 +573,13 @@
         </div>
 
         <div class="phead">
-          <h2 id="plannerTitle">🕐 오늘의 동그란 계획표</h2>
+          <h2 id="plannerTitle">🕐 오늘의 계획표</h2>
+          <span class="hint" id="plannerHint">시간순 타임라인</span>
           <span class="spacer"></span>
-          <span class="hint" id="plannerHint">하루 24시간</span>
+          <div class="viewSwitch" id="viewSwitch" role="group" aria-label="계획표 보기 방식">
+            <button class="vchip on" id="viewBar" type="button" data-view="bar" aria-pressed="true" title="시간순 긴 바 타임라인">📊 긴 바</button>
+            <button class="vchip" id="viewRing" type="button" data-view="ring" aria-pressed="false" title="24시간 원형 계획표">⭕ 원형</button>
+          </div>
         </div>
 
         <div id="planView" role="tabpanel" aria-labelledby="tabPlan">
@@ -490,6 +591,19 @@
           </div>
         </div>
 
+        <div class="barView" id="barView">
+          <div class="tlScroll" id="tlScroll">
+            <div class="tl" id="tl">
+              <div class="tlRows" id="tlRows"></div>
+              <div class="nowline" id="nowLine" hidden aria-hidden="true">
+                <span class="nowdot"></span>
+                <span class="nowpill" id="nowLabel">지금</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ringView" hidden>
         <div class="ringBox">
           <svg id="ringSvg" viewBox="0 0 420 420" role="img" aria-label="24시간 원형 하루 계획표">
             <defs>
@@ -514,6 +628,7 @@
             <span class="rcDate" id="rcDate">12월 1일 화요일</span>
           </div>
         </div>
+        </div><!-- /ringView -->
 
         <div class="prog"><span id="progText">오늘 0개 중 0개 완료</span><span class="bar"><i id="progBar"></i></span><span id="progPct">0%</span></div>
 
@@ -552,7 +667,7 @@
           </form>
 
           <div class="list" id="itemList"></div>
-          <p class="note">계획을 바꾸면 동그라미가 바로 다시 그려져요. <b>이 기기에</b> 저장되니 폰·패드 각각 따로 관리돼요. 별(⭐)을 누르면 다 한 일이 돼요. 제목에 <b>숙제</b>가 들어간 계획을 누르면 숙제 목록으로 넘어가요.</p>
+          <p class="note">계획을 바꾸면 <b>긴 바</b>가 바로 다시 그려져요. <b>이 기기에</b> 저장되니 폰·패드 각각 따로 관리돼요. 별(⭐)을 누르면 다 한 일이 돼요. 제목에 <b>숙제</b>가 들어간 계획을 누르면 숙제 목록으로 넘어가요.</p>
         </div>
         </div><!-- /planView -->
 
@@ -900,6 +1015,7 @@
       hwDone: {},
       sound: true,
       widget: false,
+      view: 'bar',
       fam: normCode(code),
       ntfy: {topic:'', on:true}
     };
@@ -934,6 +1050,7 @@
       o.hwDone = (o.hwDone && typeof o.hwDone === 'object') ? o.hwDone : {};
       if(typeof o.sound !== 'boolean') o.sound = true;
       o.widget = !!o.widget;
+      o.view = (o.view === 'ring') ? 'ring' : 'bar';
       o.fam = code;
       if(!o.ntfy || typeof o.ntfy !== 'object') o.ntfy = {topic:'', on:true};
       o.ntfy.topic = String(o.ntfy.topic || '');
@@ -1169,6 +1286,273 @@
     renderProgress();
   }
 
+  /* ───────── 긴 바 타임라인 (기본 보기) ───────── */
+  var tlRowsEl = document.getElementById('tlRows');
+  var tlScrollEl = document.getElementById('tlScroll');
+  var nowLineEl = document.getElementById('nowLine');
+  var nowPillEl = document.getElementById('nowLabel');
+  var tlMeta = [];
+  var tlCurId = null;
+  var tlCurTimeEl = null;
+  var viewMode = 'bar';
+
+  function tlHeight(span){ return Math.round(Math.max(70, Math.min(138, 58 + span * 0.85))); }
+  function tlRange(it){ return hhmm(toMin(it.start)) + '~' + hhmm(toMin(it.end)); }
+  function tlTimeText(it){
+    if(it.id === tlCurId) return tlRange(it) + ' · ' + minutesLeft(it) + '분 남음';
+    return tlRange(it) + ' · ' + durText(spanOf(it));
+  }
+
+  function tlRowEl(it){
+    var ic = iconOf(it.icon), done = isDone(it), cur = (it.id === tlCurId);
+    var span = spanOf(it), s = toMin(it.start);
+
+    var row = document.createElement('div');
+    row.className = 'tlrow';
+    row.setAttribute('data-kind', 'item');
+    row.setAttribute('data-id', it.id);
+    row.setAttribute('data-s', String(s));
+    row.setAttribute('data-e', String(s + span));
+    row.style.setProperty('--h', tlHeight(span) + 'px');
+
+    var bar = document.createElement('div');
+    bar.className = 'tlbar' + (done ? ' done' : '') + (cur ? ' cur' : '');
+    bar.setAttribute('role', 'button');
+    bar.setAttribute('tabindex', '0');
+    bar.setAttribute('data-id', it.id);
+    bar.setAttribute('aria-label', it.name + ' ' + tlRange(it) + (done ? ' · 다 했어요' : ''));
+    bar.style.background = 'linear-gradient(100deg,' + ic.c + '30 0%,' + ic.c + '16 55%,#fffdfb 100%)';
+    bar.style.borderLeft = '6px solid ' + ic.c;
+
+    var emo = document.createElement('span');
+    emo.className = 'tlicon';
+    emo.setAttribute('aria-hidden', 'true');
+    emo.textContent = ic.e;
+
+    var txt = document.createElement('span');
+    txt.className = 'tltxt';
+    var nm = document.createElement('b'); nm.textContent = it.name;
+    var tm = document.createElement('span');
+    tm.className = 'tltime';
+    tm.textContent = tlTimeText(it);
+    txt.appendChild(nm); txt.appendChild(tm);
+
+    var star = document.createElement('button');
+    star.type = 'button';
+    star.className = 'tlstar';
+    star.setAttribute('data-act', 'done');
+    star.setAttribute('aria-pressed', done ? 'true' : 'false');
+    star.setAttribute('aria-label', it.name + (done ? ' 다 했어요 취소' : ' 다 했어요 표시'));
+    star.textContent = done ? '⭐' : '☆';
+
+    bar.appendChild(emo); bar.appendChild(txt); bar.appendChild(star);
+    row.appendChild(bar);
+    if(cur) tlCurTimeEl = tm;
+    return row;
+  }
+
+  function tlGapEl(s, e, mins){
+    var row = document.createElement('div');
+    row.className = 'tlrow';
+    row.setAttribute('data-kind', 'gap');
+    row.setAttribute('data-s', String(s));
+    row.setAttribute('data-e', String(e));
+    row.style.setProperty('--h', '36px');
+    var box = document.createElement('div');
+    box.className = 'tlgap';
+    var emo = document.createElement('span');
+    emo.textContent = '🎈';
+    var b = document.createElement('b'); b.textContent = '자유 시간';
+    box.appendChild(emo);
+    box.appendChild(b);
+    box.appendChild(document.createTextNode(' · ' + durText(mins) + ' (' + hhmm(s) + '~' + hhmm(e) + ')'));
+    row.appendChild(box);
+    return row;
+  }
+
+  function measureTimeline(){
+    tlMeta = [];
+    if(!tlRowsEl) return;
+    var kids = tlRowsEl.children;
+    for(var i=0;i<kids.length;i++){
+      var el = kids[i];
+      var kind = el.getAttribute('data-kind');
+      if(!kind) continue;
+      tlMeta.push({
+        kind: kind,
+        id: el.getAttribute('data-id') || '',
+        s: parseFloat(el.getAttribute('data-s')),
+        e: parseFloat(el.getAttribute('data-e')),
+        top: el.offsetTop,
+        h: el.offsetHeight,
+        el: el
+      });
+    }
+  }
+
+  function renderTimeline(){
+    if(!tlRowsEl) return;
+    var prevCur = tlCurId;
+    var cur = currentItem();
+    tlCurId = cur ? cur.id : null;
+    tlCurTimeEl = null;
+    tlRowsEl.textContent = '';
+    tlMeta = [];
+
+    var list = sortedItems().filter(function(it){ return spanOf(it) > 0; });
+    if(!list.length){
+      var e = document.createElement('div');
+      e.className = 'tlempty';
+      e.innerHTML = '<b>아직 계획이 없어요.</b><br>아래 <b>평일 루틴</b>을 누르면 하루가 긴 바에 쭉 채워져요.';
+      tlRowsEl.appendChild(e);
+      if(nowLineEl) nowLineEl.hidden = true;
+      return;
+    }
+    var cursor = null;
+    list.forEach(function(it){
+      var s = toMin(it.start), e2 = s + spanOf(it);
+      if(cursor !== null && s - cursor >= 15) tlRowsEl.appendChild(tlGapEl(cursor, s, s - cursor));
+      tlRowsEl.appendChild(tlRowEl(it));
+      cursor = (cursor === null) ? e2 : Math.max(cursor, e2);
+    });
+    measureTimeline();
+    placeNowLine();
+    if(prevCur !== tlCurId) scrollToCurrent();
+    paintTlFade();
+  }
+
+  function placeNowLine(){
+    if(!nowLineEl) return;
+    if(viewMode !== 'bar' || !tlMeta.length){ nowLineEl.hidden = true; return; }
+    var d = new Date();
+    var now = d.getHours()*60 + d.getMinutes() + d.getSeconds()/60;
+    var y = null, inGap = false, i, m, k, n;
+
+    for(i=0;i<tlMeta.length;i++){
+      m = tlMeta[i];
+      if(y !== null) break;
+      if(m.kind !== 'item' || !(m.e > m.s)) continue;
+      for(k=0;k<2;k++){
+        n = now + k*DAY;
+        if(n >= m.s && n < m.e){ y = m.top + (n - m.s) / (m.e - m.s) * m.h; break; }
+      }
+    }
+    for(i=0;i<tlMeta.length;i++){
+      m = tlMeta[i];
+      if(y !== null) break;
+      if(m.kind !== 'gap' || !(m.e > m.s)) continue;
+      for(k=0;k<2;k++){
+        n = now + k*DAY;
+        if(n >= m.s && n < m.e){ y = m.top + (n - m.s) / (m.e - m.s) * m.h; inGap = true; break; }
+      }
+    }
+    if(y === null){
+      var first = tlMeta[0], last = tlMeta[tlMeta.length-1];
+      y = (now < first.s) ? first.top : last.top + last.h;
+    }
+
+    nowLineEl.hidden = false;
+    nowLineEl.style.top = Math.round(y) + 'px';
+    nowLineEl.classList.toggle('showpill', inGap);
+    if(nowPillEl) nowPillEl.textContent = fmtClock(Math.floor(now));
+    if(tlCurTimeEl){
+      var c = currentItem();
+      if(c) tlCurTimeEl.textContent = tlTimeText(c);
+    }
+  }
+
+  function scrollToCurrent(force){
+    if(!tlScrollEl || viewMode !== 'bar') return;
+    var row = null, i;
+    for(i=0;i<tlMeta.length;i++){
+      if(tlCurId && tlMeta[i].id === tlCurId){ row = tlMeta[i].el; break; }
+    }
+    if(!row){
+      if(!force || !tlMeta.length) return;
+      row = tlMeta[0].el;
+    }
+    var sc = tlScrollEl;
+    if(sc.scrollHeight <= sc.clientHeight + 4){ paintTlFade(); return; }
+    var rr = row.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+    var delta = (rr.top - sr.top) - (sr.height - rr.height) / 2;
+    sc.scrollTop = Math.max(0, Math.min(sc.scrollHeight - sc.clientHeight, sc.scrollTop + delta));
+    paintTlFade();
+  }
+
+  function paintTlFade(){
+    if(!tlScrollEl) return;
+    tlScrollEl.classList.toggle('fadeTop', tlScrollEl.scrollTop > 4);
+    tlScrollEl.classList.toggle('fadeBot', tlScrollEl.scrollTop + tlScrollEl.clientHeight < tlScrollEl.scrollHeight - 4);
+  }
+
+  function paintHint(){
+    var hint = document.getElementById('plannerHint');
+    if(!hint) return;
+    if(curTab !== 'plan'){ hint.textContent = '오전 · 오후'; return; }
+    if(document.body.classList.contains('widget')){ hint.textContent = '보기 전용'; return; }
+    hint.textContent = (viewMode === 'ring') ? '하루 24시간' : '시간순 타임라인';
+  }
+
+  function setView(mode, announce){
+    viewMode = (mode === 'ring') ? 'ring' : 'bar';
+    if(state){ state.view = viewMode; save(); }
+    var barV = document.getElementById('barView'), ringV = document.getElementById('ringView');
+    if(barV) barV.hidden = (viewMode !== 'bar');
+    if(ringV) ringV.hidden = (viewMode !== 'ring');
+    var vb = document.getElementById('viewBar'), vr = document.getElementById('viewRing');
+    if(vb){ vb.classList.toggle('on', viewMode === 'bar'); vb.setAttribute('aria-pressed', String(viewMode === 'bar')); }
+    if(vr){ vr.classList.toggle('on', viewMode === 'ring'); vr.setAttribute('aria-pressed', String(viewMode === 'ring')); }
+    paintHint();
+    if(viewMode === 'bar' && curTab === 'plan'){
+      renderTimeline();
+      scrollToCurrent(true);
+    }else if(nowLineEl){
+      nowLineEl.hidden = true;
+    }
+    if(announce) toast(viewMode === 'bar' ? '📊 긴 바 계획표로 봐요' : '⭕ 원형 계획표로 봐요');
+  }
+
+  document.getElementById('viewSwitch').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-view]');
+    if(!b) return;
+    var m = b.getAttribute('data-view');
+    if(m === viewMode) return;
+    setView(m, true);
+  });
+
+  if(tlRowsEl){
+    tlRowsEl.addEventListener('click', function(ev){
+      var bar = ev.target.closest('.tlbar');
+      if(!bar) return;
+      var id = bar.getAttribute('data-id');
+      var it = state.items.filter(function(x){ return x.id === id; })[0];
+      if(!it) return;
+      if(ev.target.closest('[data-act="done"]')){ togglePlanDone(it); return; }
+      if(isHwItem(it)){ openHomework(it); return; }
+      if(document.body.classList.contains('widget')){ toast(it.name + ' · ' + tlRange(it)); return; }
+      fillForm(it);
+    });
+    tlRowsEl.addEventListener('keydown', function(ev){
+      if(ev.key !== 'Enter' && ev.key !== ' ') return;
+      var bar = ev.target.closest ? ev.target.closest('.tlbar') : null;
+      if(!bar) return;
+      ev.preventDefault();
+      bar.click();
+    });
+  }
+
+  var tlResizeT = 0;
+  if(tlScrollEl) tlScrollEl.addEventListener('scroll', paintTlFade, {passive:true});
+  window.addEventListener('resize', function(){
+    if(viewMode !== 'bar') return;
+    clearTimeout(tlResizeT);
+    tlResizeT = setTimeout(function(){
+      measureTimeline();
+      placeNowLine();
+      scrollToCurrent(true);
+    }, 140);
+  });
+
   function renderProgress(){
     var total = state.items.length, done = doneCount();
     var pct = total ? Math.round(done / total * 100) : 0;
@@ -1224,7 +1608,14 @@
         rows[j].classList.toggle('current', rows[j].getAttribute('data-id') === curId);
       }
       paintTimerLabel();
+      if(viewMode === 'bar') renderTimeline();
     }
+    placeNowLine();
+  }
+
+  function renderPlan(){
+    renderRing();
+    renderTimeline();
   }
 
   /* ───────── 일정 목록 ───────── */
@@ -1299,21 +1690,29 @@
     }
     var act = btn.getAttribute('data-act');
     if(act === 'done'){
-      var wasPlanDone = state.done[id] === todayKey();
-      if(wasPlanDone) delete state.done[id];
-      else state.done[id] = todayKey();
-      save(); renderList(); renderRing(); updateNow();
-      if(!wasPlanDone) notifyMom('⭐ ' + it.name + ' 끝!', '해율이가 "' + it.name + '" 계획을 다 했어요.');
+      togglePlanDone(it);
     }else if(act === 'edit'){
       fillForm(it);
     }else if(act === 'del'){
       state.items = state.items.filter(function(x){ return x.id !== id; });
       delete state.done[id];
       if(editingId === id) resetForm();
-      save(); renderList(); renderRing(); updateNow();
+      save(); renderList(); renderPlan(); updateNow();
       toast('"' + it.name + '" 계획을 지웠어요');
     }
   });
+
+  function togglePlanDone(it){
+    var id = it.id;
+    var wasPlanDone = state.done[id] === todayKey();
+    if(wasPlanDone) delete state.done[id];
+    else state.done[id] = todayKey();
+    save(); renderList(); renderPlan(); updateNow();
+    if(!wasPlanDone){
+      toast('⭐ ' + it.name + ' 끝!');
+      notifyMom('⭐ ' + it.name + ' 끝!', '해율이가 "' + it.name + '" 계획을 다 했어요.');
+    }
+  }
 
   /* ───────── 아이콘 고르기 ───────── */
   function buildIconPicker(boxId, current, onPick, small){
@@ -1394,7 +1793,7 @@
       state.items.push({id:uid(), name:name, icon:pickIcon, start:s, end:e});
       toast('"' + name + '" 계획을 넣었어요');
     }
-    save(); resetForm(); renderRing(); renderList(); updateNow();
+    save(); resetForm(); renderPlan(); renderList(); updateNow();
   });
 
   /* ───────── 루틴 불러오기 ───────── */
@@ -1403,7 +1802,7 @@
     state.items = fn();
     state.done = {};
     if(editingId) resetForm();
-    save(); renderRing(); renderList(); updateNow();
+    save(); renderPlan(); renderList(); updateNow();
     toast(label + '을 불러왔어요');
   }
   document.getElementById('loadWeekday').addEventListener('click', function(){ loadRoutine(weekdayRoutine, '평일 루틴'); });
@@ -1413,7 +1812,7 @@
     if(!window.confirm('오늘 계획을 모두 지울까요?')) return;
     state.items = []; state.done = {};
     if(editingId) resetForm();
-    save(); renderRing(); renderList(); updateNow();
+    save(); renderPlan(); renderList(); updateNow();
     toast('계획을 모두 지웠어요');
   });
 
@@ -1609,12 +2008,10 @@
     document.getElementById('planView').hidden = !planOn;
     document.getElementById('hwView').hidden = planOn;
     var ttl = document.getElementById('plannerTitle');
-    if(ttl) ttl.textContent = planOn ? '🕐 오늘의 동그란 계획표' : '📚 오늘의 숙제';
-    var hint = document.getElementById('plannerHint');
-    if(hint) hint.textContent = planOn
-      ? (document.body.classList.contains('widget') ? '보기 전용' : '하루 24시간')
-      : '오전 · 오후';
+    if(ttl) ttl.textContent = planOn ? '🕐 오늘의 계획표' : '📚 오늘의 숙제';
+    paintHint();
     if(!planOn) renderHw();
+    else if(viewMode === 'bar'){ renderTimeline(); scrollToCurrent(true); }
   }
 
   function flashHw(slot){
@@ -1736,7 +2133,7 @@
 
   function repaintAll(){
     resetForm();
-    renderRing();
+    renderPlan();
     renderList();
     renderAlarms();
     renderHw();
@@ -2325,14 +2722,14 @@
     if(on){
       requestWake();
       setTab('plan');
-      document.getElementById('plannerHint').textContent = '보기 전용';
       if(T.remain <= 0) T.manual = false;   // 끝난 타이머는 지금 일정으로 되돌리기
       syncAutoTimer();
     }else{
       releaseWake();
       setTab(curTab);
-      document.getElementById('plannerHint').textContent = '하루 24시간';
     }
+    paintHint();
+    if(viewMode === 'bar'){ renderTimeline(); scrollToCurrent(true); }
     if(announce) toast(on ? '📺 위젯 모드 — 거치대에 세워 두세요' : '위젯 모드를 껐어요');
   }
   function requestWake(){
@@ -2368,7 +2765,7 @@
     endInput.value = hhmm(n + 30);
     document.getElementById('alarmTime').value = hhmm(n + 60);
 
-    renderRing();
+    renderPlan();
     renderList();
     renderAlarms();
     renderHw();
@@ -2378,6 +2775,7 @@
     setMinutes(10, '');
     T.manual = false;
     setTab('plan');
+    setView(state.view === 'ring' ? 'ring' : 'bar', false);
     updateNow();
 
     applyWidget(wantWidget || state.widget, false);
@@ -2386,7 +2784,7 @@
     setInterval(function(){
       if(todayKey() !== lastDayKey){
         lastDayKey = todayKey();
-        renderList(); renderRing(); renderHw(); updateNow();
+        renderList(); renderPlan(); renderHw(); updateNow();
       }
       updateNow(); if(!T.running) syncAutoTimer();
     }, 1000);
