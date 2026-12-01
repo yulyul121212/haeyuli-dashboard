@@ -365,6 +365,32 @@
   .hwModalGroup{display:flex;flex-direction:column;gap:6px}
   .hwModalLabel{font-size:12.5px;font-weight:900;color:#8a7f72;padding-left:2px}
 
+  /* ── 📖 스터디 보드 숙제 (가족코드 클라우드) ── */
+  .hwBox.board{border-color:#c9e8dc;background:linear-gradient(160deg,#f2fbf7,#fdfefd)}
+  .hwBox.board .hwCount{border-color:#d3ece1}
+  .hwBox.board .hwRow .hcheck{border-color:#8fd7c0}
+  .hwBox.board.flash{animation:hwFlash 1.4s ease-out 2}
+  .hwBoardMeta{
+    font-size:11.5px;font-weight:800;color:#7f8f88;line-height:1.45;
+    padding-left:2px;margin:-2px 0 0;overflow-wrap:anywhere;
+  }
+  .hwBoardMeta.err{color:#c2553f}
+  .hwBoardMeta b{color:#2a7f68}
+  .hwSubs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:9px}
+  .hwSubs .hwSubLb{font-size:11.5px;font-weight:900;color:#7f8f88;padding-left:2px}
+  .hwSub{
+    display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 11px;border-radius:999px;cursor:pointer;
+    border:1.5px solid #d7ece3;background:#fff;font-size:12.5px;font-weight:850;color:#3f5a50;
+  }
+  .hwSub.on{background:linear-gradient(135deg,#57cc99,#2a9d8f);border-color:#2a9d8f;color:#fff}
+  .hwBoardFoot{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .hwStamp{font-size:11px;font-weight:800;color:#9aa8a2;margin-right:auto}
+  .hwSrcTag{
+    flex:0 0 auto;font-size:10.5px;font-weight:900;color:#5d8a7a;background:#eef8f3;
+    border:1px solid #dcefe7;border-radius:999px;padding:2px 7px;white-space:nowrap;
+  }
+  .hwRow.done .hwSrcTag{color:#9bb3aa;background:#f5faf7;border-color:#e6f1eb}
+
   /* ── 가족코드 · 공유 창 ── */
   .shareCard{max-width:480px;padding:16px;max-height:90dvh;display:flex;flex-direction:column;gap:10px}
   .modalCard.shareCard{text-align:left}
@@ -679,6 +705,22 @@
             <span id="hwProgPct">0%</span>
           </div>
 
+          <section class="hwBox board" id="hwBoardBox" aria-label="스터디 보드 숙제">
+            <div class="hwHead">
+              <span class="hwEmo">📖</span>
+              <h3>스터디 보드 숙제</h3>
+              <span class="hwCount" id="hwBoardCount">—</span>
+            </div>
+            <p class="hwBoardMeta" id="hwBoardMeta">가족코드를 넣으면 해율이 스터디 보드의 오늘 숙제가 여기로 와요.</p>
+            <div class="hwList" id="hwBoardList"></div>
+            <div class="hwSubs" id="hwBoardSubs" hidden></div>
+            <div class="hwBoardFoot">
+              <span class="hwStamp" id="hwBoardStamp"></span>
+              <button class="btn primary tiny" id="hwBoardConnect" type="button">🔗 가족코드 넣기</button>
+              <button class="btn ghost tiny" id="hwBoardSync" type="button">🔄 지금 동기화</button>
+            </div>
+          </section>
+
           <section class="hwBox am" id="hwAmBox" aria-label="오전 숙제">
             <div class="hwHead">
               <span class="hwEmo">☀️</span>
@@ -829,13 +871,17 @@
     </div>
     <div class="shareBody">
       <div class="fld">
-        <label for="famInput">가족코드</label>
+        <label for="famInput">가족코드 (스터디 보드와 똑같이)</label>
         <div class="fRow">
           <input type="text" id="famInput" placeholder="예: HA-2K7Q9M" maxlength="20" autocomplete="off" spellcheck="false">
-          <button class="btn primary" id="famSave" type="button">저장</button>
+          <button class="btn primary" id="famSave" type="button">연결</button>
           <button class="btn ghost" id="famNew" type="button" title="새 가족코드 만들기" aria-label="새 가족코드 만들기">🎲</button>
         </div>
         <span class="mtxt" id="famState">가족코드를 넣으면 그 코드의 계획표·숙제로 따로 저장돼요.</span>
+      </div>
+
+      <div class="fRow">
+        <button class="btn primary wide" id="famSync" type="button">🔄 스터디 보드와 지금 동기화</button>
       </div>
 
       <div class="fRow">
@@ -969,9 +1015,11 @@
     if(s === routineSig(LEGACY_ROUTINE.weekday.map(function(r){ return {name:r[0], start:r[1], end:r[2]}; }))) which = 'weekday';
     else if(s === routineSig(LEGACY_ROUTINE.weekend.map(function(r){ return {name:r[0], start:r[1], end:r[2]}; }))) which = 'weekend';
     if(!which) return false;
-    var old = state.items, t = todayKey();
+    var old = state.items, t = todayKey(), now = Date.now();
     var fresh = (which === 'weekday') ? weekdayRoutine() : weekendRoutine();
+    old.forEach(function(it){ state.del['i:' + it.id] = now; });
     fresh.forEach(function(it){
+      it.at = now;
       for(var i=0;i<old.length;i++){
         if(old[i].name === it.name && state.done[old[i].id] === t){ state.done[it.id] = t; break; }
       }
@@ -1011,18 +1059,24 @@
         {id:uid(), time:'21:00', name:'잠자기 시간', icon:'moon', on:true}
       ],
       done: {},
+      doneAt: {},
       hw: sampleHw(),
       hwDone: {},
       sound: true,
       widget: false,
       view: 'bar',
       fam: normCode(code),
-      ntfy: {topic:'', on:true}
+      ntfy: {topic:'', on:true, at:0, fromCloud:false},
+      cloud: {code:'', at:0, lastSync:0, err:''},
+      pend: [],
+      del: {}
     };
   }
 
   /* 가족코드: 코드마다 저장 칸을 따로 둔다 (코드 없으면 예전처럼 한 칸) */
   function normCode(v){ return String(v == null ? '' : v).replace(/\s+/g, '').slice(0, 20); }
+  /* 스터디 보드와 같은 클라우드 칸 이름 — 보드는 코드를 대문자/숫자만 남겨 8자까지 쓴다 */
+  function studyCodeOf(v){ return String(v == null ? '' : v).toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 8); }
   function keyFor(code){
     code = normCode(code);
     return code ? (KEY + '::' + code) : KEY;
@@ -1047,6 +1101,10 @@
       if(!o.hw || typeof o.hw !== 'object') o.hw = sampleHw();
       o.hw.am = Array.isArray(o.hw.am) ? o.hw.am.filter(function(h){ return h && h.text; }) : [];
       o.hw.pm = Array.isArray(o.hw.pm) ? o.hw.pm.filter(function(h){ return h && h.text; }) : [];
+      /* 예전에 적어 둔 숙제는 적은 순서를 기억하게 번호를 매긴다 (가족 동기화 순서가 흔들리지 않게) */
+      ['am','pm'].forEach(function(s){
+        o.hw[s].forEach(function(h, i){ if(!Number(h.at)) h.at = i + 1; });
+      });
       o.hwDone = (o.hwDone && typeof o.hwDone === 'object') ? o.hwDone : {};
       if(typeof o.sound !== 'boolean') o.sound = true;
       o.widget = !!o.widget;
@@ -1055,6 +1113,18 @@
       if(!o.ntfy || typeof o.ntfy !== 'object') o.ntfy = {topic:'', on:true};
       o.ntfy.topic = String(o.ntfy.topic || '');
       o.ntfy.on = (o.ntfy.on === false) ? false : true;
+      o.ntfy.at = Number(o.ntfy.at) || 0;
+      o.ntfy.fromCloud = !!o.ntfy.fromCloud;
+      if(!o.cloud || typeof o.cloud !== 'object') o.cloud = {code:'', at:0, lastSync:0, err:''};
+      o.cloud.code = String(o.cloud.code || '');
+      o.cloud.at = Number(o.cloud.at) || 0;
+      o.cloud.lastSync = Number(o.cloud.lastSync) || 0;
+      o.cloud.err = String(o.cloud.err || '');
+      o.pend = Array.isArray(o.pend) ? o.pend.filter(function(p){ return p && p.src && p.id; }) : [];
+      if(!o.del || typeof o.del !== 'object') o.del = {};
+      o.items.forEach(function(it){ if(it && !Number(it.at)) it.at = 0; });
+      o.alarms.forEach(function(a){ if(a && !Number(a.at)) a.at = 0; });
+      if(!o.doneAt || typeof o.doneAt !== 'object') o.doneAt = {};
       return o;
     }catch(e){ return freshState(code); }
   }
@@ -1695,9 +1765,10 @@
       fillForm(it);
     }else if(act === 'del'){
       state.items = state.items.filter(function(x){ return x.id !== id; });
-      delete state.done[id];
+      delete state.done[id]; delete state.doneAt[id];
+      state.del['i:' + id] = Date.now();
       if(editingId === id) resetForm();
-      save(); renderList(); renderPlan(); updateNow();
+      save(); renderList(); renderPlan(); updateNow(); cloudTouch();
       toast('"' + it.name + '" 계획을 지웠어요');
     }
   });
@@ -1707,7 +1778,8 @@
     var wasPlanDone = state.done[id] === todayKey();
     if(wasPlanDone) delete state.done[id];
     else state.done[id] = todayKey();
-    save(); renderList(); renderPlan(); updateNow();
+    state.doneAt[id] = Date.now();
+    save(); renderList(); renderPlan(); updateNow(); cloudTouch();
     if(!wasPlanDone){
       toast('⭐ ' + it.name + ' 끝!');
       notifyMom('⭐ ' + it.name + ' 끝!', '해율이가 "' + it.name + '" 계획을 다 했어요.');
@@ -1786,23 +1858,25 @@
     if(s === e){ toast('시작과 끝 시간이 같아요'); return; }
     if(editingId){
       state.items.forEach(function(it){
-        if(it.id === editingId){ it.name = name; it.start = s; it.end = e; it.icon = pickIcon; }
+        if(it.id === editingId){ it.name = name; it.start = s; it.end = e; it.icon = pickIcon; it.at = Date.now(); }
       });
       toast('"' + name + '" 계획을 고쳤어요');
     }else{
-      state.items.push({id:uid(), name:name, icon:pickIcon, start:s, end:e});
+      state.items.push({id:uid(), name:name, icon:pickIcon, start:s, end:e, at:Date.now()});
       toast('"' + name + '" 계획을 넣었어요');
     }
-    save(); resetForm(); renderPlan(); renderList(); updateNow();
+    save(); resetForm(); renderPlan(); renderList(); updateNow(); cloudTouch();
   });
 
   /* ───────── 루틴 불러오기 ───────── */
   function loadRoutine(fn, label){
     if(state.items.length && !window.confirm('지금 있는 계획을 지우고 ' + label + '(으)로 바꿀까요?')) return;
-    state.items = fn();
-    state.done = {};
+    var now = Date.now();
+    state.items.forEach(function(it){ state.del['i:' + it.id] = now; });
+    state.items = fn().map(function(it){ it.at = now; return it; });
+    state.done = {}; state.doneAt = {};
     if(editingId) resetForm();
-    save(); renderPlan(); renderList(); updateNow();
+    save(); renderPlan(); renderList(); updateNow(); cloudTouch();
     toast(label + '을 불러왔어요');
   }
   document.getElementById('loadWeekday').addEventListener('click', function(){ loadRoutine(weekdayRoutine, '평일 루틴'); });
@@ -1810,9 +1884,11 @@
   document.getElementById('clearAll').addEventListener('click', function(){
     if(!state.items.length){ toast('지울 계획이 없어요'); return; }
     if(!window.confirm('오늘 계획을 모두 지울까요?')) return;
-    state.items = []; state.done = {};
+    var now = Date.now();
+    state.items.forEach(function(it){ state.del['i:' + it.id] = now; });
+    state.items = []; state.done = {}; state.doneAt = {};
     if(editingId) resetForm();
-    save(); renderPlan(); renderList(); updateNow();
+    save(); renderPlan(); renderList(); updateNow(); cloudTouch();
     toast('계획을 모두 지웠어요');
   });
 
@@ -1834,6 +1910,9 @@
     ['am','pm'].forEach(function(s){
       (state.hw[s] || []).forEach(function(h){ total++; if(state.hwDone[h.id] === t) done++; });
     });
+    /* 📖 스터디 보드에서 온 숙제도 오늘 숙제로 센다 */
+    var b = boardCounts();
+    total += b.total; done += b.done;
     return {total: total, done: done};
   }
   function hwSlotOf(name){
@@ -1906,6 +1985,8 @@
       if(cnt) cnt.textContent = hwDoneIn(slot) + '/' + list.length + ' 완료';
     });
 
+    renderBoard();
+
     var c = hwCounts(), pct = c.total ? Math.round(c.done / c.total * 100) : 0;
     var pt = document.getElementById('hwProgText');
     if(pt) pt.textContent = '오늘 숙제 ' + c.total + '개 중 ' + c.done + '개 완료';
@@ -1922,6 +2003,8 @@
     var body = document.getElementById('hwModalBody');
     if(!body) return;
     body.textContent = '';
+    var bg = boardModalGroup();
+    if(bg) body.appendChild(bg);
     ['am','pm'].forEach(function(slot){
       var list = state.hw[slot] || [];
       var g = document.createElement('div');
@@ -1952,10 +2035,23 @@
     for(var i=0;i<list.length;i++){
       if(list[i].text === text){ toast('이미 있는 숙제예요'); return false; }
     }
-    list.push({id: uid(), text: text});
-    save(); renderHw();
+    list.push({id: uid(), text: text, at: Date.now()});
+    save(); renderHw(); cloudTouch();
     toast(HW_SLOTS[slot].label + '에 "' + text + '"를 넣었어요');
     return true;
+  }
+
+  /* 숙제를 다 했을 때 한 번만 축하 */
+  function celebrateHw(slot, label){
+    var c = hwCounts();
+    if(c.total > 0 && c.done === c.total){
+      toast('🎉 숙제를 다 했어요! 정말 잘했어요');
+      chime(1);
+      speak('숙제를 다 했어요! 정말 잘했어요.');
+      notifyMom('🎉 해율이가 숙제를 다 했어요!', label + '까지 끝! 오늘 숙제 ' + c.done + '/' + c.total + ' 완료', 'high');
+      return true;
+    }
+    return false;
   }
 
   function toggleHw(id, slot){
@@ -1964,23 +2060,18 @@
     var t = todayKey(), wasDone = state.hwDone[id] === t;
     if(wasDone) delete state.hwDone[id];
     else state.hwDone[id] = t;
-    save(); renderHw();
+    state.doneAt[id] = Date.now();
+    save(); renderHw(); cloudTouch();
     if(wasDone) return;
-    var c = hwCounts();
-    if(c.total > 0 && c.done === c.total){
-      toast('🎉 숙제를 다 했어요! 정말 잘했어요');
-      chime(1);
-      speak('숙제를 다 했어요! 정말 잘했어요.');
-      notifyMom('🎉 해율이가 숙제를 다 했어요!', HW_SLOTS[slot].label + ' "' + h.text + '"까지 끝! 오늘 숙제 ' + c.done + '/' + c.total + ' 완료', 'high');
-    }else{
-      notifyMom('✅ 숙제 하나 끝!', '"' + h.text + '" (' + HW_SLOTS[slot].label + ' ' + hwDoneIn(slot) + '/' + (state.hw[slot] || []).length + ')');
-    }
+    if(celebrateHw(slot, HW_SLOTS[slot].label + ' "' + h.text + '"')) return;
+    notifyMom('✅ 숙제 하나 끝!', '"' + h.text + '" (' + HW_SLOTS[slot].label + ' ' + hwDoneIn(slot) + '/' + (state.hw[slot] || []).length + ')');
   }
 
   function delHw(id, slot){
     state.hw[slot] = (state.hw[slot] || []).filter(function(x){ return x.id !== id; });
-    delete state.hwDone[id];
-    save(); renderHw();
+    delete state.hwDone[id]; delete state.doneAt[id];
+    state.del['h:' + id] = Date.now();
+    save(); renderHw(); cloudTouch();
     toast('숙제를 지웠어요');
   }
 
@@ -1991,6 +2082,8 @@
     if(!row) return;
     var id = row.getAttribute('data-id'), slot = row.getAttribute('data-slot');
     var act = btn.getAttribute('data-act');
+    if(act === 'bcheck'){ toggleBoardItem(id, row.getAttribute('data-src')); return; }
+    if(act === 'bdel'){ delBoardItem(id); return; }
     if(act === 'check') toggleHw(id, slot);
     else if(act === 'del') delHw(id, slot);
   }
@@ -2083,9 +2176,13 @@
     var c = hwCounts();
     if(!c.total){ toast('지울 숙제가 없어요'); return; }
     if(!window.confirm('오전·오후 숙제를 모두 지울까요?')) return;
+    var now = Date.now();
+    ['am','pm'].forEach(function(s){
+      (state.hw[s] || []).forEach(function(h){ state.del['h:' + h.id] = now; });
+    });
     state.hw = {am: [], pm: []};
     state.hwDone = {};
-    save(); renderHw();
+    save(); renderHw(); cloudTouch();
     toast('숙제를 모두 지웠어요');
   });
 
@@ -2095,10 +2192,7 @@
   function paintFamily(){
     var chip = document.getElementById('famChip');
     if(chip) chip.textContent = state.fam || '가족 공유';
-    var fs = document.getElementById('famState');
-    if(fs) fs.textContent = state.fam
-      ? ('지금은 「' + state.fam + '」 코드의 계획표를 보고 있어요.')
-      : '가족코드를 넣으면 그 코드의 계획표·숙제로 따로 저장돼요.';
+    if(typeof paintCloudState === 'function') paintCloudState();
     var inp = document.getElementById('famInput');
     if(inp) inp.value = state.fam || '';
   }
@@ -2146,15 +2240,31 @@
   function applyFamilyCode(raw){
     var code = normCode(raw);
     if(code === state.fam){
-      toast(code ? '이미 그 가족코드를 쓰고 있어요' : '아직 가족코드가 없어요');
+      if(code) cloudConnect(true);
+      else toast('아직 가족코드가 없어요');
       return;
     }
     save();                     /* 지금 코드의 칸에 먼저 저장 */
     writeFamilyCode(code);
+    var prev = state, had = false;
+    try{ had = localStorage.getItem(keyFor(code)) !== null; }catch(e){ had = false; }
     state = load(code);
+    state.fam = code;
+    state.cloud = {code:'', at:0, lastSync:0, err:''};
+    if(!had){
+      /* 처음 쓰는 칸 — 지금 보던 계획표·숙제를 그대로 가져간다 */
+      state.items = prev.items; state.alarms = prev.alarms; state.hw = prev.hw;
+      state.done = prev.done; state.doneAt = prev.doneAt || {}; state.hwDone = prev.hwDone;
+      state.ntfy = prev.ntfy; state.del = prev.del || {}; state.pend = [];
+    }
     save();                     /* 새 코드의 칸으로도 바로 저장 */
     repaintAll();
-    toast(code ? ('가족코드 「' + code + '」의 계획표를 열었어요') : '가족코드를 지우고 기본 칸으로 돌아왔어요');
+    if(code){
+      toast('가족코드 「' + code + '」 — 스터디 보드와 맞추는 중…');
+      cloudConnect(true);
+    }else{
+      toast('가족코드를 지우고 기본 칸으로 돌아왔어요');
+    }
   }
 
   function newFamilyCode(){
@@ -2234,16 +2344,21 @@
       items: items,
       alarms: alarms,
       done: {},
+      doneAt: {},
       hw: {am: hwAm, pm: hwPm},
       hwDone: {},
       sound: keepSound,
       widget: false,
       fam: code,
-      ntfy: {topic: String(nt.topic || (state.ntfy && state.ntfy.topic) || ''), on: nt.on === false ? false : true}
+      ntfy: {topic: String(nt.topic || (state.ntfy && state.ntfy.topic) || ''), on: nt.on === false ? false : true, at: Date.now(), fromCloud: false},
+      cloud: {code:'', at:0, lastSync:0, err:''},
+      pend: [],
+      del: {}
     };
     writeFamilyCode(code);
     save();
     repaintAll();
+    if(typeof cloudCode === 'function' && cloudCode()) cloudConnect(false);
     toast('공유문구의 계획표를 불러왔어요');
     return true;
   }
@@ -2340,15 +2455,20 @@
   document.getElementById('ntfySave').addEventListener('click', function(){
     var v = String(document.getElementById('ntfyTopic').value || '').replace(/\s+/g, '').slice(0, 60);
     state.ntfy.topic = v;
+    state.ntfy.at = Date.now();
+    state.ntfy.fromCloud = false;
     save(); paintNtfy();
     toast(v ? '엄마 폰 알림 토픽을 저장했어요' : '알림 토픽을 지웠어요');
+    cloudTouch(300);
   });
   document.getElementById('ntfySwitch').addEventListener('click', function(){
     var on = !ntfyOnNow();
     state.ntfy.on = on;
+    state.ntfy.at = Date.now();
     save(); paintNtfy();
     if(on && !ntfyTopicOf()){ toast('먼저 알림 토픽을 넣고 저장해 주세요'); return; }
     toast(on ? '숙제·계획 알림을 켰어요' : '숙제·계획 알림을 껐어요');
+    cloudTouch(300);
   });
   document.getElementById('ntfyTest').addEventListener('click', function(){
     if(!ntfyTopicOf()){ toast('먼저 알림 토픽을 넣고 저장해 주세요'); return; }
@@ -2366,6 +2486,887 @@
       toast('스터디 보드 토픽을 넣었어요. 저장을 눌러 주세요');
     }
   });
+
+  /* ═════════════════════════════════════════════════════════════════════
+     📖 스터디 보드 가족코드 클라우드 — 오늘 숙제 · 계획표 양방향
+
+     · 해율이 스터디 보드(haeyuli-study-mobile.html)와 똑같은 문서를 쓴다
+         https://mantledb.sh/v2/haeyuli-<코드소문자>/data
+         GET  .../data?t=<ts>   (없으면 404)
+         POST .../data          JSON 문서 통째로
+     · 이 앱이 바꿔 올리는 필드는 셋뿐이다.
+         hw      — 보드의 숙제 목록(오늘 것 체크 / 지우기)
+         planner — 이 계획표의 일정·오전/오후 숙제·알람·완료 표시
+         ntfy    — 엄마 폰 알림 토픽
+       숙제 완료를 위해 plan.subdone 의 그 요일·과목 한 칸만 더 쓴다.
+       나머지 필드(plan·money·done·study·coupons·tama·room·annual·shelves
+       ·hwday·momnote·carry …)는 방금 읽은 문서를 그대로 되돌려 보내 100% 보존한다.
+     ═════════════════════════════════════════════════════════════════════ */
+  var CAPI = 'https://mantledb.sh/v2/';
+  var CLOUD = { raw:null, cur:null, busy:false, wait:0, posts:0 };
+  var SUBJ_NAME = { en:'영어', ko:'국어', math:'수학', social:'사회', science:'과학', hanja:'한자', book:'책', free:'자유' };
+
+  function cN(v){ var n = (typeof v === 'number') ? v : parseFloat(v); return isFinite(n) ? n : 0; }
+  function cObj(v){ return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
+  function cArr(v){ return Array.isArray(v) ? v : []; }
+  function cClone(v){ try{ return JSON.parse(JSON.stringify(v)); }catch(e){ return null; } }
+  function cJson(v){ try{ return JSON.stringify(v); }catch(e){ return ''; } }
+  /* 키 순서가 달라도 같은 내용이면 같게 보이도록 (같은 문서를 두 번 올리지 않게) */
+  function cNorm(v){
+    if(Array.isArray(v)) return v.map(cNorm);
+    if(v && typeof v === 'object'){
+      var o = {};
+      Object.keys(v).sort().forEach(function(k){ o[k] = cNorm(v[k]); });
+      return o;
+    }
+    return v;
+  }
+  function cStable(v){ return cJson(cNorm(v)); }
+  function cUrl(code){ return CAPI + encodeURIComponent('haeyuli-' + String(code || '').toLowerCase()) + '/data'; }
+  function cloudCode(){ return studyCodeOf(state.fam); }
+  function fmtTs(ts){
+    if(!ts) return '';
+    var d = new Date(ts), h = d.getHours(), m = d.getMinutes();
+    return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + pad(m);
+  }
+  function stripAt(p){ var c = cClone(cObj(p)); delete c.at; return cStable(c); }
+
+  /* 스터디 보드가 코드를 다루는 방식과 똑같이 (대문자·숫자만, 8자까지)
+     "HA-2K7Q9M" 처럼 앞에 HA- 를 붙여 넣은 경우도 받아 준다 */
+  function cloudCandidates(){
+    var base = cloudCode(), out = [];
+    if(!base) return out;
+    out.push(base);
+    if(base.indexOf('HA') === 0 && base.length > 2) out.push(base.slice(2));
+    return out;
+  }
+
+  function cloudFetch(code){
+    return fetch(cUrl(code) + '?t=' + Date.now(), { cache:'no-store', mode:'cors' }).then(function(r){
+      if(r.status === 404) return null;
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function cloudStore(code, doc){
+    return fetch(cUrl(code), {
+      method:'POST', headers:{ 'Content-Type':'application/json' }, body: cJson(doc)
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  /* ── 보드의 숙제 문서 합치기 (스터디보드 mergeTodo 와 같은 규칙) ── */
+  function mergeHwDoc(lh, ch){
+    lh = cObj(lh); ch = cObj(ch);
+    var keys = {}, del = {};
+    Object.keys(lh).forEach(function(k){ if(k !== 'del') keys[k] = 1; });
+    Object.keys(ch).forEach(function(k){ if(k !== 'del') keys[k] = 1; });
+    Object.keys(cObj(lh.del)).forEach(function(id){ del[id] = Math.max(cN(del[id]), cN(lh.del[id])); });
+    Object.keys(cObj(ch.del)).forEach(function(id){ del[id] = Math.max(cN(del[id]), cN(ch.del[id])); });
+    var out = { del:{} };
+    Object.keys(del).sort().forEach(function(id){ out.del[id] = del[id]; });
+    Object.keys(keys).sort().forEach(function(wk){
+      var lw = cObj(lh[wk]), cw = cObj(ch[wk]), outW = {};
+      for(var d = 0; d < 7; d++){
+        var lk = cArr(lw[String(d)]), ck = cArr(cw[String(d)]);
+        if(!lk.length && !ck.length) continue;
+        var map = {}, order = [];
+        function add(it){
+          if(!it || !it.id) return;
+          var prev = map[it.id];
+          if(!prev){
+            map[it.id] = { id:String(it.id), text:String(it.text || ''), done:!!it.done, t:cN(it.t), c:cN(it.c) };
+            order.push(it.id);
+            return;
+          }
+          var nt = cN(it.t), pt = cN(prev.t);
+          if(nt > pt){ prev.text = String(it.text || ''); prev.done = !!it.done; prev.t = nt; prev.c = cN(it.c) || prev.c; }
+          else if(nt === pt && it.done) prev.done = true;
+          if(!prev.c) prev.c = cN(it.c);
+        }
+        lk.forEach(add); ck.forEach(add);
+        var list = [];
+        order.forEach(function(id){
+          var it = map[id];
+          if(cN(del[id]) >= it.t && cN(del[id]) > 0) return;
+          list.push(it);
+        });
+        list.sort(function(x, y){ return (cN(x.c) - cN(y.c)) || String(x.id).localeCompare(String(y.id)); });
+        outW[String(d)] = list;
+      }
+      out[wk] = outW;
+    });
+    return out;
+  }
+
+  /* ── 계획표 문서(planner) 합치기 ── */
+  function pHash(it){ return [String((it && it.name) || ''), String((it && it.start) || ''), String((it && it.end) || '')].join('|'); }
+  function hHash(h){ return String((h && h.text) || ''); }
+  function pItem(x){
+    return { id:String(x.id), name:String(x.name || '').slice(0, 16), icon:String(x.icon || 'star'),
+             start:String(x.start || ''), end:String(x.end || ''), at:cN(x.at) };
+  }
+  function pAlarm(x){
+    return { id:String(x.id), time:String(x.time || ''), name:String(x.name || '').slice(0, 16),
+             icon:String(x.icon || 'sun'), on:!!x.on, at:cN(x.at) };
+  }
+  function pHw(x){ return { id:String(x.id), text:String(x.text || '').slice(0, 30), at:cN(x.at) }; }
+
+  function pHidden(it, pre, del){ var t = cN(del[pre + it.id]); return !!(t > 0 && t >= cN(it.at)); }
+  /* 두 기기가 같은 순서로 정렬해야 같은 문서를 보고 '변경 없음'이 된다 */
+  function pItemOrder(a, b){
+    return (String(a.start) < String(b.start) ? -1 : String(a.start) > String(b.start) ? 1 : 0)
+      || (String(a.name) < String(b.name) ? -1 : String(a.name) > String(b.name) ? 1 : 0)
+      || (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0);
+  }
+  function pAlarmOrder(a, b){
+    return (String(a.time) < String(b.time) ? -1 : String(a.time) > String(b.time) ? 1 : 0)
+      || (String(a.name) < String(b.name) ? -1 : String(a.name) > String(b.name) ? 1 : 0)
+      || (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0);
+  }
+  function pHwOrder(a, b){
+    return (cN(a.at) - cN(b.at))
+      || (String(a.text) < String(b.text) ? -1 : String(a.text) > String(b.text) ? 1 : 0)
+      || (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0);
+  }
+
+  function pMergeList(la, lb, pre, del, norm){
+    var map = {}, order = [];
+    function put(x){
+      if(!x || !x.id) return;
+      var id = String(x.id), prev = map[id];
+      if(!prev){ map[id] = norm(x); order.push(id); return; }
+      if(cN(x.at) > cN(prev.at)) map[id] = norm(x);
+    }
+    cArr(la).forEach(put); cArr(lb).forEach(put);
+    var out = [];
+    order.forEach(function(id){ var it = map[id]; if(!pHidden(it, pre, del)) out.push(it); });
+    return out;
+  }
+  /* 이름·시간이 같은 항목은 같은 계획 — 두 기기가 각자 기본 루틴을 만들었어도 하나로 */
+  function pDedupe(list, hash){
+    var out = [], by = {};
+    list.forEach(function(it){
+      var s = hash(it), prev = by[s];
+      if(!prev){ by[s] = it; out.push(it); return; }
+      if(cN(it.at) > cN(prev.at)){
+        var i = out.indexOf(prev);
+        if(i >= 0) out[i] = it;
+        by[s] = it;
+      }
+    });
+    return out;
+  }
+  function looksDefaultItems(list){
+    var a = cArr(list).map(function(it){ return String(it.name || '') + '|' + String(it.start || '') + '|' + String(it.end || ''); }).sort().join(';');
+    if(!a) return true;
+    var defs = [weekdayRoutine(), weekendRoutine()];
+    for(var i = 0; i < defs.length; i++){
+      var b = defs[i].map(function(it){ return it.name + '|' + it.start + '|' + it.end; }).sort().join(';');
+      if(a === b) return true;
+    }
+    return false;
+  }
+  function looksDefaultAlarms(list){
+    var a = cArr(list).map(function(x){ return String(x.time || '') + '|' + String(x.name || ''); }).sort().join(';');
+    return a === '07:00|기상 시간;21:00|잠자기 시간';
+  }
+  function looksDefaultHw(am, pm){
+    var a = cArr(am).map(function(x){ return String(x.text || ''); }).sort().join(';');
+    var p = cArr(pm).map(function(x){ return String(x.text || ''); }).sort().join(';');
+    return (a === '사이트워드 5개;파닉스 워크지 1장' || !a) && (p === '영어 단어 복습;책 읽기 10분' || !p);
+  }
+  function pDoneBySig(recs, items, hash){
+    var byId = {}, out = {};
+    cArr(items).forEach(function(it){ if(it && it.id) byId[String(it.id)] = hash(it); });
+    var src = cObj(recs);
+    Object.keys(src).forEach(function(id){
+      var s = byId[id]; if(!s) return;
+      var r = src[id]; if(!r || typeof r !== 'object') return;
+      var prev = out[s];
+      if(!prev || cN(r.t) > cN(prev.t)) out[s] = { d: r.d ? String(r.d) : '', t: cN(r.t) };
+    });
+    return out;
+  }
+  function pMergeSig(a, b){
+    var out = {};
+    [a, b].forEach(function(m){
+      Object.keys(cObj(m)).forEach(function(k){
+        var r = m[k], prev = out[k];
+        if(!prev || cN(r.t) > cN(prev.t)) out[k] = { d: r.d ? String(r.d) : '', t: cN(r.t) };
+      });
+    });
+    return out;
+  }
+  function pSigToIds(sigMap, items, hash, keepOld){
+    var out = {};
+    cArr(items).forEach(function(it){
+      var r = sigMap[hash(it)];
+      if(!r) return;
+      out[it.id] = r;
+    });
+    return out;
+  }
+
+  function buildPlannerPayload(){
+    var out = { v:1, items:[], alarms:[], hw:{ am:[], pm:[] }, done:{}, hwDone:{}, del:{}, at:0 };
+    cArr(state.items).forEach(function(it){ if(it && it.id) out.items.push(pItem(it)); });
+    cArr(state.alarms).forEach(function(a){ if(a && a.id) out.alarms.push(pAlarm(a)); });
+    ['am','pm'].forEach(function(s){
+      cArr(state.hw[s]).forEach(function(h){ if(h && h.id) out.hw[s].push(pHw(h)); });
+    });
+    var t = todayKey(), dAt = cObj(state.doneAt);
+    function rec(map, id){
+      var v = map && map[id], at = cN(dAt[id]);
+      if(v === t) return { d:t, t: at || 1 };
+      if(!v && at) return { d:'', t: at };
+      return null;
+    }
+    Object.keys(cObj(state.done)).forEach(function(id){ var r = rec(state.done, id); if(r) out.done[id] = r; });
+    Object.keys(dAt).forEach(function(id){ if(!out.done[id]){ var r = rec(state.hwDone, id); if(r) out.done[id] = r; } });
+    Object.keys(cObj(state.hwDone)).forEach(function(id){ var r = rec(state.hwDone, id); if(r) out.done[id] = r; });
+    out.del = cObj(state.del);
+    return out;
+  }
+
+  function mergePlannerPayload(lo, cl){
+    lo = cObj(lo); cl = cObj(cl);
+    var del = {}, ldel = cObj(lo.del), cdel = cObj(cl.del);
+    Object.keys(ldel).forEach(function(k){ del[k] = Math.max(cN(del[k]), cN(ldel[k])); });
+    Object.keys(cdel).forEach(function(k){ del[k] = Math.max(cN(del[k]), cN(cdel[k])); });
+    var dk = Object.keys(del).sort(function(a, b){ return cN(del[a]) - cN(del[b]); });
+    while(dk.length > 300) delete del[dk.shift()];      /* 오래된 삭제 표시는 끊임없이 쌓이지 않게 */
+
+    var li = cArr(lo.items), ci = cArr(cl.items);
+    var items;
+    if(ci.length && (!li.length || looksDefaultItems(li))){
+      items = ci.map(pItem).filter(function(it){ return !pHidden(it, 'i:', del); });   /* 기본 루틴뿐인 기기는 클라우드 계획을 따른다 */
+    }else{
+      items = pMergeList(li, ci, 'i:', del, pItem);
+    }
+    items = pDedupe(items, pHash);
+    items.sort(pItemOrder);
+
+    var la = cArr(lo.alarms), ca = cArr(cl.alarms);
+    var alarms = (ca.length && (!la.length || looksDefaultAlarms(la)))
+      ? ca.map(pAlarm).filter(function(a){ return !pHidden(a, 'a:', del); })
+      : pMergeList(la, ca, 'a:', del, pAlarm);
+    alarms = pDedupe(alarms, function(a){ return String(a.time) + '|' + String(a.name); });
+    alarms.sort(pAlarmOrder);
+
+    var lhw = cObj(lo.hw), chw = cObj(cl.hw);
+    var cAm = cArr(chw.am), cPm = cArr(chw.pm);
+    var am, pm;
+    if((cAm.length || cPm.length) && looksDefaultHw(lhw.am, lhw.pm)){
+      am = cAm.map(pHw).filter(function(h){ return !pHidden(h, 'h:', del); });
+      pm = cPm.map(pHw).filter(function(h){ return !pHidden(h, 'h:', del); });
+    }else{
+      am = pMergeList(lhw.am, cAm, 'h:', del, pHw);
+      pm = pMergeList(lhw.pm, cPm, 'h:', del, pHw);
+    }
+    am = pDedupe(am, hHash); pm = pDedupe(pm, hHash);
+    am.sort(pHwOrder); pm.sort(pHwOrder);
+
+    var doneSig = pMergeSig(pDoneBySig(lo.done, li, pHash), pDoneBySig(cl.done, ci, pHash));
+    var done = pSigToIds(doneSig, items, pHash);
+    var allHw = am.concat(pm);
+    var hwDoneSig = pMergeSig(pDoneBySig(lo.hwDone, cArr(lhw.am).concat(cArr(lhw.pm)), hHash), pDoneBySig(cl.hwDone, cArr(chw.am).concat(cArr(chw.pm)), hHash));
+    var hwDone = pSigToIds(hwDoneSig, allHw, hHash);
+
+    /* 오늘 것만 남긴다 (어제 체크가 오늘 체크로 보이지 않게) */
+    var t = todayKey();
+    function prune(m){
+      var out = {};
+      Object.keys(m).forEach(function(id){
+        var r = m[id];
+        if(!r) return;
+        if(r.d && r.d !== t) return;
+        if(!r.d && !(cN(r.t) > 0)) return;
+        out[id] = { d: r.d || '', t: cN(r.t) };
+      });
+      return out;
+    }
+    return { v:1, items:items, alarms:alarms, hw:{ am:am, pm:pm }, done:prune(done), hwDone:prune(hwDone),
+             del:del, at:Math.max(cN(lo.at), cN(cl.at), 1) };
+  }
+
+  /* 합친 계획표를 이 기기에 적용 — 화면에 바로 반영 */
+  function applyPlannerPayload(p){
+    if(!p) return { items:false, alarms:false, hw:false };
+    var t = todayKey();
+    var items = cArr(p.items).map(pItem), alarms = cArr(p.alarms).map(pAlarm);
+    var am = cArr(cObj(p.hw).am).map(pHw), pm = cArr(cObj(p.hw).pm).map(pHw);
+    var bItems = cStable(state.items), bAlarms = cStable(state.alarms), bHw = cStable(state.hw);
+
+    /* 같은 계획인데 id만 다를 때 — 오늘 체크를 새 id로 옮긴다 */
+    var keep = {}; items.forEach(function(it){ keep[it.id] = 1; });
+    cArr(state.items).forEach(function(old){
+      if(!old || keep[old.id]) return;
+      var s = pHash(old), hit = null;
+      items.forEach(function(it){ if(!hit && pHash(it) === s) hit = it; });
+      if(hit && state.done[old.id] === t && state.done[hit.id] !== t){
+        state.done[hit.id] = t;
+        state.doneAt[hit.id] = cN(state.doneAt[old.id]) || Date.now();
+      }
+    });
+
+    state.items = items;
+    state.alarms = alarms;
+    state.hw = { am:am, pm:pm };
+
+    var done = {}, hwDone = {}, dAt = {};
+    Object.keys(cObj(p.done)).forEach(function(id){
+      var r = p.done[id];
+      if(r && r.d === t) done[id] = t;
+      if(r && cN(r.t) > 0) dAt[id] = cN(r.t);
+    });
+    Object.keys(cObj(p.hwDone)).forEach(function(id){
+      var r = p.hwDone[id];
+      if(r && r.d === t) hwDone[id] = t;
+      if(r && cN(r.t) > 0) dAt[id] = cN(r.t);
+    });
+    state.done = done; state.hwDone = hwDone; state.doneAt = dAt;
+    state.del = cObj(p.del);
+
+    var after = { items: cStable(state.items) !== bItems, alarms: cStable(state.alarms) !== bAlarms, hw: cStable(state.hw) !== bHw };
+    return after;
+  }
+
+  /* ── 보드의 '오늘 숙제' 완료(hwplan · hwplanUn) 합치기 — 보드와 같은 규칙 ── */
+  function mergeHwplanDoc(lc, lu, cc, cu){
+    lc = cObj(lc); cc = cObj(cc); lu = cObj(lu); cu = cObj(cu);
+    var dates = {}, out = {}, outUn = {};
+    [lc, cc, lu, cu].forEach(function(o){ Object.keys(o).forEach(function(x){ dates[x] = 1; }); });
+    var dk = Object.keys(dates).sort();
+    while(dk.length > 60) dk.shift();
+    dk.forEach(function(d){
+      var a = cObj(lc[d]), b = cObj(cc[d]), au = cObj(lu[d]), bu = cObj(cu[d]);
+      var ids = {}, rec = {}, un = {};
+      Object.keys(a).forEach(function(x){ ids[x] = 1; });
+      Object.keys(b).forEach(function(x){ ids[x] = 1; });
+      Object.keys(ids).sort().forEach(function(id){
+        var t = Math.max(cN(a[id]), cN(b[id]));
+        if(!t) return;
+        var u = Math.max(cN(au[id]), cN(bu[id]));
+        if(u >= t){ un[id] = u; return; }            /* 마지막에 푠 숙제 — 체크하지 않는다 */
+        rec[id] = t;
+      });
+      [au, bu].forEach(function(m){
+        Object.keys(m).forEach(function(id){
+          var u = cN(m[id]);
+          if(u && !rec[id]) un[id] = Math.max(cN(un[id]), u);
+        });
+      });
+      if(Object.keys(rec).length) out[d] = rec;
+      if(Object.keys(un).length) outUn[d] = un;
+    });
+    return { check:out, un:outUn };
+  }
+
+  /* ── ntfy 알림 토픽 (보드와 같은 규칙) ── */
+  function mergeNtfyDoc(l, c){
+    l = cObj(l); c = cObj(c);
+    var lt = String(l.topic || '').trim(), ct = String(c.topic || '').trim();
+    var la = cN(l.at), ca = cN(c.at);
+    var lo = (l.on === undefined) ? !!lt : !!l.on, co = (c.on === undefined) ? !!ct : !!c.on;
+    var pick;
+    if(!lt && !ct) return { topic:'', on:false, at:Math.max(la, ca, 1) };
+    else if(!lt) pick = { topic:ct, on:co, at:ca };
+    else if(!ct) pick = { topic:lt, on:lo, at:la };
+    else if(ct !== lt) pick = (ca > la) ? { topic:ct, on:co, at:ca } : { topic:lt, on:lo, at:la };
+    else pick = (ca > la) ? { topic:ct, on:co, at:ca } : ((la > ca) ? { topic:lt, on:lo, at:la } : { topic:lt, on:(lo || co), at:Math.max(la, ca) });
+    return { topic:pick.topic, on:!!pick.on, at:cN(pick.at) || Math.max(la, ca, 1) };
+  }
+
+  /* ── 오늘 숙제 읽기 ── */
+  function boardToday(){
+    var d = new Date(), wd = (d.getDay() + 6) % 7;      /* 월=0 … 일=6 */
+    var ws = new Date(d.getFullYear(), d.getMonth(), d.getDate() - wd, 12, 0, 0, 0);
+    return { wk: ws.getFullYear() + '-' + pad(ws.getMonth() + 1) + '-' + pad(ws.getDate()), day: wd, date: todayKey() };
+  }
+  function curDoc(){
+    if(!CLOUD.raw) return null;
+    if(!CLOUD.cur) CLOUD.cur = applyPending(CLOUD.raw);
+    return CLOUD.cur;
+  }
+  function hw5Done(chk, un, id){ var a = cN(chk[id]), b = cN(un[id]); return !!(a && b < a); }
+
+  function boardItems(){
+    var doc = curDoc();
+    if(!doc) return [];
+    var t = boardToday(), out = [];
+    var hw = cObj(doc.hw), del = cObj(hw.del);
+    var wk = cObj(hw[t.wk]);
+    var list = cArr(wk[String(t.day)]);
+    list.forEach(function(it){
+      if(!it || !it.id) return;
+      if(cN(del[it.id]) >= cN(it.t) && cN(del[it.id]) > 0) return;
+      out.push({ src:'hw', id:String(it.id), text:String(it.text || '숙제'), done:!!it.done, tag:'' });
+    });
+    var hd = cObj(doc.hwday);
+    if(hd.date === t.date && Array.isArray(hd.items)){
+      var chk = cObj(cObj(doc.hwplan)[t.date]), un = cObj(cObj(doc.hwplanUn)[t.date]);
+      hd.items.forEach(function(it){
+        if(!it || !it.id || it.m) return;                      /* 내일로 미룬 숙제는 뺀다 */
+        var tx = String(it.t || ''); if(!tx) return;
+        var id = String(it.id);
+        var known = cN(chk[id]) || cN(un[id]);
+        out.push({ src:'hw5', id:id, text:tx, done: known ? hw5Done(chk, un, id) : !!it.ok,
+                   tag: SUBJ_NAME[String(it.s || '')] || '', carry:!!it.c });
+      });
+    }
+    return out;
+  }
+
+  function boardSubs(){
+    var doc = curDoc();
+    if(!doc) return { day:-1, list:[] };
+    var t = boardToday(), pl = cObj(doc.plan);
+    var subs = cArr(cObj(pl.days)[String(t.day)]);
+    if(!subs.length) return { day:t.day, list:[] };
+    var sm = cObj(cObj(pl.subdone)[String(t.day)]);
+    return { day:t.day, list:sumMap(subs, sm) };
+    function sumMap(keys, m){
+      return keys.map(function(k){
+        var r = m[k];
+        return { key:String(k), nm: SUBJ_NAME[String(k)] || String(k), v: !!(r && r.v) };
+      });
+    }
+  }
+
+  function boardCounts(){
+    if(!CLOUD.raw) return { total:0, done:0 };
+    var n = 0, d = 0;
+    boardItems().forEach(function(it){ n++; if(it.done) d++; });
+    return { total:n, done:d };
+  }
+
+  /* ── 아직 못 올린 변경(대기 작업) ── */
+  function applyPending(doc){
+    if(!doc) return null;
+    var d = cClone(doc) || {};
+    cArr(state.pend).forEach(function(op){
+      if(!op || !op.src) return;
+      if(op.src === 'hw'){
+        var hw = cObj(d.hw);
+        var wk = cObj(hw[op.wk]);
+        var list = cArr(wk[String(op.day)]);
+        if(op.del){
+          hw.del = cObj(hw.del);
+          hw.del[op.id] = cN(op.t);
+          for(var i = list.length - 1; i >= 0; i--) if(list[i] && String(list[i].id) === String(op.id)) list.splice(i, 1);
+        }else{
+          for(var j = 0; j < list.length; j++){
+            if(list[j] && String(list[j].id) === String(op.id)){ list[j].done = !!op.done; list[j].t = cN(op.t); }
+          }
+        }
+        wk[String(op.day)] = list;
+        hw[op.wk] = wk;
+        d.hw = hw;
+      }else if(op.src === 'hw5'){
+        var hp = cObj(d.hwplan), hu = cObj(d.hwplanUn), dd = String(op.date || boardToday().date);
+        if(!hp[dd] || typeof hp[dd] !== 'object') hp[dd] = {};
+        if(!hu[dd] || typeof hu[dd] !== 'object') hu[dd] = {};
+        if(op.done){ hp[dd][op.id] = cN(op.t); delete hu[dd][op.id]; }
+        else { hu[dd][op.id] = cN(op.t); delete hp[dd][op.id]; }
+        d.hwplan = hp; d.hwplanUn = hu;
+      }else if(op.src === 'sub'){
+        var pl = cObj(d.plan);
+        if(!pl.days) return;
+        if(!pl.subdone || typeof pl.subdone !== 'object' || Array.isArray(pl.subdone)) pl.subdone = {};
+        var key = String(op.day);
+        if(!pl.subdone[key] || typeof pl.subdone[key] !== 'object') pl.subdone[key] = {};
+        pl.subdone[key][op.sub] = { v: op.done ? 1 : 0, t: cN(op.t) };
+        pl.at = Math.max(cN(pl.at), cN(op.t));
+        d.plan = pl;
+      }
+    });
+    return d;
+  }
+
+  function boardOp(op){
+    state.pend = cArr(state.pend).filter(function(p){
+      if(!p || p.src !== op.src) return true;
+      if(op.src === 'sub') return !(p.day === op.day && p.sub === op.sub);
+      return String(p.id) !== String(op.id);
+    });
+    state.pend.push(op);
+    CLOUD.cur = null;
+    save(); renderHw(); cloudTouch(200);
+  }
+
+  function toggleBoardItem(id, src){
+    var it = null;
+    boardItems().forEach(function(x){ if(!it && x.src === src && String(x.id) === String(id)) it = x; });
+    if(!it) return;
+    var t = boardToday();
+    if(src === 'hw') boardOp({ src:'hw', id:String(id), wk:t.wk, day:t.day, done:!it.done, t:Date.now() });
+    else boardOp({ src:'hw5', id:String(id), date:t.date, done:!it.done, t:Date.now() });
+    if(!it.done){
+      toast('📖 ' + it.text + ' 끝!');
+      celebrateHw('board', '스터디 보드 숙제');
+    }
+  }
+  function delBoardItem(id){
+    var it = null;
+    boardItems().forEach(function(x){ if(!it && x.src === 'hw' && String(x.id) === String(id)) it = x; });
+    if(!it) return;
+    if(!window.confirm('스터디 보드에서도 "' + it.text + '" 숙제를 지울까요?')) return;
+    var t = boardToday();
+    boardOp({ src:'hw', id:String(id), wk:t.wk, day:t.day, del:true, t:Date.now() });
+    toast('숙제를 지웠어요');
+  }
+  function toggleBoardSub(sub){
+    var b = boardSubs();
+    var hit = null;
+    b.list.forEach(function(s){ if(String(s.key) === String(sub)) hit = s; });
+    boardOp({ src:'sub', id:'s' + b.day + ':' + sub, day:b.day, sub:String(sub), done: hit ? !hit.v : true, t:Date.now() });
+    if(hit && !hit.v){ toast('📖 ' + hit.nm + ' 공부 끝!'); celebrateHw('board', '오늘 공부'); }
+  }
+
+  /* ── 화면 ── */
+  function paintCloudState(msg){
+    var el = document.getElementById('famState');
+    if(!el) return;
+    el.classList.remove('err');
+    var code = cloudCode();
+    if(msg){ el.textContent = msg; return; }
+    if(!state.fam){
+      el.textContent = '가족코드를 넣으면 그 코드의 계획표로 따로 저장되고, 해율이 스터디 보드와 숙제가 함께 맞춰져요.';
+      return;
+    }
+    if(!code){
+      el.textContent = '가족코드는 영문·숫자로 넣어 주세요. 해율이 스터디 보드에 있는 코드와 똑같이 넣으면 돼요.';
+      el.classList.add('err');
+      return;
+    }
+    if(state.cloud.err){
+      el.textContent = '⚠️ 스터디 보드와 연결하지 못했어요 · 인터넷을 확인하고 아래 🔄를 눌러 주세요';
+      el.classList.add('err');
+      return;
+    }
+    el.textContent = '✅ 스터디 보드와 연결됨 · 가족코드 ' + code
+      + (state.cloud.lastSync ? ' · 마지막 ' + fmtTs(state.cloud.lastSync) : ' · 맞추는 중…');
+  }
+
+  function boardRowEl(it){
+    var row = document.createElement('div');
+    row.className = 'hwRow' + (it.done ? ' done' : '');
+    row.setAttribute('data-id', it.id);
+    row.setAttribute('data-src', it.src);
+
+    var chk = document.createElement('button');
+    chk.type = 'button';
+    chk.className = 'hcheck';
+    chk.setAttribute('data-act', 'bcheck');
+    chk.setAttribute('aria-pressed', it.done ? 'true' : 'false');
+    chk.setAttribute('aria-label', it.text + ' 다 했어요');
+    chk.textContent = it.done ? '✔' : '';
+
+    var tx = document.createElement('div');
+    tx.className = 'htxt';
+    tx.textContent = (it.carry ? '➡️ ' : '') + it.text;
+
+    row.appendChild(chk);
+    row.appendChild(tx);
+    if(it.tag){
+      var tag = document.createElement('span');
+      tag.className = 'hwSrcTag';
+      tag.textContent = it.tag;
+      row.appendChild(tag);
+    }
+    if(it.src === 'hw'){
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'iconbtn';
+      del.setAttribute('data-act', 'bdel');
+      del.setAttribute('aria-label', it.text + ' 숙제 지우기');
+      del.textContent = '🗑️';
+      row.appendChild(del);
+    }
+    return row;
+  }
+
+  function renderBoard(){
+    var listEl = document.getElementById('hwBoardList');
+    if(!listEl) return;
+    var metaEl = document.getElementById('hwBoardMeta');
+    var cntEl = document.getElementById('hwBoardCount');
+    var subsEl = document.getElementById('hwBoardSubs');
+    var stampEl = document.getElementById('hwBoardStamp');
+    var connBtn = document.getElementById('hwBoardConnect');
+    var syncBtn = document.getElementById('hwBoardSync');
+    var code = cloudCode();
+    if(connBtn) connBtn.hidden = !!code;
+    if(syncBtn) syncBtn.hidden = !code;
+
+    listEl.textContent = '';
+    var items = boardItems();
+    var total = items.length, done = 0;
+    items.forEach(function(it){ if(it.done) done++; });
+    if(cntEl) cntEl.textContent = total ? (done + '/' + total + ' 완료') : '—';
+
+    if(metaEl){
+      metaEl.classList.remove('err');
+      if(!state.fam){
+        metaEl.innerHTML = '가족코드를 넣으면 해율이 <b>스터디 보드</b>의 오늘 숙제가 여기로 와요.';
+      }else if(!code){
+        metaEl.innerHTML = '가족코드는 <b>영문·숫자</b>로 넣어 주세요. 스터디 보드에 있는 코드와 똑같이요.';
+        metaEl.classList.add('err');
+      }else if(state.cloud.err){
+        metaEl.innerHTML = '⚠️ 스터디 보드에 연결하지 못했어요 · 인터넷을 확인해 주세요';
+        metaEl.classList.add('err');
+      }else if(!state.cloud.lastSync){
+        metaEl.innerHTML = '가족코드 <b>' + code + '</b> · 스터디 보드에서 숙제를 받는 중…';
+      }else{
+        metaEl.innerHTML = '해율이 스터디 보드 · 가족코드 <b>' + code + '</b> · ' + fmtTs(state.cloud.lastSync) + ' 맞춤';
+      }
+    }
+
+    if(!items.length){
+      var e = document.createElement('div');
+      e.className = 'hwEmpty';
+      e.style.marginTop = '9px';
+      if(!state.fam) e.innerHTML = '아직 <b>스터디 보드</b>와 연결하지 않았어요.<br>해율이 스터디 보드의 <b>가족코드</b>를 그대로 넣으면 오늘 숙제가 여기로 와요.';
+      else if(code && !state.cloud.err && state.cloud.lastSync) e.innerHTML = '오늘은 <b>스터디 보드</b>에 적힌 숙제가 없어요.';
+      else e.innerHTML = '스터디 보드 숙제를 받아 오면 여기에 보여요.';
+      listEl.appendChild(e);
+    }else{
+      items.forEach(function(it){ listEl.appendChild(boardRowEl(it)); });
+    }
+
+    /* 오늘 과목 — 스터디 보드의 시간표(월=0 … 일=6) */
+    if(subsEl){
+      subsEl.textContent = '';
+      var sb = boardSubs();
+      if(sb.list.length){
+        subsEl.hidden = false;
+        var lb = document.createElement('span');
+        lb.className = 'hwSubLb';
+        lb.textContent = '오늘 공부'; 
+        subsEl.appendChild(lb);
+        sb.list.forEach(function(s){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'hwSub' + (s.v ? ' on' : '');
+          b.setAttribute('data-sub', s.key);
+          b.setAttribute('aria-pressed', s.v ? 'true' : 'false');
+          b.textContent = (s.v ? '✔ ' : '') + s.nm;
+          subsEl.appendChild(b);
+        });
+      }else{
+        subsEl.hidden = true;
+      }
+    }
+
+    if(stampEl){
+      stampEl.textContent = (code && state.cloud.lastSync && !state.cloud.err)
+        ? ('마지막 ' + fmtTs(state.cloud.lastSync)) : '';
+    }
+  }
+
+  function boardModalGroup(){
+    if(!CLOUD.raw && !cloudCode()) return null;
+    var items = boardItems();
+    if(!items.length) return null;
+    var g = document.createElement('div');
+    g.className = 'hwModalGroup';
+    g.setAttribute('data-slot', 'board');
+    var n = 0;
+    items.forEach(function(it){ if(it.done) n++; });
+    var lab = document.createElement('div');
+    lab.className = 'hwModalLabel';
+    lab.textContent = '📖 스터디 보드 숙제 · ' + n + '/' + items.length + ' 완료';
+    g.appendChild(lab);
+    items.forEach(function(it){ g.appendChild(boardRowEl(it)); });
+    return g;
+  }
+
+  /* ── 동기화 ── */
+  var cloudPushT = 0;
+  function cloudTouch(ms){
+    if(!cloudCode()) return;
+    clearTimeout(cloudPushT);
+    cloudPushT = setTimeout(function(){ cloudSync(false); }, ms || 300);
+  }
+
+  function reconcile(code, doc){
+    var opsIn = cArr(state.pend).slice();      /* 이번에 올릴 변경 — 올린 뒤에 이것만 지운다 */
+    var view = applyPending(doc) || { v:1, code:code };
+
+    /* 1) 이 앱의 계획표 합치기 */
+    var local = buildPlannerPayload();
+    var merged = mergePlannerPayload(local, doc ? doc.planner : null);
+    var plannerOut = cClone(merged);
+    var plannerDiff = !doc || (stripAt(merged) !== stripAt(doc.planner));
+
+    /* 2) 알림 토픽 */
+    var ntfyM = mergeNtfyDoc({ topic:state.ntfy.topic, on:state.ntfy.on, at:state.ntfy.at }, doc ? doc.ntfy : null);
+    var ntTopic = String(ntfyM.topic || '');
+    var ntOn = ntTopic ? !!ntfyM.on : (state.ntfy.on !== false);   /* 토픽이 없을 때 켜짐/꺼짐은 이 기기 설정을 지킨다 */
+    if(ntTopic !== String(state.ntfy.topic || '') || ntOn !== (state.ntfy.on !== false)){
+      state.ntfy.topic = ntTopic;
+      state.ntfy.on = ntOn;
+      state.ntfy.at = ntfyM.at;
+      paintNtfy();
+    }else if(!state.ntfy.at){
+      state.ntfy.at = ntfyM.at;
+    }
+    ntfyM.on = ntOn;
+    ntfyM.topic = ntTopic;
+
+    /* 3) 올릴 문서 — 읽어 온 문서를 그대로 두고 hw·planner·ntfy만 바꾼다 */
+    var out = doc ? cClone(doc) : { v:1, code:code };
+    out.v = out.v || 1;
+    out.hw = mergeHwDoc(cObj(view.hw), cObj(out.hw));
+    out.planner = plannerOut;
+    out.ntfy = ntfyM;
+    var subOps = cArr(state.pend).filter(function(p){ return p && p.src === 'sub'; });
+    if(subOps.length){
+      var base = cObj(out.plan).days ? out.plan : (cObj(view.plan).days ? view.plan : null);
+      if(base){
+        var pl = cClone(base);
+        if(!pl.subdone || typeof pl.subdone !== 'object' || Array.isArray(pl.subdone)) pl.subdone = {};
+        subOps.forEach(function(op){
+          var k = String(op.day);
+          if(!pl.subdone[k] || typeof pl.subdone[k] !== 'object') pl.subdone[k] = {};
+          pl.subdone[k][op.sub] = { v: op.done ? 1 : 0, t: cN(op.t) };
+          pl.at = Math.max(cN(pl.at), cN(op.t));
+        });
+        out.plan = pl;
+      }
+    }
+
+    /* 보드 '오늘 숙제' 체크 — 이 앱에서 누른 것은 hwplan 으로 */
+    var hw5Ops = cArr(state.pend).filter(function(p){ return p && p.src === 'hw5'; });
+    if(hw5Ops.length){
+      var hp = mergeHwplanDoc(out.hwplan, out.hwplanUn, view.hwplan, view.hwplanUn);
+      out.hwplan = hp.check;
+      out.hwplanUn = hp.un;
+    }
+
+    var diff = !doc || plannerDiff
+      || cStable(out.hw) !== cStable(doc.hw)
+      || cStable(out.ntfy) !== cStable(doc.ntfy)
+      || cStable(out.plan) !== cStable(doc.plan)
+      || cStable(out.hwplan) !== cStable(doc.hwplan)
+      || cStable(out.hwplanUn) !== cStable(doc.hwplanUn);
+
+    /* 화면 먼저 */
+    var planChange = applyPlannerPayload(merged);
+
+    if(!diff){
+      save();
+      return Promise.resolve({ doc:doc, posted:false, planChange:planChange, ops:[] });
+    }
+    if(plannerDiff) out.planner.at = Date.now();
+    out.at = Date.now();
+    return cloudStore(code, out).then(function(){
+      CLOUD.posts++;
+      return { doc:out, posted:true, planChange:planChange, ops:opsIn };
+    });
+  }
+
+  /* 보드 숙제 화면에서 영향받는 부분만 골라 다시 그린다 (8초 주기 동기화에 화면이 흔들리지 않게) */
+  function boardSig(d){
+    d = cObj(d);
+    return cStable(d.hw) + '|' + cStable(d.hwday) + '|' + cStable(d.hwplan) + '|' + cStable(d.hwplanUn)
+      + '|' + cStable(cObj(d.plan).days) + '|' + cStable(cObj(d.plan).subdone);
+  }
+
+  function cloudSync(manual){
+    var code = (state.cloud && state.cloud.code) || cloudCandidates()[0] || '';
+    if(!code){
+      if(manual) toast('먼저 가족코드를 넣어 주세요');
+      return Promise.resolve(false);
+    }
+    if(CLOUD.busy) return Promise.resolve(false);
+    if(!manual && Date.now() < CLOUD.wait) return Promise.resolve(false);
+    CLOUD.busy = true;
+    var sigBefore = boardSig(CLOUD.raw);
+    if(manual) paintCloudState('🔄 스터디 보드와 맞추는 중…');
+    return cloudFetch(code).then(function(doc){
+      return reconcile(code, doc).then(function(res){
+        CLOUD.raw = res.doc;
+        CLOUD.cur = null;
+        state.cloud.code = code;
+        state.cloud.lastSync = Date.now();
+        state.cloud.at = cN(res.doc && res.doc.at);
+        state.cloud.err = '';
+        CLOUD.wait = 0;
+        if(res.posted) state.pend = cArr(state.pend).filter(function(p){ return cArr(res.ops).indexOf(p) < 0; });
+        save();
+        paintCloudState();
+        var boardMoved = boardSig(res.doc) !== sigBefore;
+        var pc = res.planChange || {};
+        if(boardMoved || res.posted || pc.items || pc.alarms || pc.hw){
+          renderHw();
+          if(pc.alarms) renderAlarms();
+          if(pc.items){ renderList(); renderPlan(); updateNow(); }
+        }
+        if(manual) toast('🔄 스터디 보드와 숙제·계획표를 맞췄어요');
+        if(cArr(state.pend).length) cloudTouch(500);      /* 올리는 중에 새로 누른 것은 곧 다시 */
+        return true;
+      });
+    }).catch(function(e){
+      state.cloud.err = String((e && e.message) || '연결 실패');
+      CLOUD.wait = Date.now() + 15000;
+      save(); paintCloudState(); renderBoard();
+      if(manual) toast('스터디 보드와 맞추지 못했어요 · 인터넷을 확인해 주세요');
+      return false;
+    }).then(function(r){ CLOUD.busy = false; return r; });
+  }
+
+  function cloudConnect(manual){
+    var cands = cloudCandidates();
+    if(!cands.length){ paintCloudState(); renderBoard(); return Promise.resolve(false); }
+    state.cloud.err = '';
+    if(manual) paintCloudState('🔗 가족코드 ' + cands[0] + ' 확인 중…');
+    var i = 0;
+    function step(){
+      if(i >= cands.length){ state.cloud.code = cands[0]; return cloudSync(manual); }
+      var c = cands[i++];
+      return cloudFetch(c).then(function(doc){
+        if(doc || i >= cands.length){ state.cloud.code = doc ? c : cands[0]; return cloudSync(manual); }
+        return step();
+      }, function(){ return step(); });
+    }
+    return step().catch(function(e){
+      state.cloud.err = String((e && e.message) || '연결 실패');
+      save(); paintCloudState(); renderBoard();
+      if(manual) toast('스터디 보드와 연결하지 못했어요 · 인터넷을 확인해 주세요');
+      return false;
+    });
+  }
+
+  document.getElementById('hwBoardSync').addEventListener('click', function(){ cloudSync(true); });
+  document.getElementById('hwBoardConnect').addEventListener('click', function(){ openShare(); });
+  document.getElementById('famSync').addEventListener('click', function(){ cloudConnect(true); });
+  /* 숙제 칸 클릭은 #hwView 의 위임(onHwClick)이 이미 받는다 — 여기서 또 붙이면 두 번 토글된다 */
+  document.getElementById('hwBoardSubs').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('[data-sub]') : null;
+    if(!b) return;
+    toggleBoardSub(b.getAttribute('data-sub'));
+  });
+
+  function cloudStart(){
+    renderBoard();
+    /* 주기 동기화·되돌아오면 맞추기는 코드가 없을 때도 걸어 두고, 돌 때마다 코드를 본다 */
+    setInterval(function(){
+      if(document.hidden) return;
+      if(!cloudCode()) return;
+      if(CLOUD.busy) return;
+      cloudSync(false);
+    }, 8000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden && cloudCode()) cloudTouch(150); });
+    window.addEventListener('focus', function(){ if(cloudCode()) cloudTouch(150); });
+    window.addEventListener('pageshow', function(){ if(cloudCode()) cloudTouch(300); });
+    window.addEventListener('online', function(){ CLOUD.wait = 0; if(cloudCode()) cloudTouch(300); });
+    if(!cloudCode()) return;
+    setTimeout(function(){ cloudConnect(false); }, 700);
+  }
 
   /* ───────── 타이머 ───────── */
   var T = { total: 600, remain: 600, running: false, endAt: 0, raf: 0, name: '', manual: false };
@@ -2632,12 +3633,14 @@
     if(!a) return;
     if(btn.getAttribute('data-act') === 'toggle'){
       a.on = !a.on;
+      a.at = Date.now();
       if(a.on) ensureAudio();
-      save(); renderAlarms();
+      save(); renderAlarms(); cloudTouch();
       toast(a.name + ' 알람 ' + (a.on ? '켜짐' : '꺼짐'));
     }else{
       state.alarms = state.alarms.filter(function(x){ return x.id !== id; });
-      save(); renderAlarms();
+      state.del['a:' + id] = Date.now();
+      save(); renderAlarms(); cloudTouch();
       toast('알람을 지웠어요');
     }
   });
@@ -2647,8 +3650,8 @@
     var t = document.getElementById('alarmTime').value;
     var n = (document.getElementById('alarmName').value || '').trim();
     if(!t || !n){ toast('시간과 이름을 채워 주세요'); return; }
-    state.alarms.push({id:uid(), time:t, name:n, icon:alarmPickIcon, on:true});
-    save(); renderAlarms();
+    state.alarms.push({id:uid(), time:t, name:n, icon:alarmPickIcon, on:true, at:Date.now()});
+    save(); renderAlarms(); cloudTouch();
     document.getElementById('alarmName').value = '';
     ensureAudio();
     toast(fmtClock(toMin(t)) + ' "' + n + '" 알람을 넣었어요');
@@ -2777,6 +3780,8 @@
     setTab('plan');
     setView(state.view === 'ring' ? 'ring' : 'bar', false);
     updateNow();
+
+    if(typeof cloudStart === 'function') cloudStart();
 
     applyWidget(wantWidget || state.widget, false);
 
