@@ -195,6 +195,111 @@
   }
   .empty b{color:#5b5348}
 
+  /* ── 탭 (계획표 / 숙제) ── */
+  .tabs{
+    display:flex;gap:6px;background:#f7f1ea;border-radius:16px;padding:5px;margin-bottom:12px;
+  }
+  .tab{
+    flex:1 1 0;min-width:0;border:0;background:transparent;cursor:pointer;
+    border-radius:12px;padding:10px 6px;min-height:46px;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font-weight:900;font-size:14.5px;color:#8a7f72;letter-spacing:-.01em;
+    transition:background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .tab.on{background:#fff;color:#c4551a;box-shadow:0 2px 8px rgba(140,88,40,.16)}
+  .tab:active{transform:scale(.98)}
+  .tabBadge{
+    min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+    background:linear-gradient(135deg,#ff9f43,#ff6b6b);color:#fff;
+    font-size:11.5px;font-weight:900;display:inline-grid;place-items:center;line-height:1;
+  }
+  .tabBadge.allDone{background:linear-gradient(135deg,#57cc99,#2a9d8f)}
+
+  /* ── 숙제 (오전 / 오후) ── */
+  .hwView{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .hwBox{
+    border:1.5px solid #ffe0c2;border-radius:20px;padding:12px;
+    background:linear-gradient(160deg,#fff8ef,#fffdfb);min-width:0;
+  }
+  .hwBox.pm{border-color:#ddd8ff;background:linear-gradient(160deg,#f7f5ff,#fdfdff)}
+  .hwBox.flash{animation:hwFlash 1.4s ease-out 2}
+  @keyframes hwFlash{
+    0%,100%{box-shadow:0 0 0 0 rgba(255,138,61,0)}
+    35%{box-shadow:0 0 0 5px rgba(255,138,61,.32)}
+  }
+  .hwHead{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+  .hwHead h3{font-size:15.5px;font-weight:900;letter-spacing:-.01em}
+  .hwHead .hwEmo{font-size:20px;line-height:1}
+  .hwCount{
+    margin-left:auto;font-size:11.5px;font-weight:850;color:#8a7f72;
+    background:#fff;border:1px solid #f0e4d6;border-radius:999px;padding:3px 9px;white-space:nowrap;
+  }
+  .hwBox.pm .hwCount{border-color:#e4e0ff}
+  .hwChips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+  .hwChips .chip{min-height:36px;padding:6px 11px;font-size:12.5px;background:#fff}
+  .hwForm{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .hwForm input[type="text"]{flex:1 1 150px;min-width:0;min-height:44px;font-size:14.5px}
+  .hwForm .btn{flex:0 0 auto;padding:10px 14px}
+  @media (max-width:430px){
+    .hwForm .btn{flex:1 1 100%}
+  }
+  .hwList{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+  .hwRow{
+    display:flex;align-items:center;gap:9px;background:#fff;
+    border:1.5px solid #f2e9de;border-radius:14px;padding:7px 9px;min-width:0;
+  }
+  .hwRow.done{border-color:#d6f0e2;background:#f7fdfa}
+  .hwRow .hcheck{
+    flex:0 0 auto;width:34px;height:34px;padding:0;border-radius:50%;cursor:pointer;
+    border:2px solid #ffc38a;background:#fff;color:#fff;
+    font-size:17px;font-weight:900;display:grid;place-items:center;line-height:1;
+  }
+  .hwRow.done .hcheck{background:linear-gradient(135deg,#57cc99,#2a9d8f);border-color:#2a9d8f}
+  .hwRow .htxt{
+    flex:1 1 auto;min-width:0;font-size:14px;font-weight:800;letter-spacing:-.01em;
+    overflow-wrap:anywhere;line-height:1.35;text-align:left;
+  }
+  .hwRow.done .htxt{text-decoration:line-through;color:#a9a196}
+  .hwEmpty{
+    border:2px dashed #f0e4d6;border-radius:14px;padding:14px 10px;margin-top:9px;
+    text-align:center;color:#8a7f72;font-size:12.5px;font-weight:800;line-height:1.45;background:#fffdfb;
+  }
+  .hwEmpty b{color:#5b5348}
+  .hwFoot{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+  .hwModalCard{
+    text-align:left;max-width:430px;padding:16px 16px 14px;
+    max-height:88dvh;display:flex;flex-direction:column;gap:10px;
+  }
+  .modalCard.hwModalCard{text-align:left}
+  .hwModalHead{display:flex;align-items:center;gap:8px}
+  .hwModalHead h3{font-size:18px;font-weight:900;letter-spacing:-.02em;flex:1 1 auto;min-width:0}
+  .hwModalBody{
+    display:flex;flex-direction:column;gap:11px;overflow:auto;-webkit-overflow-scrolling:touch;
+    max-height:56dvh;padding-right:2px;min-height:0;
+  }
+  .hwModalGroup{display:flex;flex-direction:column;gap:6px}
+  .hwModalLabel{font-size:12.5px;font-weight:900;color:#8a7f72;padding-left:2px}
+
+  /* ── 가족코드 · 공유 창 ── */
+  .shareCard{max-width:480px;padding:16px;max-height:90dvh;display:flex;flex-direction:column;gap:10px}
+  .modalCard.shareCard{text-align:left}
+  .shareBody{display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:0;padding-right:2px}
+  .fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .fld > label{font-size:11.5px;font-weight:900;color:var(--muted);padding-left:3px}
+  .fld .fRow{align-items:stretch}
+  .fld .fRow input[type="text"]{flex:1 1 130px;min-width:0}
+  .fld .fRow .btn{flex:0 0 auto}
+  .fRow .btn.wide{flex:1 1 100%}
+  .mtxt{font-size:11.5px;font-weight:800;color:#8d8577;padding-left:3px;line-height:1.45}
+  textarea#shareText{
+    width:100%;border:1.5px solid #e9dfd3;background:#fffdfb;border-radius:12px;padding:9px 10px;
+    font-size:11.5px;font-weight:700;color:#5b5348;min-height:68px;max-height:130px;resize:vertical;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;line-height:1.45;
+  }
+  textarea#shareText:focus{outline:none;border-color:#ffb27a;box-shadow:0 0 0 4px rgba(255,138,61,.14)}
+  .shLine{border:0;border-top:2px dashed var(--line);margin:4px 0}
+  .fld .fRow .btn.wide{flex:1 1 100%}
+
   /* ── 타이머 ── */
   .timerFace{position:relative;width:100%;max-width:330px;margin:2px auto 6px;aspect-ratio:1/1}
   .timerFace svg{position:absolute;inset:0;width:100%;height:100%}
@@ -304,6 +409,9 @@
   body.widget .phead h2{font-size:13.5px}
   body.widget .editOnly,
   body.widget .widgetHide{display:none !important}
+  body.widget .tabs{display:none !important}
+  body.widget #planView{display:contents}
+  body.widget #hwView{display:none !important}
   body.widget .banner{margin-bottom:4px;padding:6px 10px;border-radius:14px;width:100%}
   body.widget .banner .bemo{font-size:20px}
   body.widget .banner .btxt b{font-size:13.5px}
@@ -350,6 +458,7 @@
       <span class="sub" id="hdrSub"><b id="hdrDate">12월 1일 화요일</b> · 지금 <b id="hdrClock">오후 4:00</b></span>
     </div>
     <div class="hbtns">
+      <button class="hbtn" id="shareToggle" type="button" title="가족코드로 계획표 나누기 · 엄마 폰 알림">👨‍👩‍👧 <span id="famChip">가족 공유</span></button>
       <button class="hbtn" id="widgetToggle" type="button" title="거치대에 세워 두고 보기">📺 위젯 모드</button>
     </div>
   </div>
@@ -360,13 +469,19 @@
     <div class="layout" id="layout">
 
       <!-- ══ 왼쪽: 원형 하루 계획표 ══ -->
-      <section class="panel" id="plannerPanel" aria-label="오늘의 원형 계획표">
+      <section class="panel" id="plannerPanel" aria-label="오늘의 계획표와 숙제">
+        <div class="tabs" id="mainTabs" role="tablist" aria-label="계획표와 숙제 보기">
+          <button class="tab on" id="tabPlan" type="button" role="tab" aria-selected="true" aria-controls="planView">🕐 계획표</button>
+          <button class="tab" id="tabHw" type="button" role="tab" aria-selected="false" aria-controls="hwView">📚 숙제 <span class="tabBadge" id="tabBadge" hidden>0</span></button>
+        </div>
+
         <div class="phead">
-          <h2>🕐 오늘의 동그란 계획표</h2>
+          <h2 id="plannerTitle">🕐 오늘의 동그란 계획표</h2>
           <span class="spacer"></span>
           <span class="hint" id="plannerHint">하루 24시간</span>
         </div>
 
+        <div id="planView" role="tabpanel" aria-labelledby="tabPlan">
         <div class="banner" id="nowBanner" aria-live="polite">
           <span class="bemo" id="nowEmo">🎈</span>
           <div class="btxt">
@@ -437,7 +552,50 @@
           </form>
 
           <div class="list" id="itemList"></div>
-          <p class="note">계획을 바꾸면 동그라미가 바로 다시 그려져요. <b>이 기기에</b> 저장되니 폰·패드 각각 따로 관리돼요. 별(⭐)을 누르면 다 한 일이 돼요.</p>
+          <p class="note">계획을 바꾸면 동그라미가 바로 다시 그려져요. <b>이 기기에</b> 저장되니 폰·패드 각각 따로 관리돼요. 별(⭐)을 누르면 다 한 일이 돼요. 제목에 <b>숙제</b>가 들어간 계획을 누르면 숙제 목록으로 넘어가요.</p>
+        </div>
+        </div><!-- /planView -->
+
+        <!-- ══ 숙제 탭 ══ -->
+        <div id="hwView" class="hwView" role="tabpanel" aria-labelledby="tabHw" hidden>
+          <div class="prog">
+            <span id="hwProgText">오늘 숙제 0개</span>
+            <span class="bar"><i id="hwProgBar"></i></span>
+            <span id="hwProgPct">0%</span>
+          </div>
+
+          <section class="hwBox am" id="hwAmBox" aria-label="오전 숙제">
+            <div class="hwHead">
+              <span class="hwEmo">☀️</span>
+              <h3>오전 숙제</h3>
+              <span class="hwCount" id="hwAmCount">0/0 완료</span>
+            </div>
+            <div class="hwChips" id="hwAmChips"></div>
+            <form class="hwForm" id="hwAmForm" autocomplete="off">
+              <input type="text" id="hwAmInput" placeholder="오전에 할 숙제 적기 · 예: 사이트워드 5개" maxlength="30" aria-label="오전에 할 숙제" required>
+              <button class="btn primary" type="submit">＋ 추가</button>
+            </form>
+            <div class="hwList" id="hwAmList"></div>
+          </section>
+
+          <section class="hwBox pm" id="hwPmBox" aria-label="오후 숙제">
+            <div class="hwHead">
+              <span class="hwEmo">🌙</span>
+              <h3>오후 숙제</h3>
+              <span class="hwCount" id="hwPmCount">0/0 완료</span>
+            </div>
+            <div class="hwChips" id="hwPmChips"></div>
+            <form class="hwForm" id="hwPmForm" autocomplete="off">
+              <input type="text" id="hwPmInput" placeholder="오후에 할 숙제 적기 · 예: 책 읽기 10분" maxlength="30" aria-label="오후에 할 숙제" required>
+              <button class="btn primary" type="submit">＋ 추가</button>
+            </form>
+            <div class="hwList" id="hwPmList"></div>
+          </section>
+
+          <div class="hwFoot">
+            <button class="btn ghost tiny" id="hwClear" type="button">🧹 숙제 다 지우기</button>
+          </div>
+          <p class="note">위 칸에 적고 <b>＋ 추가</b>를 누르거나 <b>칩</b>을 누르면 숙제가 들어가요. 왼쪽 <b>동그라미</b>를 누르면 다 한 숙제가 돼요. <b>이 기기에</b> 저장되니 새로고침해도 그대로 남고, 날이 바뀌면 체크만 새로 시작해요.</p>
         </div>
       </section>
 
@@ -537,6 +695,64 @@
   </div>
 </div>
 
+<div class="modal" id="hwModal" role="dialog" aria-modal="true" aria-labelledby="hwModalTitle">
+  <div class="modalCard hwModalCard">
+    <div class="hwModalHead">
+      <h3 id="hwModalTitle">📚 오늘의 숙제</h3>
+      <button class="iconbtn" id="hwModalClose" type="button" aria-label="숙제 창 닫기">✕</button>
+    </div>
+    <div class="hwModalBody" id="hwModalBody"></div>
+    <button class="btn primary" id="hwModalOk" type="button" style="min-height:50px;font-size:15.5px">다 봤어요!</button>
+  </div>
+</div>
+
+<div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="modalCard shareCard">
+    <div class="hwModalHead">
+      <h3 id="shareTitle">👨‍👩‍👧 가족코드 · 공유</h3>
+      <button class="iconbtn" id="shareClose" type="button" aria-label="공유 창 닫기">✕</button>
+    </div>
+    <div class="shareBody">
+      <div class="fld">
+        <label for="famInput">가족코드</label>
+        <div class="fRow">
+          <input type="text" id="famInput" placeholder="예: HA-2K7Q9M" maxlength="20" autocomplete="off" spellcheck="false">
+          <button class="btn primary" id="famSave" type="button">저장</button>
+          <button class="btn ghost" id="famNew" type="button" title="새 가족코드 만들기" aria-label="새 가족코드 만들기">🎲</button>
+        </div>
+        <span class="mtxt" id="famState">가족코드를 넣으면 그 코드의 계획표·숙제로 따로 저장돼요.</span>
+      </div>
+
+      <div class="fRow">
+        <button class="btn ghost wide" id="shareCopy" type="button">📋 가족코드 공유문구 복사</button>
+        <button class="btn ghost wide" id="sharePaste" type="button">📥 붙여넣기로 불러오기</button>
+      </div>
+
+      <div class="fld">
+        <label for="shareText">공유문구 (다른 기기로 옮길 때)</label>
+        <textarea id="shareText" rows="3" spellcheck="false" placeholder="📋 복사한 문구를 여기에 붙여넣고 아래 버튼을 눌러 주세요"></textarea>
+        <button class="btn primary wide" id="shareApply" type="button">이 문구로 계획표 불러오기</button>
+      </div>
+
+      <hr class="shLine">
+
+      <div class="fld">
+        <label for="ntfyTopic">엄마 폰 숙제 알림 · ntfy 토픽</label>
+        <div class="fRow">
+          <input type="text" id="ntfyTopic" placeholder="예: haeyul-plan-7391" maxlength="60" autocomplete="off" spellcheck="false">
+          <button class="btn primary" id="ntfySave" type="button">저장</button>
+        </div>
+        <button class="btn ghost" id="studyTopicBtn" type="button" hidden></button>
+      </div>
+      <div class="fRow">
+        <button class="btn ghost" id="ntfySwitch" type="button" role="switch" aria-checked="false">🔕 알림 꺼짐</button>
+        <button class="btn ghost" id="ntfyTest" type="button">🔔 테스트 알림</button>
+      </div>
+      <p class="note" style="margin-top:0">엄마 폰에 무료 <b>ntfy</b> 앱을 깔고 같은 토픽을 넣어 두면, 해율이가 숙제를 하나 끝내거나 계획을 다 하면 알림이 와요. 토픽이 비어 있거나 알림을 꺼 두면 <b>아무것도 보내지 않아요</b>.</p>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript><p style="padding:20px;text-align:center">이 계획표를 쓰려면 자바스크립트를 켜 주세요.</p></noscript>
@@ -546,6 +762,7 @@
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var KEY = 'haeyuliPlan.v1';
+  var CODE_KEY = 'haeyuliPlan.code.v1';
   var DAY = 1440;
 
   /* ───────── 활동 그림 목록 ───────── */
@@ -562,7 +779,7 @@
     {k:'berries',e:'🍓',c:'#ff6f91', n:'간식'},
     {k:'bath',  e:'🛁', c:'#48cae4', n:'씻기'},
     {k:'moon',  e:'🌙', c:'#5c6bc0', n:'잠자기'},
-    {k:'study', e:'🧮', c:'#39b54a', n:'공부'},
+    {k:'study', e:'📚', c:'#7c6cf0', n:'숙제'},
     {k:'dice',  e:'🎲', c:'#c77dff', n:'자유놀이'},
     {k:'pencil',e:'✏️', c:'#e07a5f', n:'그림일기'},
     {k:'tree',  e:'🌳', c:'#57cc99', n:'산책·놀이터'},
@@ -580,13 +797,15 @@
   function weekdayRoutine(){
     return [
       ['기상','sun','07:00','07:30'],
-      ['아침밥','breakfast','07:30','08:15'],
-      ['등원 준비','bag','08:15','08:45'],
+      ['아침밥','breakfast','07:30','08:00'],
+      ['오전 숙제','study','08:00','08:20'],
+      ['등원 준비','bag','08:20','08:45'],
       ['유치원','school','08:45','13:30'],
       ['집에 오기','home','13:30','14:00'],
-      ['점심','lunch','14:00','14:40'],
-      ['영어놀이','english','14:40','15:20'],
-      ['놀이·레고','lego','15:20','16:20'],
+      ['점심','lunch','14:00','14:35'],
+      ['영어놀이','english','14:35','15:10'],
+      ['오후 숙제','study','15:10','15:40'],
+      ['놀이·레고','lego','15:40','16:20'],
       ['간식','berries','16:20','16:50'],
       ['독서','book','16:50','17:30'],
       ['저녁밥','dinner','17:30','18:20'],
@@ -601,14 +820,16 @@
     return [
       ['기상','sun','08:00','08:30'],
       ['아침밥','breakfast','08:30','09:20'],
-      ['놀이·레고','lego','09:20','10:30'],
-      ['영어놀이','english','10:30','11:10'],
-      ['산책·놀이터','tree','11:10','12:30'],
+      ['오전 숙제','study','09:20','09:50'],
+      ['놀이·레고','lego','09:50','10:40'],
+      ['영어놀이','english','10:40','11:20'],
+      ['산책·놀이터','tree','11:20','12:30'],
       ['점심','lunch','12:30','13:20'],
       ['낮잠','nap','13:20','14:30'],
       ['독서','book','14:30','15:10'],
-      ['간식','berries','15:10','15:40'],
-      ['자유놀이','dice','15:40','17:00'],
+      ['오후 숙제','study','15:10','15:40'],
+      ['간식','berries','15:40','16:10'],
+      ['자유놀이','dice','16:10','17:00'],
       ['저녁밥','dinner','17:00','17:50'],
       ['씻기','bath','17:50','18:30'],
       ['가족 영화','movie','18:30','20:00'],
@@ -616,6 +837,33 @@
       ['동화·잠자리 준비','moon','20:30','21:00'],
       ['잠자기','moon','21:00','08:00']
     ].map(function(r){ return {id:uid(), name:r[0], icon:r[1], start:r[2], end:r[3]}; });
+  }
+
+  /* 예전 기본 루틴(숙제 시간이 없던 판) — 그대로 쓰고 있으면 숙제 시간을 넣어 준다 */
+  var LEGACY_ROUTINE = {
+    weekday: [['기상','07:00','07:30'],['아침밥','07:30','08:15'],['등원 준비','08:15','08:45'],['유치원','08:45','13:30'],['집에 오기','13:30','14:00'],['점심','14:00','14:40'],['영어놀이','14:40','15:20'],['놀이·레고','15:20','16:20'],['간식','16:20','16:50'],['독서','16:50','17:30'],['저녁밥','17:30','18:20'],['씻기','18:20','19:00'],['가족 놀이','19:00','20:00'],['그림일기','20:00','20:30'],['동화·잠자리 준비','20:30','21:00'],['잠자기','21:00','07:00']],
+    weekend: [['기상','08:00','08:30'],['아침밥','08:30','09:20'],['놀이·레고','09:20','10:30'],['영어놀이','10:30','11:10'],['산책·놀이터','11:10','12:30'],['점심','12:30','13:20'],['낮잠','13:20','14:30'],['독서','14:30','15:10'],['간식','15:10','15:40'],['자유놀이','15:40','17:00'],['저녁밥','17:00','17:50'],['씻기','17:50','18:30'],['가족 영화','18:30','20:00'],['그림일기','20:00','20:30'],['동화·잠자리 준비','20:30','21:00'],['잠자기','21:00','08:00']]
+  };
+  function routineSig(list){
+    return list.map(function(it){ return it.name + '|' + it.start + '|' + it.end; }).sort().join(';');
+  }
+  function upgradeRoutine(){
+    if(!state.items.length) return false;
+    if(state.items.some(function(it){ return /숙제/.test(it.name || ''); })) return false;
+    var s = routineSig(state.items), which = null;
+    if(s === routineSig(LEGACY_ROUTINE.weekday.map(function(r){ return {name:r[0], start:r[1], end:r[2]}; }))) which = 'weekday';
+    else if(s === routineSig(LEGACY_ROUTINE.weekend.map(function(r){ return {name:r[0], start:r[1], end:r[2]}; }))) which = 'weekend';
+    if(!which) return false;
+    var old = state.items, t = todayKey();
+    var fresh = (which === 'weekday') ? weekdayRoutine() : weekendRoutine();
+    fresh.forEach(function(it){
+      for(var i=0;i<old.length;i++){
+        if(old[i].name === it.name && state.done[old[i].id] === t){ state.done[it.id] = t; break; }
+      }
+    });
+    state.items = fresh;
+    save();
+    return true;
   }
 
   /* ───────── 상태 ───────── */
@@ -627,7 +875,20 @@
 
   function uid(){ return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
-  function freshState(){
+  function sampleHw(){
+    return {
+      am: [
+        {id: uid(), text: '사이트워드 5개'},
+        {id: uid(), text: '파닉스 워크지 1장'}
+      ],
+      pm: [
+        {id: uid(), text: '책 읽기 10분'},
+        {id: uid(), text: '영어 단어 복습'}
+      ]
+    };
+  }
+
+  function freshState(code){
     return {
       items: weekdayRoutine(),
       alarms: [
@@ -635,26 +896,53 @@
         {id:uid(), time:'21:00', name:'잠자기 시간', icon:'moon', on:true}
       ],
       done: {},
+      hw: sampleHw(),
+      hwDone: {},
       sound: true,
-      widget: false
+      widget: false,
+      fam: normCode(code),
+      ntfy: {topic:'', on:true}
     };
   }
-  function load(){
+
+  /* 가족코드: 코드마다 저장 칸을 따로 둔다 (코드 없으면 예전처럼 한 칸) */
+  function normCode(v){ return String(v == null ? '' : v).replace(/\s+/g, '').slice(0, 20); }
+  function keyFor(code){
+    code = normCode(code);
+    return code ? (KEY + '::' + code) : KEY;
+  }
+  function readFamilyCode(){
+    try{ return normCode(localStorage.getItem(CODE_KEY) || ''); }catch(e){ return ''; }
+  }
+  function writeFamilyCode(code){
+    try{ localStorage.setItem(CODE_KEY, normCode(code)); }catch(e){}
+  }
+
+  function load(code){
+    code = normCode(code);
     try{
-      var raw = localStorage.getItem(KEY);
-      if(!raw) return freshState();
+      var raw = localStorage.getItem(keyFor(code));
+      if(!raw) return freshState(code);
       var o = JSON.parse(raw);
-      if(!o || typeof o !== 'object') return freshState();
+      if(!o || typeof o !== 'object') return freshState(code);
       o.items = Array.isArray(o.items) ? o.items : [];
       o.alarms = Array.isArray(o.alarms) ? o.alarms : [];
       o.done = (o.done && typeof o.done === 'object') ? o.done : {};
+      if(!o.hw || typeof o.hw !== 'object') o.hw = sampleHw();
+      o.hw.am = Array.isArray(o.hw.am) ? o.hw.am.filter(function(h){ return h && h.text; }) : [];
+      o.hw.pm = Array.isArray(o.hw.pm) ? o.hw.pm.filter(function(h){ return h && h.text; }) : [];
+      o.hwDone = (o.hwDone && typeof o.hwDone === 'object') ? o.hwDone : {};
       if(typeof o.sound !== 'boolean') o.sound = true;
       o.widget = !!o.widget;
+      o.fam = code;
+      if(!o.ntfy || typeof o.ntfy !== 'object') o.ntfy = {topic:'', on:true};
+      o.ntfy.topic = String(o.ntfy.topic || '');
+      o.ntfy.on = (o.ntfy.on === false) ? false : true;
       return o;
-    }catch(e){ return freshState(); }
+    }catch(e){ return freshState(code); }
   }
   function save(){
-    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+    try{ localStorage.setItem(keyFor(state.fam), JSON.stringify(state)); }catch(e){}
   }
 
   /* ───────── 시간 도우미 ───────── */
@@ -1005,12 +1293,17 @@
     var id = row.getAttribute('data-id');
     var it = state.items.filter(function(x){ return x.id === id; })[0];
     if(!it) return;
-    if(!btn) { fillForm(it); document.getElementById('nameInput').focus(); return; }
+    if(!btn){
+      if(isHwItem(it)){ openHomework(it); return; }
+      fillForm(it); document.getElementById('nameInput').focus(); return;
+    }
     var act = btn.getAttribute('data-act');
     if(act === 'done'){
-      if(state.done[id] === todayKey()) delete state.done[id];
+      var wasPlanDone = state.done[id] === todayKey();
+      if(wasPlanDone) delete state.done[id];
       else state.done[id] = todayKey();
       save(); renderList(); renderRing(); updateNow();
+      if(!wasPlanDone) notifyMom('⭐ ' + it.name + ' 끝!', '해율이가 "' + it.name + '" 계획을 다 했어요.');
     }else if(act === 'edit'){
       fillForm(it);
     }else if(act === 'del'){
@@ -1122,6 +1415,559 @@
     if(editingId) resetForm();
     save(); renderRing(); renderList(); updateNow();
     toast('계획을 모두 지웠어요');
+  });
+
+  /* ───────── 숙제 (오전 · 오후) ───────── */
+  var HW_SLOTS = {
+    am:{ label:'오전 숙제', emo:'☀️', chips:['영어 단어','사이트워드','파닉스','워크지','책 읽기'] },
+    pm:{ label:'오후 숙제', emo:'🌙', chips:['수학 문제','받아쓰기','일기 쓰기','책 읽기','복습'] }
+  };
+  var hwModalEl = document.getElementById('hwModal');
+
+  function isHwDone(h){ return state.hwDone[h.id] === todayKey(); }
+  function hwDoneIn(slot){
+    var t = todayKey(), c = 0;
+    (state.hw[slot] || []).forEach(function(h){ if(state.hwDone[h.id] === t) c++; });
+    return c;
+  }
+  function hwCounts(){
+    var t = todayKey(), total = 0, done = 0;
+    ['am','pm'].forEach(function(s){
+      (state.hw[s] || []).forEach(function(h){ total++; if(state.hwDone[h.id] === t) done++; });
+    });
+    return {total: total, done: done};
+  }
+  function hwSlotOf(name){
+    if(/오전/.test(name || '')) return 'am';
+    if(/오후/.test(name || '')) return 'pm';
+    return null;
+  }
+  function isHwItem(it){ return !!(it && /숙제/.test(it.name || '')); }
+
+  function updateHwBadge(){
+    var b = document.getElementById('tabBadge');
+    if(!b) return;
+    var c = hwCounts(), left = c.total - c.done;
+    b.classList.toggle('allDone', c.total > 0 && left === 0);
+    if(c.total > 0 && left === 0){ b.textContent = '✓'; b.hidden = false; }
+    else if(left > 0){ b.textContent = String(left); b.hidden = false; }
+    else { b.hidden = true; }
+  }
+
+  function hwRowEl(h, slot, compact){
+    var done = isHwDone(h);
+    var row = document.createElement('div');
+    row.className = 'hwRow' + (done ? ' done' : '');
+    row.setAttribute('data-id', h.id);
+    row.setAttribute('data-slot', slot);
+
+    var chk = document.createElement('button');
+    chk.type = 'button';
+    chk.className = 'hcheck';
+    chk.setAttribute('data-act', 'check');
+    chk.setAttribute('aria-pressed', done ? 'true' : 'false');
+    chk.setAttribute('aria-label', h.text + ' 다 했어요');
+    chk.textContent = done ? '✔' : '';
+
+    var tx = document.createElement('div');
+    tx.className = 'htxt';
+    tx.textContent = h.text;
+
+    row.appendChild(chk);
+    row.appendChild(tx);
+    if(!compact){
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'iconbtn';
+      del.setAttribute('data-act', 'del');
+      del.setAttribute('aria-label', h.text + ' 숙제 지우기');
+      del.textContent = '🗑️';
+      row.appendChild(del);
+    }
+    return row;
+  }
+
+  function renderHw(){
+    ['am','pm'].forEach(function(slot){
+      var box = document.getElementById(slot === 'am' ? 'hwAmList' : 'hwPmList');
+      if(!box) return;
+      box.textContent = '';
+      var list = state.hw[slot] || [];
+      if(!list.length){
+        var e = document.createElement('div');
+        e.className = 'hwEmpty';
+        e.innerHTML = slot === 'am'
+          ? '아직 적어 둔 <b>오전 숙제</b>가 없어요.<br>위 칸에 적거나 <b>칩</b>을 눌러 넣어 보세요.'
+          : '아직 적어 둔 <b>오후 숙제</b>가 없어요.<br>위 칸에 적거나 <b>칩</b>을 눌러 넣어 보세요.';
+        box.appendChild(e);
+      }else{
+        list.forEach(function(h){ box.appendChild(hwRowEl(h, slot, false)); });
+      }
+      var cnt = document.getElementById(slot === 'am' ? 'hwAmCount' : 'hwPmCount');
+      if(cnt) cnt.textContent = hwDoneIn(slot) + '/' + list.length + ' 완료';
+    });
+
+    var c = hwCounts(), pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+    var pt = document.getElementById('hwProgText');
+    if(pt) pt.textContent = '오늘 숙제 ' + c.total + '개 중 ' + c.done + '개 완료';
+    var bar = document.getElementById('hwProgBar');
+    if(bar) bar.style.width = pct + '%';
+    var pp = document.getElementById('hwProgPct');
+    if(pp) pp.textContent = pct + '%';
+
+    updateHwBadge();
+    if(hwModalEl && hwModalEl.classList.contains('open')) renderHwModal();
+  }
+
+  function renderHwModal(){
+    var body = document.getElementById('hwModalBody');
+    if(!body) return;
+    body.textContent = '';
+    ['am','pm'].forEach(function(slot){
+      var list = state.hw[slot] || [];
+      var g = document.createElement('div');
+      g.className = 'hwModalGroup';
+      g.setAttribute('data-slot', slot);
+      var lab = document.createElement('div');
+      lab.className = 'hwModalLabel';
+      lab.textContent = HW_SLOTS[slot].emo + ' ' + HW_SLOTS[slot].label + ' · ' + hwDoneIn(slot) + '/' + list.length + ' 완료';
+      g.appendChild(lab);
+      if(!list.length){
+        var e = document.createElement('div');
+        e.className = 'hwEmpty';
+        e.style.marginTop = '0';
+        e.textContent = '적어 둔 숙제가 없어요';
+        g.appendChild(e);
+      }else{
+        list.forEach(function(h){ g.appendChild(hwRowEl(h, slot, true)); });
+      }
+      body.appendChild(g);
+    });
+  }
+
+  function addHw(slot, raw){
+    var text = String(raw || '').replace(/\s+/g, ' ').trim();
+    if(!text){ toast('숙제 이름을 적어 주세요'); return false; }
+    if(text.length > 30) text = text.slice(0, 30);
+    var list = state.hw[slot];
+    for(var i=0;i<list.length;i++){
+      if(list[i].text === text){ toast('이미 있는 숙제예요'); return false; }
+    }
+    list.push({id: uid(), text: text});
+    save(); renderHw();
+    toast(HW_SLOTS[slot].label + '에 "' + text + '"를 넣었어요');
+    return true;
+  }
+
+  function toggleHw(id, slot){
+    var h = (state.hw[slot] || []).filter(function(x){ return x.id === id; })[0];
+    if(!h) return;
+    var t = todayKey(), wasDone = state.hwDone[id] === t;
+    if(wasDone) delete state.hwDone[id];
+    else state.hwDone[id] = t;
+    save(); renderHw();
+    if(wasDone) return;
+    var c = hwCounts();
+    if(c.total > 0 && c.done === c.total){
+      toast('🎉 숙제를 다 했어요! 정말 잘했어요');
+      chime(1);
+      speak('숙제를 다 했어요! 정말 잘했어요.');
+      notifyMom('🎉 해율이가 숙제를 다 했어요!', HW_SLOTS[slot].label + ' "' + h.text + '"까지 끝! 오늘 숙제 ' + c.done + '/' + c.total + ' 완료', 'high');
+    }else{
+      notifyMom('✅ 숙제 하나 끝!', '"' + h.text + '" (' + HW_SLOTS[slot].label + ' ' + hwDoneIn(slot) + '/' + (state.hw[slot] || []).length + ')');
+    }
+  }
+
+  function delHw(id, slot){
+    state.hw[slot] = (state.hw[slot] || []).filter(function(x){ return x.id !== id; });
+    delete state.hwDone[id];
+    save(); renderHw();
+    toast('숙제를 지웠어요');
+  }
+
+  function onHwClick(ev){
+    var btn = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if(!btn) return;
+    var row = ev.target.closest('.hwRow');
+    if(!row) return;
+    var id = row.getAttribute('data-id'), slot = row.getAttribute('data-slot');
+    var act = btn.getAttribute('data-act');
+    if(act === 'check') toggleHw(id, slot);
+    else if(act === 'del') delHw(id, slot);
+  }
+
+  /* ───────── 탭 전환 · 숙제 바로 보기 ───────── */
+  var curTab = 'plan';
+  function setTab(tab){
+    curTab = (tab === 'hw') ? 'hw' : 'plan';
+    var planOn = curTab === 'plan';
+    var tp = document.getElementById('tabPlan'), th = document.getElementById('tabHw');
+    tp.classList.toggle('on', planOn);
+    th.classList.toggle('on', !planOn);
+    tp.setAttribute('aria-selected', String(planOn));
+    th.setAttribute('aria-selected', String(!planOn));
+    document.getElementById('planView').hidden = !planOn;
+    document.getElementById('hwView').hidden = planOn;
+    var ttl = document.getElementById('plannerTitle');
+    if(ttl) ttl.textContent = planOn ? '🕐 오늘의 동그란 계획표' : '📚 오늘의 숙제';
+    var hint = document.getElementById('plannerHint');
+    if(hint) hint.textContent = planOn
+      ? (document.body.classList.contains('widget') ? '보기 전용' : '하루 24시간')
+      : '오전 · 오후';
+    if(!planOn) renderHw();
+  }
+
+  function flashHw(slot){
+    var hv = document.getElementById('hwView');
+    if(hv) hv.scrollIntoView({behavior:'smooth', block:'start'});
+    var ids = slot ? [slot] : ['am','pm'];
+    ids.forEach(function(s){
+      var box = document.getElementById(s === 'am' ? 'hwAmBox' : 'hwPmBox');
+      if(!box) return;
+      box.classList.remove('flash');
+      void box.offsetWidth;
+      box.classList.add('flash');
+      setTimeout(function(){ box.classList.remove('flash'); }, 3200);
+    });
+  }
+
+  function openHwModal(){
+    renderHwModal();
+    hwModalEl.classList.add('open');
+  }
+  function closeHwModal(){ hwModalEl.classList.remove('open'); }
+
+  /* 계획 제목에 '숙제'가 들어 있으면 숙제 목록을 바로 보여 준다 */
+  function openHomework(it){
+    var slot = hwSlotOf(it && it.name);
+    if(document.body.classList.contains('widget')){ openHwModal(); return; }
+    setTab('hw');
+    renderHw();
+    flashHw(slot);
+  }
+
+  document.getElementById('tabPlan').addEventListener('click', function(){ setTab('plan'); });
+  document.getElementById('tabHw').addEventListener('click', function(){ setTab('hw'); });
+  document.getElementById('hwView').addEventListener('click', onHwClick);
+  document.getElementById('hwModalBody').addEventListener('click', onHwClick);
+  document.getElementById('hwModalClose').addEventListener('click', closeHwModal);
+  document.getElementById('hwModalOk').addEventListener('click', closeHwModal);
+  hwModalEl.addEventListener('click', function(ev){ if(ev.target === hwModalEl) closeHwModal(); });
+
+  ['am','pm'].forEach(function(slot){
+    var form = document.getElementById(slot === 'am' ? 'hwAmForm' : 'hwPmForm');
+    var input = document.getElementById(slot === 'am' ? 'hwAmInput' : 'hwPmInput');
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      addHw(slot, input.value);
+      input.value = '';
+      input.focus();
+    });
+  });
+
+  function buildHwChips(){
+    ['am','pm'].forEach(function(slot){
+      var box = document.getElementById(slot === 'am' ? 'hwAmChips' : 'hwPmChips');
+      if(!box) return;
+      box.textContent = '';
+      HW_SLOTS[slot].chips.forEach(function(txt){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = '+ ' + txt;
+        b.setAttribute('aria-label', HW_SLOTS[slot].label + '에 ' + txt + ' 넣기');
+        b.addEventListener('click', function(){ addHw(slot, txt); });
+        box.appendChild(b);
+      });
+    });
+  }
+
+  document.getElementById('hwClear').addEventListener('click', function(){
+    var c = hwCounts();
+    if(!c.total){ toast('지울 숙제가 없어요'); return; }
+    if(!window.confirm('오전·오후 숙제를 모두 지울까요?')) return;
+    state.hw = {am: [], pm: []};
+    state.hwDone = {};
+    save(); renderHw();
+    toast('숙제를 모두 지웠어요');
+  });
+
+  /* ───────── 가족코드 · 공유 · 엄마 폰 알림(ntfy) ───────── */
+  var shareModalEl = document.getElementById('shareModal');
+
+  function paintFamily(){
+    var chip = document.getElementById('famChip');
+    if(chip) chip.textContent = state.fam || '가족 공유';
+    var fs = document.getElementById('famState');
+    if(fs) fs.textContent = state.fam
+      ? ('지금은 「' + state.fam + '」 코드의 계획표를 보고 있어요.')
+      : '가족코드를 넣으면 그 코드의 계획표·숙제로 따로 저장돼요.';
+    var inp = document.getElementById('famInput');
+    if(inp) inp.value = state.fam || '';
+  }
+
+  function paintNtfy(){
+    var n = state.ntfy || {topic:'', on:true};
+    var inp = document.getElementById('ntfyTopic');
+    if(inp) inp.value = n.topic || '';
+    var sw = document.getElementById('ntfySwitch');
+    if(sw){
+      var on = ntfyOnNow();
+      sw.setAttribute('aria-checked', String(on));
+      sw.textContent = on ? '🔔 알림 켜짐' : '🔕 알림 꺼짐';
+    }
+    var st = document.getElementById('studyTopicBtn');
+    if(st){
+      var t = '';
+      try{ t = String(localStorage.getItem('study.ntfy.topic.v1') || '').trim(); }catch(e){}
+      st.hidden = !(t && t !== (n.topic || ''));
+      if(t) st.textContent = '📚 스터디 보드 토픽 「' + t + '」 그대로 쓰기';
+    }
+  }
+
+  function openShare(){
+    paintFamily();
+    paintNtfy();
+    var ta = document.getElementById('shareText');
+    if(ta) ta.value = '';
+    shareModalEl.classList.add('open');
+  }
+  function closeShare(){ shareModalEl.classList.remove('open'); }
+
+  function repaintAll(){
+    resetForm();
+    renderRing();
+    renderList();
+    renderAlarms();
+    renderHw();
+    paintSound();
+    paintNtfy();
+    paintFamily();
+    updateNow();
+  }
+
+  function applyFamilyCode(raw){
+    var code = normCode(raw);
+    if(code === state.fam){
+      toast(code ? '이미 그 가족코드를 쓰고 있어요' : '아직 가족코드가 없어요');
+      return;
+    }
+    save();                     /* 지금 코드의 칸에 먼저 저장 */
+    writeFamilyCode(code);
+    state = load(code);
+    save();                     /* 새 코드의 칸으로도 바로 저장 */
+    repaintAll();
+    toast(code ? ('가족코드 「' + code + '」의 계획표를 열었어요') : '가족코드를 지우고 기본 칸으로 돌아왔어요');
+  }
+
+  function newFamilyCode(){
+    var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = 'HA-';
+    var buf = null;
+    try{
+      if(window.crypto && crypto.getRandomValues){ buf = new Uint8Array(6); crypto.getRandomValues(buf); }
+    }catch(e){ buf = null; }
+    for(var i=0;i<6;i++){
+      var n = (buf && buf.length > i) ? buf[i] : Math.floor(Math.random() * 256);
+      out += abc.charAt(n % abc.length);
+    }
+    return out;
+  }
+
+  function b64enc(str){
+    var bin = '';
+    try{
+      var bytes = new TextEncoder().encode(str);
+      for(var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }catch(e){
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+  }
+  function b64dec(b64){
+    var bin = atob(b64);
+    try{
+      var bytes = new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }catch(e){
+      return decodeURIComponent(escape(bin));
+    }
+  }
+
+  function buildShareText(){
+    var obj = {
+      v: 1,
+      it: state.items.map(function(x){ return [x.name, x.icon, x.start, x.end]; }),
+      hw: {
+        am: (state.hw.am || []).map(function(h){ return h.text; }),
+        pm: (state.hw.pm || []).map(function(h){ return h.text; })
+      },
+      al: state.alarms.map(function(a){ return [a.time, a.name, a.icon, a.on ? 1 : 0]; }),
+      nt: {topic: (state.ntfy && state.ntfy.topic) || '', on: !(state.ntfy && state.ntfy.on === false)}
+    };
+    return 'HC1|' + (state.fam || '') + '|' + b64enc(JSON.stringify(obj));
+  }
+
+  function applyShareText(raw){
+    var txt = String(raw || '').replace(/\s+/g, '');
+    var m = /^HC1\|([^|]*)\|([A-Za-z0-9+/=]+)$/.exec(txt);
+    if(!m){ toast('공유문구가 아니에요. 📋 복사한 문구를 그대로 넣어 주세요'); return false; }
+    var obj = null;
+    try{ obj = JSON.parse(b64dec(m[2])); }catch(e){ obj = null; }
+    if(!obj || !Array.isArray(obj.it) || !obj.it.length){ toast('공유문구를 읽지 못했어요'); return false; }
+    var items = obj.it.filter(function(r){ return r && r[0] && r[2] && r[3]; }).map(function(r){
+      return {id:uid(), name:String(r[0]).slice(0,16), icon:String(r[1] || 'star'), start:String(r[2]), end:String(r[3])};
+    });
+    if(!items.length){ toast('공유문구에 계획이 없어요'); return false; }
+    var hwAm = [], hwPm = [];
+    if(obj.hw && Array.isArray(obj.hw.am)) obj.hw.am.forEach(function(t){ if(t) hwAm.push({id:uid(), text:String(t).slice(0,30)}); });
+    if(obj.hw && Array.isArray(obj.hw.pm)) obj.hw.pm.forEach(function(t){ if(t) hwPm.push({id:uid(), text:String(t).slice(0,30)}); });
+    var alarms = [];
+    (Array.isArray(obj.al) ? obj.al : []).forEach(function(r){
+      if(r && r[0] && r[1]) alarms.push({id:uid(), time:String(r[0]), name:String(r[1]).slice(0,16), icon:String(r[2] || 'sun'), on: r[3] !== 0});
+    });
+    var code = normCode(m[1]) || state.fam;
+    var msg = '이 기기의 계획표를 공유문구 내용으로 바꿀까요?\n' +
+      '· 계획 ' + items.length + '개 · 숙제 ' + (hwAm.length + hwPm.length) + '개 · 알람 ' + alarms.length + '개' +
+      (code ? '\n· 가족코드 ' + code : '');
+    if(!window.confirm(msg)) return false;
+    var nt = (obj.nt && typeof obj.nt === 'object') ? obj.nt : {};
+    var keepSound = state.sound;
+    state = {
+      items: items,
+      alarms: alarms,
+      done: {},
+      hw: {am: hwAm, pm: hwPm},
+      hwDone: {},
+      sound: keepSound,
+      widget: false,
+      fam: code,
+      ntfy: {topic: String(nt.topic || (state.ntfy && state.ntfy.topic) || ''), on: nt.on === false ? false : true}
+    };
+    writeFamilyCode(code);
+    save();
+    repaintAll();
+    toast('공유문구의 계획표를 불러왔어요');
+    return true;
+  }
+
+  function copyText(txt, okMsg){
+    var ta = document.getElementById('shareText');
+    if(ta) ta.value = txt;
+    var fallback = function(){
+      try{
+        if(ta){
+          ta.focus(); ta.select();
+          if(ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+          document.execCommand('copy');
+          ta.blur();
+          toast(okMsg);
+          return;
+        }
+      }catch(e){}
+      toast('공유문구가 아래 칸에 있어요. 길게 눌러 복사해 주세요');
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ toast(okMsg); }, fallback);
+        return;
+      }
+    }catch(e){}
+    fallback();
+  }
+
+  function pasteShare(){
+    var ta = document.getElementById('shareText');
+    var go = function(txt){
+      txt = String(txt || '').trim();
+      if(!txt){
+        if(ta) ta.focus();
+        toast('붙여넣을 문구가 없어요. 칸에 붙여넣고 아래 버튼을 눌러 주세요');
+        return;
+      }
+      if(ta) ta.value = txt;
+      applyShareText(txt);
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.readText){
+        navigator.clipboard.readText().then(go, function(){
+          if(ta) ta.focus();
+          toast('클립보드를 읽을 수 없어요. 아래 칸에 붙여넣고 버튼을 눌러 주세요');
+        });
+        return;
+      }
+    }catch(e){}
+    if(ta) ta.focus();
+    toast('아래 칸에 붙여넣고 "이 문구로 계획표 불러오기"를 눌러 주세요');
+  }
+
+  /* ntfy: 헤더는 ASCII만 받아서 제목을 RFC 2047로 감싸 보낸다 (스터디 보드와 같음) */
+  function ntHdr(s){
+    var t = String(s == null ? '' : s).replace(/[\r\n]+/g, ' ').trim() || '해율이 하루 계획표';
+    try{
+      var b = btoa(unescape(encodeURIComponent(t)));
+      if(b) return '=?UTF-8?B?' + b + '?=';
+    }catch(e){}
+    return 'Haeyuli Planner';
+  }
+  function ntfyTopicOf(){ return String((state.ntfy && state.ntfy.topic) || '').trim(); }
+  function ntfyOnNow(){ return !!(state.ntfy && state.ntfy.on !== false && ntfyTopicOf()); }
+  function notifyMom(title, body, priority){
+    if(!ntfyOnNow()) return null;
+    var url = 'https://ntfy.sh/' + encodeURIComponent(ntfyTopicOf());
+    var headers = { 'Title': ntHdr(title), 'Tags': 'star' };
+    if(priority) headers['Priority'] = priority;
+    try{
+      return fetch(url, {method:'POST', cache:'no-store', headers:headers, body:String(body == null ? '' : body)})
+        .catch(function(){ return null; });
+    }catch(e){ return null; }
+  }
+
+  document.getElementById('shareToggle').addEventListener('click', openShare);
+  document.getElementById('shareClose').addEventListener('click', closeShare);
+  shareModalEl.addEventListener('click', function(ev){ if(ev.target === shareModalEl) closeShare(); });
+  document.getElementById('famSave').addEventListener('click', function(){
+    applyFamilyCode(document.getElementById('famInput').value);
+  });
+  document.getElementById('famNew').addEventListener('click', function(){
+    document.getElementById('famInput').value = newFamilyCode();
+    toast('새 가족코드를 만들었어요. 저장을 눌러 주세요');
+  });
+  document.getElementById('shareCopy').addEventListener('click', function(){
+    copyText(buildShareText(), '📋 공유문구를 복사했어요. 다른 기기에 붙여넣어 보세요');
+  });
+  document.getElementById('sharePaste').addEventListener('click', pasteShare);
+  document.getElementById('shareApply').addEventListener('click', function(){
+    applyShareText(document.getElementById('shareText').value);
+  });
+  document.getElementById('ntfySave').addEventListener('click', function(){
+    var v = String(document.getElementById('ntfyTopic').value || '').replace(/\s+/g, '').slice(0, 60);
+    state.ntfy.topic = v;
+    save(); paintNtfy();
+    toast(v ? '엄마 폰 알림 토픽을 저장했어요' : '알림 토픽을 지웠어요');
+  });
+  document.getElementById('ntfySwitch').addEventListener('click', function(){
+    var on = !ntfyOnNow();
+    state.ntfy.on = on;
+    save(); paintNtfy();
+    if(on && !ntfyTopicOf()){ toast('먼저 알림 토픽을 넣고 저장해 주세요'); return; }
+    toast(on ? '숙제·계획 알림을 켰어요' : '숙제·계획 알림을 껐어요');
+  });
+  document.getElementById('ntfyTest').addEventListener('click', function(){
+    if(!ntfyTopicOf()){ toast('먼저 알림 토픽을 넣고 저장해 주세요'); return; }
+    var was = state.ntfy.on;
+    state.ntfy.on = true;
+    var pr = notifyMom('🔔 해율이 계획표 알림 확인', '엄마 폰으로 알림이 잘 오나요? 확인용 알림이에요.');
+    state.ntfy.on = was;
+    toast(pr ? '테스트 알림을 보냈어요' : '알림을 보내지 못했어요');
+  });
+  document.getElementById('studyTopicBtn').addEventListener('click', function(){
+    var t = '';
+    try{ t = String(localStorage.getItem('study.ntfy.topic.v1') || '').trim(); }catch(e){}
+    if(t){
+      document.getElementById('ntfyTopic').value = t;
+      toast('스터디 보드 토픽을 넣었어요. 저장을 눌러 주세요');
+    }
   });
 
   /* ───────── 타이머 ───────── */
@@ -1321,12 +2167,13 @@
     state.sound = was;
   });
 
-  /* 클릭한 원 조각 → 그 일정 고치기 / 타이머 준비 */
+  /* 클릭한 원 조각 → 그 일정 고치기 / 숙제 계획이면 숙제 목록 보기 */
   arcsG.addEventListener('click', function(ev){
     var id = ev.target.getAttribute && ev.target.getAttribute('data-id');
     if(!id) return;
     var it = state.items.filter(function(x){ return x.id === id; })[0];
     if(!it) return;
+    if(isHwItem(it)){ openHomework(it); return; }
     fillForm(it);
   });
 
@@ -1477,11 +2324,13 @@
     save();
     if(on){
       requestWake();
+      setTab('plan');
       document.getElementById('plannerHint').textContent = '보기 전용';
       if(T.remain <= 0) T.manual = false;   // 끝난 타이머는 지금 일정으로 되돌리기
       syncAutoTimer();
     }else{
       releaseWake();
+      setTab(curTab);
       document.getElementById('plannerHint').textContent = '하루 24시간';
     }
     if(announce) toast(on ? '📺 위젯 모드 — 거치대에 세워 두세요' : '위젯 모드를 껐어요');
@@ -1502,7 +2351,8 @@
 
   /* ───────── 초기화 ───────── */
   function boot(){
-    state = load();
+    state = load(readFamilyCode());
+    upgradeRoutine();
 
     var params = new URLSearchParams(location.search);
     var wantWidget = params.get('widget') === '1' || params.get('widget') === 'true';
@@ -1510,6 +2360,7 @@
     buildTicks();
     buildIconPicker('iconPicker', pickIcon, selectIcon, false);
     buildIconPicker('alarmIcons', alarmPickIcon, selectAlarmIcon, true);
+    buildHwChips();
 
     var now = new Date();
     var n = toMin(hhmm(now.getHours()*60 + now.getMinutes()));
@@ -1520,14 +2371,25 @@
     renderRing();
     renderList();
     renderAlarms();
+    renderHw();
     paintSound();
+    paintFamily();
+    paintNtfy();
     setMinutes(10, '');
     T.manual = false;
+    setTab('plan');
     updateNow();
 
     applyWidget(wantWidget || state.widget, false);
 
-    setInterval(function(){ updateNow(); if(!T.running) syncAutoTimer(); }, 1000);
+    var lastDayKey = todayKey();
+    setInterval(function(){
+      if(todayKey() !== lastDayKey){
+        lastDayKey = todayKey();
+        renderList(); renderRing(); renderHw(); updateNow();
+      }
+      updateNow(); if(!T.running) syncAutoTimer();
+    }, 1000);
     setInterval(checkAlarms, 1000);
     setInterval(function(){ if(!T.running) paintTimerLabel(); }, 15000);
     checkAlarms();
