@@ -541,27 +541,27 @@
       <button class="book" data-book="A" type="button" aria-pressed="true">
         <span class="bemoji">🍎</span>
         <span class="btitle">What Is Red?</span>
-        <span class="bmeta">8 words · <span class="star">★</span> <b data-stars="A">0</b></span>
+        <span class="bmeta"><b class="wn">8</b> words · <span class="star">★</span> <b data-stars="A">0</b></span>
       </button>
       <button class="book" data-book="B" type="button" aria-pressed="false">
         <span class="bemoji">🧸</span>
         <span class="btitle">The Jumble Sale</span>
-        <span class="bmeta">10 words · <span class="star">★</span> <b data-stars="B">0</b></span>
+        <span class="bmeta"><b class="wn">10</b> words · <span class="star">★</span> <b data-stars="B">0</b></span>
       </button>
       <button class="book" data-book="C" type="button" aria-pressed="false">
         <span class="bemoji">✏️</span>
         <span class="btitle">I Can Draw!</span>
-        <span class="bmeta">8 words · <span class="star">★</span> <b data-stars="C">0</b></span>
+        <span class="bmeta"><b class="wn">8</b> words · <span class="star">★</span> <b data-stars="C">0</b></span>
       </button>
       <button class="book" data-book="D" type="button" aria-pressed="false">
         <span class="bemoji">🐕</span>
         <span class="btitle">Fun in the Mud</span>
-        <span class="bmeta">12 words · <span class="star">★</span> <b data-stars="D">0</b></span>
+        <span class="bmeta"><b class="wn">12</b> words · <span class="star">★</span> <b data-stars="D">0</b></span>
       </button>
       <button class="book" data-book="All" type="button" aria-pressed="false">
         <span class="bemoji">🌟</span>
         <span class="btitle">네 책 모두</span>
-        <span class="bmeta">38 words · <span class="star">★</span> <b data-stars="All">0</b></span>
+        <span class="bmeta"><b class="wn">38</b> words · <span class="star">★</span> <b data-stars="All">0</b></span>
       </button>
     </div>
 
@@ -2293,8 +2293,21 @@
     });
   }
 
+  /* 책 카드의 단어 수는 데이터에서 계산해요 (단어를 더해도 숫자가 맞도록) */
+  function syncBookMeta(){
+    var total = 0;
+    Object.keys(BOOKS).forEach(function(k){ total += BOOKS[k].words.length; });
+    $$('.book').forEach(function(btn){
+      var id = btn.getAttribute('data-book');
+      var n = id === 'All' ? total : (BOOKS[id] ? BOOKS[id].words.length : 0);
+      var el = btn.querySelector('.wn');
+      if (el) el.textContent = n;
+    });
+  }
+
   function init(){
     TTS.init();
+    syncBookMeta();
     bind();
     setBook('A');
     updateStars();
