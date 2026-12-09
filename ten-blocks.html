@@ -68,7 +68,7 @@ header{
 .starbox.bump{animation:bump .34s cubic-bezier(.2,1.6,.5,1)}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 
-.tabs{display:flex;gap:7px;padding:0 12px 8px;max-width:900px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:0 10px 8px;max-width:900px;margin:0 auto}
 .tab{
   flex:1;min-height:52px;border-radius:15px;border:2px solid #E6DAC6;background:#fff;
   font-size:15px;font-weight:900;color:#7A6A55;display:flex;flex-direction:column;
@@ -423,6 +423,91 @@ body.dragging .exbtn, body.dragging .floatmerge{pointer-events:none !important}
 }
 @media(max-width:430px){.exbtn{font-size:16px;min-height:60px}}
 
+/* ---------- 📋 드릴지 (가로 2단) ---------- */
+body.drilling{padding-bottom:14px}
+body.drilling main,body.drilling .top,body.drilling .tabs{max-width:1180px}
+#mDrill{padding:8px 8px 0}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+@media(min-width:760px) and (orientation:landscape){ .dgrid{grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:12px} }
+@media(min-width:900px){ .dgrid{grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:12px} }
+.dleft{position:relative;background:#fff;border-radius:18px;border:2px solid #E6DAC6;padding:7px;box-shadow:0 4px 14px rgba(120,90,40,.08)}
+.dtop{display:flex;gap:6px;margin-bottom:6px}.dsel{flex:1;min-width:0;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 9px;border-radius:13px;border:2px solid #E6DAC6;background:#FFFCF4;cursor:pointer;text-align:left;font-family:inherit;box-shadow:0 3px 0 #EFE6D8}
+.dsel b{font-size:14.5px;font-weight:900;color:#2B2B3C;letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dsel .darw{margin-left:auto;font-size:13px;color:#B7A992;flex:none}
+.dnew{flex:none;min-height:46px;padding:0 10px;border-radius:13px;border:2px solid #E79A00;background:linear-gradient(180deg,#FFE49A,#FFBE33);color:#5A3A00;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #E79A00;letter-spacing:-.4px;font-family:inherit}
+.dedit{flex:none;width:44px;min-height:46px;border-radius:13px;border:2px solid #DCE3F0;background:#fff;font-size:18px;cursor:pointer;box-shadow:0 3px 0 #DCE3F0}
+.dnew:active,.dedit:active,.dsel:active{transform:translateY(2px);box-shadow:none}
+.dwin{display:none;margin-bottom:6px;padding:8px;border-radius:14px;background:linear-gradient(180deg,#FFF6D9,#FFE9A8);border:2px solid #F2C94C;text-align:center}
+.dwin.show{display:block;animation:bump .4s ease}
+.dwint{font-size:15.5px;font-weight:900;color:#7A5200;margin-bottom:6px;letter-spacing:-.4px}
+.dwinb{display:flex;gap:6px}
+.dwinb .big{min-height:44px;font-size:13.5px}
+.dlist{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+@media(min-width:900px){ .dlist{grid-template-columns:1fr;gap:4px} }
+.dprob{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:5px;min-height:46px;padding:3px 7px;border-radius:12px;border:2px solid #F0E7D8;background:#FFFDF7;cursor:pointer;text-align:left;font-family:inherit;transition:background .12s,border-color .12s,box-shadow .12s}
+.dprob .dno{font-size:11.5px;font-weight:900;color:#B09A7C;min-width:22px;flex:none}
+.dprob .dexpr{font-size:22px;font-weight:900;color:#2B2B3C;letter-spacing:-1.2px;white-space:nowrap;overflow:hidden}
+.dprob .dans{min-width:46px;height:32px;border-radius:9px;border:2px dashed #DCCEB6;display:grid;place-items:center;font-size:21px;font-weight:900;color:#17803D;background:#FFFDF7}
+.dprob.done{background:#F6FDF8;border-color:#C7EBD5}
+.dprob.done .dans{border:2px solid #93E3B0;background:#EAFAF0}
+.dprob.done .dexpr{color:#4B7A5C}
+.dprob .dok{width:18px;font-size:15px;text-align:center;flex:none}
+.dprob.cur{border-color:#4C6EF5;background:#EEF3FF;box-shadow:0 0 0 3px rgba(76,110,245,.18)}
+.dprob.cur .dno{color:#3B5BDB}
+@media(min-width:600px){ .dprob{min-height:45px;padding:2px 7px} .dprob .dexpr{font-size:23px} .dprob .dans{min-width:52px;height:33px;font-size:23px} }
+@media(max-width:599px){
+  .dprob{grid-template-columns:auto minmax(0,1fr) 38px 14px;gap:4px;padding:3px 6px;min-height:44px}
+  .dprob .dno{font-size:10px;min-width:16px}
+  .dprob .dexpr{font-size:16.5px;letter-spacing:-1.3px}
+  .dprob .dans{min-width:38px;height:28px;font-size:17px;border-radius:7px}
+  .dprob .dok{font-size:13px;width:14px}
+}
+.dpr{display:flex;align-items:center;gap:7px;margin-top:6px;padding:0 2px}
+.dpr>span{font-size:12.5px;font-weight:900;color:#8B7A63;flex:none}
+.dbar{flex:1;height:10px;border-radius:99px;background:#F1E8D8;overflow:hidden}
+.dbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5FDA86,#28B45C);transition:width .25s}
+.dreset{flex:none;width:34px;height:34px;border-radius:11px;border:2px solid #E6DAC6;background:#fff;font-size:14px;cursor:pointer}
+.dright{min-width:0}
+.drt{font-size:11.5px;font-weight:900;color:#8B7A63;margin:0 0 5px 4px;letter-spacing:-.3px}
+.drillctx .optog,.drillctx #calcLevels,.drillctx #iBox,.drillctx #calcNext{display:none !important}
+.drillctx .addq{font-size:17px;padding:4px 6px;margin-bottom:5px;border-radius:12px}
+.drillctx .addq b{font-size:23px}
+.drillctx .calc-hint{font-size:11px;margin:-1px 0 4px;line-height:1.3}
+.drillctx .crowlab{margin-bottom:1px;font-size:11.5px}
+.drillctx .board.tight{margin-bottom:5px;padding:4px;--sw:46px}
+.drillctx .board.tight .sstack{min-height:calc(var(--sw)*1.0)}
+.drillctx .board.tight .scol[data-p="1"]{flex:1.4}
+.drillctx .board.tight .scol[data-p="100"]{flex:.72}
+.drillctx .scolh .cnt{font-size:15px}
+.drillctx .scolh .nm{font-size:10.5px}
+.drillctx .splitbtn{min-height:46px;margin:1px 0 6px;font-size:14px}
+.drillctx .build-actions .big{min-height:54px;font-size:17px}
+.drillctx .duo .big{min-height:44px;font-size:14px}
+.drillctx .feedback{font-size:14.5px;min-height:22px;margin-top:5px}
+.drillctx .exbtn{position:static;left:auto;bottom:auto;transform:none;width:100%;min-height:46px;margin:2px 0 6px;padding:5px 10px;font-size:14px;display:none;animation:none;box-shadow:0 3px 0 #2A9C56;opacity:1;line-height:1.2}
+.drillctx .exbtn.show{display:block;transform:none;pointer-events:auto}
+
+/* ---------- 문제 고르기·직접 입력 시트 ---------- */
+.dsheet{position:fixed;inset:0;z-index:95;background:rgba(30,24,16,.44);display:none;align-items:flex-end;justify-content:center}
+.dsheet.show{display:flex}
+.dwrap{width:min(600px,100%);max-height:88vh;display:flex;flex-direction:column;background:#FFFDF8;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.28);padding:10px 12px 14px}
+@media(min-width:760px){ .dsheet{align-items:center} .dwrap{border-radius:22px} }
+.dwhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dwhead b{flex:1;font-size:16px;font-weight:900;letter-spacing:-.4px}
+.dwx{flex:none;width:40px;height:40px;border-radius:12px;border:2px solid #E6DAC6;background:#fff;font-size:17px;cursor:pointer}
+#dSheetBody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;padding-bottom:2px}
+.dopt{display:flex;flex-direction:column;gap:2px;text-align:left;padding:9px 12px;border-radius:14px;border:2px solid #E6DAC6;background:#fff;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 #EFE6D8}
+.dopt b{font-size:15.5px;font-weight:900;color:#2B2B3C;letter-spacing:-.4px}
+.dopt span{font-size:11.5px;font-weight:800;color:#8B7A63}
+.dopt:active{transform:translateY(2px)}
+.dedrow{display:grid;grid-template-columns:20px 62px 42px 62px 18px;align-items:center;gap:5px;justify-content:center}
+.dedrow .dno{font-size:12px;font-weight:900;color:#B09A7C;text-align:right}
+.dedrow input{height:44px;width:100%;min-width:0;border-radius:11px;border:2px solid #DCE3F0;background:#F8FAFF;text-align:center;font-size:20px;font-weight:900;color:#2B4C8C;font-family:inherit;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.dedop{height:44px;border-radius:11px;border:2px solid #FFD08A;background:#FFF6E4;font-size:21px;font-weight:900;color:#B46000;cursor:pointer;font-family:inherit}
+.dedrow.bad input{border-color:#FF8787;background:#FFF2F1}
+.dwfoot{margin-top:8px}
+.dwfoot .big{width:100%}
+
 /* ---------- drag ghost ---------- */
 .ghost{
   position:fixed !important;left:0;top:0;margin:0 !important;z-index:999 !important;
@@ -460,6 +545,7 @@ body.dragging .exbtn, body.dragging .floatmerge{pointer-events:none !important}
     <button class="tab" data-mode="quiz"><span>🧱</span>맞히기</button>
     <button class="tab" data-mode="build"><span>🎯</span>놓기</button>
     <button class="tab" data-mode="stamp"><span>🏷️</span>우표놀이</button>
+    <button class="tab" data-mode="drill"><span>📋</span>드릴지</button>
   </nav>
 </header>
 
@@ -615,6 +701,7 @@ body.dragging .exbtn, body.dragging .floatmerge{pointer-events:none !important}
       <div class="feedback" id="makeFeedback"></div>
     </div>
 
+    <div id="spanelHome"></div>
     <div class="spanel" id="spCalc">
       <div class="optog" id="opTog">
         <button class="opbtn on" data-op="add" type="button">➕ 더하기</button>
@@ -656,9 +743,48 @@ body.dragging .exbtn, body.dragging .floatmerge{pointer-events:none !important}
     </div>
   </section>
 
+  <!-- ============ 📋 드릴지 (가로모드 2단) ============ -->
+  <section class="mode" id="mDrill">
+    <div class="dgrid">
+      <div class="dleft">
+        <div class="dtop">
+          <button class="dsel" id="dSetBtn" type="button" aria-haspopup="dialog">
+            <b id="dSetName">📖 기탄 D-223a</b>
+            <span class="darw">▾</span>
+          </button>
+          <button class="dnew" id="dNewBtn" type="button">🎲 새 문제</button>
+          <button class="dedit" id="dEditBtn" type="button" aria-label="문제 직접 입력">✍️</button>
+        </div>
+        <div class="dwin" id="dWin">
+          <div class="dwint">🎉 10문제 모두 풀었어요!</div>
+          <div class="dwinb">
+            <button class="big" id="dWinAgain" type="button">🔁 다시 풀기</button>
+            <button class="big primary" id="dWinNew" type="button">🎲 새 문제</button>
+          </div>
+        </div>
+        <div class="dlist" id="dList"></div>
+        <div class="dpr">
+          <span id="dProg">0 / 10</span>
+          <div class="dbar"><i id="dBarFill"></i></div>
+          <button class="dreset" id="dRestart" type="button" aria-label="이 드릴지 처음부터">🔁</button>
+        </div>
+      </div>
+      <div class="dright" id="dRight">
+        <div class="drt">🏷️ 우표 계산 보드 · 문제를 눌러도 바뀌어요</div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <div class="toast" id="toast"></div>
+<div class="dsheet" id="dSheet" role="dialog" aria-modal="true">
+  <div class="dwrap">
+    <div class="dwhead"><b id="dSheetTitle">새 10문제</b><button class="dwx" id="dSheetX" type="button" aria-label="닫기">✕</button></div>
+    <div id="dSheetBody"></div>
+    <div class="dwfoot" id="dSheetFoot" style="display:none"><button class="big primary" id="dSheetGo" type="button">이 문제로 시작!</button></div>
+  </div>
+</div>
 <button class="floatmerge" id="floatMerge">✨ 10개로 묶기!</button>
 <button class="exbtn" id="exBtn" type="button">✨ 10개 → 다음 자리 1개로 교환!</button>
 
@@ -1150,7 +1276,7 @@ function lowestOver(c,places){
 }
 function updateEx(){
   var b=$("#exBtn"), p=null, ctx=null;
-  if(S.mode==="stamp"){ ctx=exCtx(); if(ctx) p=lowestOver(ctx.c,ctx.places); }
+  if(S.mode==="stamp"||S.mode==="drill"){ ctx=exCtx(); if(ctx) p=lowestOver(ctx.c,ctx.places); }
   if(p){
     b.textContent="✨ "+pInfo(p).short+" 10개 → "+pInfo(p*10).short+" 우표 1개로 교환!";
     b.classList.add("show");
@@ -1392,6 +1518,7 @@ function calcCheck(){
       fb.innerHTML="정답! 🎉 "+c.a+" + "+c.b+" = "+sum+"!";
       fb.className="feedback ok"; toast("잘했어요! ⭐ +1");
       say(c.a+" 더하기 "+c.b+"는 "+sinoBig(sum)+"! 정답이에요!");
+      drillSolved(sum);
       return;
     }
     sBuzz();
@@ -1414,6 +1541,7 @@ function calcCheck(){
     fb.innerHTML="정답! 🎉 "+c.a+" − "+c.b+" = "+left+"!";
     fb.className="feedback ok"; toast("잘했어요! ⭐ +1");
     say(c.a+" 빼기 "+c.b+"는 "+sinoBig(left)+"! 정답이에요!");
+    drillSolved(left);
     return;
   }
   sBuzz();
@@ -1466,6 +1594,229 @@ function setCalcOp(op){
   if(same && c.a){ renderQ(); renderCalc(null); return; }
   calcNew();
 }
+
+/* ================= 📋 드릴지 ================= */
+var GITAN_P=[[3,10],[6,9],[9,8],[12,7],[15,6],[18,5],[3,5],[6,6],[9,7],[12,8]];
+var DSETS=[
+  {k:"gitan",short:"📖 기탄 D-223a",desc:"사진 그대로 · 3+10 … 12+8 (19까지의 수에 더하기 5~10)"},
+  {k:"g56",short:"➕ 19까지 + 5~6",desc:"기탄 D-4 · 더하기 5~10 묶음 (예: 15+6)"},
+  {k:"g78",short:"➕ 19까지 + 7~8",desc:"기탄 D-4 · 더하기 5~10 묶음 (예: 9+8)"},
+  {k:"g910",short:"➕ 19까지 + 9~10",desc:"기탄 D-4 · 더하기 5~10 묶음 (예: 3+10)"},
+  {k:"g510",short:"➕ 19까지 + 5~10",desc:"기탄 D-4 · 더하기 5~10 종합 (예: 12+7)"},
+  {k:"big",short:"➕ 큰 수 덧셈",desc:"두 자리 수 + 한·두 자리 수 · 합 99까지"},
+  {k:"sub2",short:"➖ 두 자리 빼기",desc:"받아내림 있는 문제 5개 + 없는 문제 5개"}
+];
+var DR={kind:"gitan",label:"기탄 D-223a",problems:[],idx:0,t:null,seq:0};
+function drnd(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function drillProbs(kind){
+  var out=[], seen={};
+  function add(op,a,b){
+    var key=op+":"+a+":"+b;
+    if(seen[key]) return false;
+    seen[key]=1;
+    out.push({op:op,a:a,b:b,ans:(op==="add"?a+b:a-b),done:false});
+    return true;
+  }
+  if(kind==="gitan"){
+    GITAN_P.forEach(function(p){ add("add",p[0],p[1]); });
+    return out;
+  }
+  var guard=0;
+  while(out.length<10 && guard++<5000){
+    if(kind==="g56"||kind==="g78"||kind==="g910"||kind==="g510"){
+      var a=drnd(2,19);
+      var b=(kind==="g56")?drnd(5,6):(kind==="g78")?drnd(7,8):(kind==="g910")?drnd(9,10):drnd(5,10);
+      add("add",a,b);
+    }else if(kind==="big"){
+      var x=drnd(12,88);
+      var y=(x>62 && Math.random()<.55)?drnd(4,9):drnd(5,99-x);
+      if(y<2) continue;
+      add("add",x,y);
+    }else{
+      var borrow=(out.length%2===0);
+      if(borrow){
+        var at=drnd(2,9), ao=drnd(0,8);
+        add("sub",at*10+ao,drnd(1,at-1)*10+drnd(ao+1,9));
+      }else{
+        var bt=drnd(3,9), bo=drnd(1,9);
+        add("sub",bt*10+bo,drnd(1,bt)*10+drnd(0,bo-1));
+      }
+    }
+  }
+  return out;
+}
+function drillStart(kind,probs,label){
+  DR.kind=kind;
+  if(label) DR.label=label;
+  else{ var meta=null; DSETS.forEach(function(s){ if(s.k===kind) meta=s; }); DR.label=meta?meta.short:"드릴지"; }
+  DR.problems=probs||drillProbs(kind);  DR.idx=0;
+  $("#dWin").classList.remove("show");
+  drillLoad(0);
+}
+function drillLoad(i){
+  if(!DR.problems.length) return;
+  if(i<0||i>=DR.problems.length) i=0;
+  DR.idx=i; DR.seq++;
+  var p=DR.problems[i];
+  SM.calc.op=p.op;
+  SM.calc.a=p.a; SM.calc.b=p.b;
+  SM.mode=p.op;
+  $$("#opTog .opbtn").forEach(function(b){ b.classList.toggle("on",b.dataset.op===p.op); });
+  var iop=$("#inOp"); if(iop) iop.textContent=(p.op==="add"?"+":"−");
+  calcReset();
+  renderDrill();
+  var cur=$("#dList .dprob.cur");
+  if(cur && DR.problems.length>6){
+    var list=$("#dList");
+    if(list.scrollHeight>list.clientHeight+4 && cur.offsetTop<list.scrollTop){ list.scrollTop=cur.offsetTop-6; }
+  }
+}
+function renderDrill(){
+  var list=$("#dList"); if(!list) return;
+  list.innerHTML="";
+  DR.problems.forEach(function(p,i){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="dprob"+(i===DR.idx?" cur":"")+(p.done?" done":"");
+    b.setAttribute("aria-label",(i+1)+"번 "+p.a+(p.op==="add"?" 더하기 ":" 빼기 ")+p.b+(p.done?" 정답 "+p.ans:""));
+    var no=document.createElement("span"); no.className="dno"; no.textContent="("+(i+1)+")";
+    var ex=document.createElement("span"); ex.className="dexpr";
+    ex.textContent=p.a+(p.op==="add"?" + ":" − ")+p.b+" =";
+    var an=document.createElement("span"); an.className="dans"; an.textContent=p.done?p.ans:"";
+    var ok=document.createElement("span"); ok.className="dok"; ok.textContent=p.done?"⭕":"";
+    b.appendChild(no); b.appendChild(ex); b.appendChild(an); b.appendChild(ok);
+    b.addEventListener("click",function(){ actx(); sTok(); drillLoad(i); });
+    list.appendChild(b);
+  });
+  var done=DR.problems.filter(function(p){ return p.done; }).length;
+  var pr=$("#dProg"); if(pr) pr.textContent=done+" / "+DR.problems.length;
+  var fill=$("#dBarFill");
+  if(fill) fill.style.width=(DR.problems.length?Math.round(done*100/DR.problems.length):0)+"%";
+  var nm=$("#dSetName"); if(nm) nm.textContent=DR.label;
+  var win=$("#dWin");
+  if(win) win.classList.toggle("show", DR.problems.length>0 && done===DR.problems.length);
+}
+/* 정답을 맞히면 왼쪽 드릴지에 채우고 다음 문제로 */
+function drillSolved(ans){
+  if(S.mode!=="drill") return;
+  var p=DR.problems[DR.idx];
+  if(!p||p.done) return;
+  p.done=true; p.ans=ans;
+  renderDrill();
+  var left=DR.problems.filter(function(x){ return !x.done; }).length;
+  if(!left){ setTimeout(function(){ if(S.mode==="drill") drillCelebrate(); },700); return; }
+  var from=DR.idx, seq=DR.seq;
+  clearTimeout(DR.t);
+  DR.t=setTimeout(function(){
+    if(S.mode!=="drill" || DR.seq!==seq) return;
+    for(var k=1;k<=DR.problems.length;k++){
+      var n=(from+k)%DR.problems.length;
+      if(!DR.problems[n].done){ drillLoad(n); return; }
+    }
+  },1050);
+}
+function drillCelebrate(){
+  var w=$("#dWin"); if(w){ w.classList.remove("show"); void w.offsetWidth; w.classList.add("show"); }
+  sDing(); addStar(3);
+  toast("🎉 10문제 모두 풀었어요! ⭐ +3");
+  say("열 문제를 모두 풀었어요! 정말 잘했어요!");
+}
+/* 오른쪽 우표 계산 보드를 드릴지 안으로 */
+function enterDrill(){
+  var sp=$("#spCalc"), right=$("#dRight");
+  if(!sp||!right) return;
+  if(sp.parentNode!==right) right.appendChild(sp);
+  sp.classList.add("on","drillctx");
+  document.body.classList.add("drilling");
+  var ex=$("#exBtn"), act=$("#calcCheck")?$("#calcCheck").closest(".build-actions"):null;
+  if(ex&&act&&ex.parentNode!==sp) sp.insertBefore(ex,act);
+}
+function exitDrill(){
+  var sp=$("#spCalc"), home=$("#spanelHome");
+  if(sp&&home) home.parentNode.insertBefore(sp,home.nextSibling);
+  if(sp) sp.classList.remove("drillctx");
+  document.body.classList.remove("drilling");
+  var ex=$("#exBtn");
+  if(ex){ ex.classList.remove("show"); if(ex.parentNode!==document.body) document.body.appendChild(ex); }
+}
+/* 문제 고르기 · 직접 입력 시트 */
+function openSheet(mode){
+  var sh=$("#dSheet"), body=$("#dSheetBody"), foot=$("#dSheetFoot");
+  if(!sh||!body) return;
+  body.innerHTML=""; foot.style.display="none";
+  if(mode==="sets"){
+    $("#dSheetTitle").textContent="🎲 어떤 문제로 풀까요?";
+    DSETS.forEach(function(s){
+      var b=document.createElement("button"); b.type="button"; b.className="dopt";
+      if(s.k===DR.kind) b.style.borderColor="#E79A00";
+      var t=document.createElement("b"); t.textContent=s.short;
+      var d=document.createElement("span"); d.textContent=s.desc;
+      b.appendChild(t); b.appendChild(d);
+      b.addEventListener("click",function(){ actx(); sTok(); closeSheet(); drillStart(s.k); });
+      body.appendChild(b);
+    });
+  }else{
+    $("#dSheetTitle").textContent="✍️ 문제 직접 입력 (10문제)";
+    foot.style.display="";
+    for(var i=0;i<10;i++){
+      (function(i){
+        var p=DR.problems[i]||{op:"add",a:"",b:""};
+        var row=document.createElement("div"); row.className="dedrow";
+        var no=document.createElement("span"); no.className="dno"; no.textContent=(i+1)+")";
+        var ia=document.createElement("input"); ia.type="text"; ia.inputMode="numeric"; ia.maxLength=2;
+        ia.className="deda"; ia.value=(p.a===""?"":String(p.a)); ia.setAttribute("aria-label",(i+1)+"번 첫째 수");
+        var ob=document.createElement("button"); ob.type="button"; ob.className="dedop";
+        ob.dataset.op=p.op||"add"; ob.textContent=(p.op==="sub"?"−":"+");
+        ob.addEventListener("click",function(){ var o=this.dataset.op==="add"?"sub":"add"; this.dataset.op=o; this.textContent=(o==="add"?"+":"−"); sTok(); });
+        var ib=document.createElement("input"); ib.type="text"; ib.inputMode="numeric"; ib.maxLength=2;
+        ib.className="dedb"; ib.value=(p.b===""?"":String(p.b)); ib.setAttribute("aria-label",(i+1)+"번 둘째 수");
+        var eq=document.createElement("span"); eq.className="deq"; eq.textContent="=";
+        row.appendChild(no); row.appendChild(ia); row.appendChild(ob); row.appendChild(ib); row.appendChild(eq);
+        body.appendChild(row);
+      })(i);
+    }
+  }
+  sh.classList.add("show");
+}
+function closeSheet(){ var sh=$("#dSheet"); if(sh) sh.classList.remove("show"); }
+function drillSheetGo(){
+  var rows=$$("#dSheetBody .dedrow"), probs=[], bad=false;
+  rows.forEach(function(r){
+    var a=parseInt(((r.querySelector(".deda").value||"").replace(/[^0-9]/g,"")),10);
+    var b=parseInt(((r.querySelector(".dedb").value||"").replace(/[^0-9]/g,"")),10);
+    var op=r.querySelector(".dedop").dataset.op;
+    var ok=(a>=1&&a<=99&&b>=1&&b<=99&&(op==="add"?(a+b<=99):(a>b)));
+    r.classList.toggle("bad",!ok);
+    if(!ok) bad=true;
+    probs.push({op:op,a:a,b:b,ans:(op==="add"?a+b:a-b),done:false});
+  });
+  if(bad){
+    sBuzz();
+    toast("빨간 줄을 고쳐 주세요 · 둘 다 1~99, 빼기는 앞 수가 커야 해요");
+    return;
+  }
+  actx(); sDing(); closeSheet();
+  drillStart("custom",probs,"✍️ 내가 만든 드릴지");
+}
+$("#dSetBtn").addEventListener("click",function(){ actx(); sTok(); openSheet("sets"); });
+$("#dNewBtn").addEventListener("click",function(){ actx(); sTok(); openSheet("sets"); });
+$("#dEditBtn").addEventListener("click",function(){ actx(); sTok(); openSheet("edit"); });
+$("#dSheetX").addEventListener("click",function(){ actx(); sTok(); closeSheet(); });
+$("#dSheet").addEventListener("click",function(e){ if(e.target===this) closeSheet(); });
+$("#dSheetGo").addEventListener("click",function(){ drillSheetGo(); });
+$("#dRestart").addEventListener("click",function(){
+  actx(); sTok();
+  DR.problems.forEach(function(p){ p.done=false; });
+  $("#dWin").classList.remove("show");
+  drillLoad(0); toast("이 드릴지 처음부터!");
+});
+$("#dWinAgain").addEventListener("click",function(){
+  actx(); sTok();
+  DR.problems.forEach(function(p){ p.done=false; });
+  $("#dWin").classList.remove("show");
+  drillLoad(0);
+});
+$("#dWinNew").addEventListener("click",function(){ actx(); sTok(); openSheet("sets"); });
 
 /* --- 우표 트레이 --- */
 function trayPlaces(which){
@@ -1850,7 +2201,7 @@ function removeFromBoard(info){
 
 function tapInfo(info){
   if(info.from==="board"){
-    if(info.row==="top" && S.mode==="stamp" && SM.calc.op==="sub" && info.place>1 && !SM.calc.done){
+    if(info.row==="top" && (S.mode==="stamp"||S.mode==="drill") && SM.calc.op==="sub" && info.place>1 && !SM.calc.done){
       if(calcSplit(info.place)) return;
     }
     removeFromBoard(info);
@@ -1880,8 +2231,18 @@ function setMode(m){
   $("#mQuiz").classList.toggle("on",m==="quiz");
   $("#mBuild").classList.toggle("on",m==="build");
   $("#mStamp").classList.toggle("on",m==="stamp");
-  if(m!=="stamp") $("#exBtn").classList.remove("show");
-  if(m==="stamp"){ updateEx(); renderTrays(); }
+  $("#mDrill").classList.toggle("on",m==="drill");
+  if(m!=="drill" && document.body.classList.contains("drilling")) exitDrill();
+  if(m!=="stamp" && m!=="drill") $("#exBtn").classList.remove("show");
+  if(m==="stamp"){
+    $("#spCalc").classList.toggle("on",SM.mode==="add"||SM.mode==="sub");
+    updateEx(); renderTrays();
+  }
+  if(m==="drill"){
+    enterDrill();
+    if(!DR.problems.length) drillStart("gitan"); else drillLoad(DR.idx);
+    renderTrays();
+  }
   if(m==="quiz" && !Q.started){ Q.started=true; quizNew(); }
   if(m==="build" && !B.started){ B.started=true; buildNew(); }
   updateFloat();
@@ -1899,6 +2260,14 @@ $("#refreshBtn").addEventListener("click",function(){
     quizNew(); toast("새 문제!");
   }else if(S.mode==="build"){
     buildNew(); toast("새 문제!");
+  }else if(S.mode==="drill"){
+    if(DR.kind==="custom"){
+      DR.problems.forEach(function(p){ p.done=false; });
+      DR.idx=0; $("#dWin").classList.remove("show"); drillLoad(0);
+    }else{
+      drillStart(DR.kind);
+    }
+    toast("새 드릴지!");
   }else{
     if(SM.mode==="free"){ SM.free=zeroCounts(); renderFreeStamp(null); toast("처음부터 다시 시작!"); }
     else if(SM.mode==="make"){ makeNew(); toast("새 문제!"); }
@@ -1955,6 +2324,8 @@ renderFree(null);
 $("#thouOn").checked=SM.thou;
 renderTrays();
 renderFreeStamp(null);
+DR.label="기탄 D-223a";
+renderDrill();
 SM.calc.op="add";
 calcNew();
 try{
@@ -1964,7 +2335,9 @@ try{
     calcNew:calcNew,calcReset:calcReset,calcCheck:calcCheck,calcStart:calcStart,calcSplit:calcSplit,
     calcUndo:calcUndo,setCalcOp:setCalcOp,renderCalc:renderCalc,calcUndoStack:calcUndoStack,
     doExchange:doExchange,countTotal:countTotal,sinoBig:sinoBig,stampAdd:stampAdd,
-    stampRemove:stampRemove,renderTrays:renderTrays,renderRow:renderRow};
+    stampRemove:stampRemove,renderTrays:renderTrays,renderRow:renderRow,
+    DR:DR,DSETS:DSETS,drillStart:drillStart,drillLoad:drillLoad,renderDrill:renderDrill,
+    drillProbs:drillProbs,enterDrill:enterDrill,exitDrill:exitDrill,openSheet:openSheet};
 }catch(e){}
 })();
 </script>
