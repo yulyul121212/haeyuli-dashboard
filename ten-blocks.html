@@ -1388,6 +1388,7 @@ function calcCheck(){
     var sum=c.a+c.b, total=countTotal(c.res), over=lowestOver(c.res,CALC_PLACES);
     if(total===sum && !over){
       c.done=true; sDing(); addStar(1);
+      $("#calcQ").innerHTML="<b>"+c.a+"</b> + <b>"+c.b+"</b> = <b style='color:#1B8642'>"+sum+"</b>";
       fb.innerHTML="정답! 🎉 "+c.a+" + "+c.b+" = "+sum+"!";
       fb.className="feedback ok"; toast("잘했어요! ⭐ +1");
       say(c.a+" 더하기 "+c.b+"는 "+sinoBig(sum)+"! 정답이에요!");
@@ -1409,6 +1410,7 @@ function calcCheck(){
   var left=c.a-c.b, botT=countTotal(c.bot), topT=countTotal(c.top);
   if(botT===c.b && topT===left){
     c.done=true; sDing(); addStar(1);
+    $("#calcQ").innerHTML="<b>"+c.a+"</b> − <b>"+c.b+"</b> = <b style='color:#1B8642'>"+left+"</b>";
     fb.innerHTML="정답! 🎉 "+c.a+" − "+c.b+" = "+left+"!";
     fb.className="feedback ok"; toast("잘했어요! ⭐ +1");
     say(c.a+" 빼기 "+c.b+"는 "+sinoBig(left)+"! 정답이에요!");
