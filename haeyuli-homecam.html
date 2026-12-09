@@ -433,11 +433,10 @@ var qs = new URLSearchParams(location.search);
 var DEFAULT_ROOM = 'haeyul-home';
 var LS = { room:'hc.room', dim:'hc.dim', facing:'hc.facing' };
 
+// 구글·클라우드플레어 STUN. (공개 무료 TURN 릴레이는 2026년 현재 openrelay가 종료돼 뺐다.)
 var ICE = { iceServers:[
   { urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302'] },
-  { urls:'stun:stun.cloudflare.com:3478' },
-  { urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],
-    username:'openrelayproject', credential:'openrelayproject' }
+  { urls:'stun:stun.cloudflare.com:3478' }
 ]};
 
 var S = {
