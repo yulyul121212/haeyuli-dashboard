@@ -352,7 +352,7 @@
 
       <div id="toast"></div>
       <div id="flash"></div>
-      <button id="audioUnlock" class="hidden" type="button">🔊 소리 켜기</button>
+      <button id="audioUnlock" class="hidden" type="button">🔊 해율이 소리 켜기 (여기를 누르세요)</button>
       <button id="waitHint" type="button">📱 엄마 폰에서 <b>엄마 링크</b>를 열면 자동으로 이어져요</button>
 
       <div id="emojiPop">
@@ -566,10 +566,12 @@ function init(){
     S.dimTimer = setTimeout(function(){ if(S.dimOn) el.dim.classList.add('show'); }, 10000);
   });
   el.audioUnlock.addEventListener('click', function(){
-    el.mainVideo.muted = false;
-    el.mainVideo.play().catch(function(){});
-    el.audioUnlock.classList.add('hidden');
-    resumeAudio();
+    unlockViewerAudio();
+  });
+  el.callScreen.addEventListener('click', function(){
+    if(S.role === 'viewer' && (S.audioBlocked || el.mainVideo.muted)){
+      unlockViewerAudio();
+    }
   });
   el.shCopy.addEventListener('click', function(){ copyLink(); });
   el.shClose.addEventListener('click', function(){ el.sheet.classList.remove('show'); });
@@ -1187,7 +1189,17 @@ function floatEmoji(v){
 }
 
 /* ══════════════════ 엄마(뷰어) 조작 ══════════════════ */
-async function toggleTalk(){
+async function unlockViewerAudio(){
+  if(S.role !== 'viewer') return;
+  el.mainVideo.muted = false;
+  el.mainVideo.play().then(function(){
+    el.audioUnlock.classList.add('hidden');
+    S.audioBlocked = false;
+  }).catch(function(){});
+  resumeAudio();
+}
+function toggleTalk(){
+  unlockViewerAudio();
   if(!S.viewerMic){
     if(!hasMedia()){ toast('https 주소에서만 마이크를 쓸 수 있어요'); return; }
     try{
