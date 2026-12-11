@@ -1198,7 +1198,7 @@ async function unlockViewerAudio(){
   }).catch(function(){});
   resumeAudio();
 }
-function toggleTalk(){
+async function toggleTalk(){
   unlockViewerAudio();
   if(!S.viewerMic){
     if(!hasMedia()){ toast('https 주소에서만 마이크를 쓸 수 있어요'); return; }
