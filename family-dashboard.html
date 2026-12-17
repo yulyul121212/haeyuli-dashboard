@@ -5426,7 +5426,6 @@ html,body{background:#F6F7F9 !important;}
     var t = "?t=" + Date.now();
     return Promise.all([
       avReadDoc("https://mantledb.sh/v2/" + encodeURIComponent(d + "-av") + "/data" + t),
-      avReadDoc("https://mantledb.sh/v2/" + encodeURIComponent(d) + "/data" + t),
       avReadDoc("https://mantledb.sh/v2/" + encodeURIComponent(f) + "/data" + t)
     ]).then(function(res){
       var got = null;
