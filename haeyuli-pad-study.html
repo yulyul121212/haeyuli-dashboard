@@ -1212,10 +1212,15 @@ body.wb-open{overflow:hidden}
   .sh-name{font-size:10.5px}
 }
 
-/* ═══════════ 🛍️ 아이템 상점 ═══════════ */
-.pf-avatar{display:flex;align-items:flex-end;justify-content:center;height:150px;overflow:hidden}
-.pf-avatar .fb-avatar{width:auto;height:150px}
+/* ═══════════ 🛍️ 아이템 상점 (3D 렌더 아바타) ═══════════ */
+.pf-avatar{display:flex;align-items:flex-end;justify-content:center;height:152px;overflow:visible;position:relative}
+.pf-avatar::before{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:82%;height:15px;
+  border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,205,120,.55),rgba(255,236,203,0) 72%)}
+.pf-avatar .fb-avatar{position:relative;z-index:1;width:auto;height:100%;max-width:100%;object-fit:contain;
+  filter:drop-shadow(0 7px 10px rgba(90,110,160,.20))}
 .fb-avatar{display:block;width:100%;height:100%}
+.pf-look{font-size:10.5px;font-weight:900;color:#b4560b;background:#fff3e3;border:1.5px solid #ffdcb0;
+  border-radius:999px;padding:1px 9px;margin-top:1px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shop-card{width:min(1080px,97vw)!important;height:min(760px,92vh);display:grid;
   grid-template-columns:minmax(240px,0.85fr) 1.15fr;gap:14px;padding:12px 14px}
 .shop-l{display:flex;flex-direction:column;gap:8px;min-height:0;
@@ -1224,7 +1229,8 @@ body.wb-open{overflow:hidden}
 .shop-ltitle{font-size:14px;font-weight:900;color:#b4560b}
 .shop-coins{font-size:14px;font-weight:900;color:#d9651a;background:#fff;border:2px solid #ffd9a8;border-radius:999px;padding:2px 12px}
 .shop-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center}
-.shop-stage .fb-avatar{height:100%;width:auto;max-height:330px;filter:drop-shadow(0 12px 18px rgba(90,110,160,.18))}
+.shop-stage img.fb-avatar{height:100%;width:auto;max-height:336px;max-width:100%;object-fit:contain;
+  filter:drop-shadow(0 16px 20px rgba(90,110,160,.22));transition:opacity .16s ease}
 .shop-podium{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:150px;height:18px;border-radius:50%;
   background:radial-gradient(50% 50% at 50% 50%,#ffd98f 0%,#ffeccb 55%,rgba(255,236,203,0) 100%)}
 .shop-intro{font-size:12px;font-weight:800;color:#5b6780;line-height:1.45;text-align:center}
@@ -1244,8 +1250,10 @@ body.wb-open{overflow:hidden}
 .shop-item:hover{transform:translateY(-2px)}
 .shop-item.on{background:#fffdf5;border-color:#ffc36b;box-shadow:0 4px 12px rgba(255,180,80,.2)}
 .shop-item.tried{border-color:#4f6ef7;box-shadow:0 0 0 2px rgba(79,110,247,.18)}
-.si-prev{display:block;width:100%;height:58px}
-.sh-prev{display:block;width:100%;height:100%}
+.si-prev{display:block;width:100%;height:66px;border-radius:10px;overflow:hidden;background:#eef4fb}
+.sh-prev{display:block;width:100%;height:100%;object-fit:cover}
+.look-card .si-prev{height:104px;background:linear-gradient(180deg,#f6f9ff,#e9f0ff)}
+.look-card .sh-prev{object-fit:contain;padding:2px}
 .si-name{font-size:11px;font-weight:800;color:#26324a;line-height:1.25;text-align:center;height:2.5em;overflow:hidden}
 .si-price{font-size:11px;font-weight:900;color:#b4560b}
 .shop-item.on .si-price{color:#157347}
@@ -1254,13 +1262,16 @@ body.wb-open{overflow:hidden}
 .shop-foot{display:flex;justify-content:flex-end;padding-top:6px;flex:none}
 @media (max-width:900px){
   .shop-card{grid-template-columns:1fr;height:min(92vh,860px);overflow-y:auto}
-  .shop-stage .fb-avatar{max-height:240px}
+  .shop-stage img.fb-avatar{max-height:250px}
   .shop-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
-  .si-prev{height:48px}
+  .si-prev{height:56px}
+  .look-card .si-prev{height:92px}
 }
 .shop-grid{align-items:start}
-.shop-item{height:132px}
-@media (max-width:900px){.shop-item{height:118px}}
+.shop-item{height:142px}
+.shop-item.look-card{height:182px}
+@media (max-width:900px){.shop-item{height:132px}}
+@media (max-width:900px){.shop-item.look-card{height:168px}}
 /* 720 높이에서 한 화면 유지 + 폰 상점 폭 고정 */
 @media (max-height:820px) and (min-width:820px){
   .pf-avatar{height:118px}
@@ -4175,6 +4186,7 @@ const SHOP_ITEMS = [
   {id:'acc_crownbag', cat:'acc', name:'보석 가방', price:30, c1:'#b388ff', c2:'#7a4fd6', shape:'bag'}
 ];
 const SHOP_TABS = [
+  {id:'looks', name:'⭐ 추천 코디'},
   {id:'hair', name:'💇 얼굴·헤어'},
   {id:'top', name:'👕 상의'},
   {id:'bottom', name:'👖 하의'},
@@ -4201,54 +4213,53 @@ function shopState(){
 function itemById(id){ return SHOP_ITEMS.filter(i => i.id === id)[0] || null; }
 function coinBalance(){ return Number(S.coins) || 0; }
 
-/* ── 전신 아바타 (입체 그라데이션) ── */
-function fullBodyAvatar(eq, opts){
-  const o = opts || {};
-  const e = Object.assign({hair:'hair_basic', top:'top_tee', bottom:'btm_short', shoes:'shoe_sneak', hat:'', glasses:'', acc:''}, eq || {});
-  ['hair','top','bottom','shoes'].forEach(k => { if (!e[k] || !itemById(e[k])) e[k] = {hair:'hair_basic',top:'top_tee',bottom:'btm_short',shoes:'shoe_sneak'}[k]; });
-  ['hat','glasses','acc'].forEach(k => { if (e[k] && !itemById(e[k])) e[k] = ''; });
-  const defs = '<defs>' +
-    '<radialGradient id="fbSkin" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe6cf"/><stop offset="1" stop-color="#f0bd97"/></radialGradient>' +
-    '<radialGradient id="fbCheek" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9aa2" stop-opacity=".75"/><stop offset="1" stop-color="#ff9aa2" stop-opacity="0"/></radialGradient>' +
-    '<linearGradient id="fbPillar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9c4" stop-opacity=".0"/><stop offset="1" stop-color="#ffd98f" stop-opacity=".85"/></linearGradient>' +
-    '<radialGradient id="fbShadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3b2a1e" stop-opacity=".28"/><stop offset="1" stop-color="#3b2a1e" stop-opacity="0"/></radialGradient>' +
-    itemGrad(e.hair, 'fbHair') + itemGrad(e.top, 'fbTop') + itemGrad(e.bottom, 'fbBtm') + itemGrad(e.shoes, 'fbShoe') +
-    itemGrad(e.hat, 'fbHat') + itemGrad(e.acc, 'fbAcc') + itemGrad(e.glasses, 'fbGl') +
-    '</defs>';
-  const hairIt = itemById(e.hair), topIt = itemById(e.top), btmIt = itemById(e.bottom), shoeIt = itemById(e.shoes);
-  const hatIt = itemById(e.hat), glIt = itemById(e.glasses), accIt = itemById(e.acc);
+/* ── 3D 아바타: 미리 렌더링한 고퀄 3D 코디 이미지 ── */
+const AV3 = 'assets/avatar3d/';
+const AV_SLOTS = ['hair','top','bottom','shoes','hat','glasses','acc'];
+/* 코디 한 벌 = 3D 렌더 이미지 1장. 아이템을 누르면 이 코디로 미리 보여 준다. */
+const AV_LOOKS = [
+  {id:'look01', name:'기본 코디',     hair:'hair_basic',     top:'top_tee',    bottom:'btm_short',  shoes:'shoe_sneak',   hat:'',           glasses:'',        acc:''},
+  {id:'look02', name:'학교 가는 날',  hair:'hair_short',     top:'top_stripe', bottom:'btm_jean',   shoes:'shoe_run',     hat:'hat_cap',    glasses:'',        acc:'acc_bag'},
+  {id:'look03', name:'파란 후드',     hair:'hair_basic',     top:'top_hood',   bottom:'btm_jogger', shoes:'shoe_sneak',   hat:'',           glasses:'',        acc:''},
+  {id:'look04', name:'주황 점퍼',     hair:'hair_curly',     top:'top_jumper', bottom:'btm_beige',  shoes:'shoe_boot',    hat:'',           glasses:'',        acc:'acc_scarf'},
+  {id:'look05', name:'노란 니트',     hair:'hair_wave',      top:'top_knit',   bottom:'btm_black',  shoes:'shoe_hightop', hat:'',           glasses:'gl_gold', acc:''},
+  {id:'look06', name:'겨울 산책',     hair:'hair_basic',     top:'top_snow',   bottom:'btm_black',  shoes:'shoe_boot',    hat:'hat_beanie', glasses:'',        acc:'acc_scarf'},
+  {id:'look07', name:'한복 나들이',   hair:'hair_bun',       top:'top_hanbok', bottom:'btm_hanbok', shoes:'shoe_hanbok',  hat:'',           glasses:'',        acc:'acc_bow'},
+  {id:'look08', name:'영웅 망토',     hair:'hair_short',     top:'top_hero',   bottom:'btm_black',  shoes:'shoe_hightop', hat:'',           glasses:'',        acc:'acc_medal'},
+  {id:'look09', name:'황금 왕자',     hair:'hair_bun',       top:'top_royal',  bottom:'btm_black',  shoes:'shoe_boot',    hat:'hat_crown',  glasses:'',        acc:''},
+  {id:'look10', name:'마법사',        hair:'hair_long',      top:'top_purple', bottom:'btm_star',   shoes:'shoe_star',    hat:'hat_wizard', glasses:'gl_sky',  acc:''},
+  {id:'look11', name:'별빛 천사',     hair:'hair_star',      top:'top_rain',   bottom:'btm_star',   shoes:'shoe_star',    hat:'hat_star',   glasses:'gl_star', acc:'acc_wing'},
+  {id:'look12', name:'여름 휴가',     hair:'hair_twin',      top:'top_rain',   bottom:'btm_skirt',  shoes:'shoe_slipper', hat:'',           glasses:'gl_sun',  acc:''},
+  {id:'look13', name:'달리기 선수',   hair:'hair_pony',      top:'top_green',  bottom:'btm_jogger', shoes:'shoe_run',     hat:'hat_bucket', glasses:'',        acc:''},
+  {id:'look14', name:'탐험가',        hair:'hair_bob_brown', top:'top_tee',    bottom:'btm_beige',  shoes:'shoe_yellow',  hat:'hat_beret',  glasses:'gl_round',acc:'acc_telescope'},
+  {id:'look15', name:'민트 컬',       hair:'hair_mint',      top:'top_green',  bottom:'btm_jean',   shoes:'shoe_green',   hat:'',           glasses:'gl_sky',  acc:''},
+  {id:'look16', name:'꽃 한복',       hair:'hair_pink',      top:'top_hanbok', bottom:'btm_skirt',  shoes:'shoe_slipper', hat:'hat_flower', glasses:'',        acc:'acc_bow'},
+  {id:'look17', name:'천사 날개',     hair:'hair_basic',     top:'top_tee',    bottom:'btm_short',  shoes:'shoe_sneak',   hat:'',           glasses:'',        acc:'acc_wing'},
+  {id:'look18', name:'보라 보석',     hair:'hair_bob_brown', top:'top_purple', bottom:'btm_black',  shoes:'shoe_purple',  hat:'',           glasses:'gl_heart',acc:'acc_crownbag'}
+];
+const AV_LOOK_BY = {};
+AV_LOOKS.forEach(l => { AV_LOOK_BY[l.id] = l; });
+const AV_ITEM_LOOK = {};
+AV_LOOKS.forEach(l => AV_SLOTS.forEach(c => { if (l[c] && !AV_ITEM_LOOK[l[c]]) AV_ITEM_LOOK[l[c]] = l.id; }));
+AV_ITEM_LOOK.acc_flag = 'look13';
 
-  /* 다리 · 몸통 · 팔 (200x290 좌표) */
-  let s = '';
-  s += '<ellipse cx="100" cy="272" rx="54" ry="13" fill="url(#fbShadow)"/>';
-  if (o.stage) s += '<rect x="50" y="24" width="100" height="248" fill="url(#fbPillar)" opacity=".45"/>';
-  /* 다리 */
-  s += '<path d="M84 196 q-2 34 -3 46 q10 5 18 0 q1 -26 3 -46 z" fill="url(#fbSkin)"/>';
-  s += '<path d="M116 196 q2 34 3 46 q-10 5 -18 0 q-1 -26 -3 -46 z" fill="url(#fbSkin)"/>';
-  /* 하의 · 신발 */
-  s += bottomSVG(btmIt);
-  s += shoeSVG(shoeIt);
-  /* 팔 (몸통 뒤) */
-  s += '<path d="M76 118 q-13 8 -13 28 q0 24 7 38 q6 9 13 3 q-7 -22 -5 -38 q1 -16 6 -26 z" fill="url(#fbSkin)" stroke="#e5b795" stroke-width="1.2"/>';
-  s += '<path d="M124 118 q13 8 13 28 q0 24 -7 38 q-6 9 -13 3 q7 -22 5 -38 q-1 -16 -6 -26 z" fill="url(#fbSkin)" stroke="#e5b795" stroke-width="1.2"/>';
-  /* 상의 */
-  s += topSVG(topIt);
-  /* 목 + 얼굴 */
-  s += '<rect x="92" y="82" width="16" height="16" rx="4" fill="#eec09c"/>';
-  s += '<ellipse cx="100" cy="58" rx="31" ry="32" fill="url(#fbSkin)"/>';
-  s += '<ellipse cx="80" cy="66" rx="7.5" ry="5" fill="url(#fbCheek)"/><ellipse cx="120" cy="66" rx="7.5" ry="5" fill="url(#fbCheek)"/>';
-  s += '<ellipse cx="88" cy="57" rx="6.6" ry="7.6" fill="#fff"/><ellipse cx="112" cy="57" rx="6.6" ry="7.6" fill="#fff"/>';
-  s += '<circle cx="88" cy="58" r="4.6" fill="#3b2a1e"/><circle cx="112" cy="58" r="4.6" fill="#3b2a1e"/>';
-  s += '<circle cx="89.8" cy="56" r="1.8" fill="#fff"/><circle cx="113.8" cy="56" r="1.8" fill="#fff"/>';
-  s += '<path d="M81 48 q7 -4 14 -1" stroke="#6b4a36" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
-  s += '<path d="M105 47 q7 -3 14 1" stroke="#6b4a36" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
-  s += '<path d="M94 72 q6 6 12 0" stroke="#c9705f" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-  /* 머리카락 · 모자 · 안경 · 소품 */
-  s += hairSVG(hairIt);
-  s += hatIt ? hatSVG(hatIt) : '';
-  s += glIt ? glassSVG(glIt) : '';
-  s += accIt ? accSVG(accIt) : '';
-  return '<svg viewBox="0 0 200 290" class="fb-avatar" role="img" aria-label="해율이 아바타">' + defs + s + '</svg>';
+function avImgUrl(look){ return AV3 + look.id + '.webp'; }
+function avLookScore(eq, l){ let n = 0; AV_SLOTS.forEach(c => { if ((eq[c] || '') === (l[c] || '')) n++; }); return n; }
+function avPickLook(eq, mustId){
+  const e = eq || {};
+  for (let i = 0; i < AV_LOOKS.length; i++){ if (avLookScore(e, AV_LOOKS[i]) === AV_SLOTS.length) return AV_LOOKS[i]; }
+  const want = mustId ? (AV_ITEM_LOOK[mustId] || '') : '';
+  const pool = want ? AV_LOOKS.filter(l => l.id === want).concat(AV_LOOKS.filter(l => l.id !== want)) : AV_LOOKS;
+  let best = pool[0], bs = -1;
+  pool.forEach(l => { const n = avLookScore(e, l); if (n > bs){ bs = n; best = l; } });
+  return best;
+}
+function avLookNames(l){
+  return AV_SLOTS.map(c => { const it = l[c] ? itemById(l[c]) : null; return it ? it.name : ''; }).filter(Boolean).join(' · ');
+}
+function fullBodyAvatar(eq, opts){
+  const l = avPickLook(eq);
+  return '<img class="fb-avatar" src="' + avImgUrl(l) + '" alt="해율이 3D 아바타 (' + l.name + ')" decoding="async" draggable="false">';
 }
 function itemGrad(it, id){
   if (!it) return '';
@@ -4368,12 +4379,12 @@ function accSVG(it){
   if (it.shape === 'medal') return '<circle cx="100" cy="112" r="9" fill="' + f + '" stroke="' + it.c2 + '" stroke-width="2"/><path d="M96 102 l4 8 4 -8" stroke="#e5484d" stroke-width="2.6" fill="none"/>';
   return '<rect x="126" y="112" width="28" height="24" rx="8" fill="' + f + '"/>';
 }
-/* 아이템 미리보기(카드 안) */
+/* 아이템 미리보기(카드 안) — 3D 렌더 썸네일 */
 function itemPreview(it){
-  const gid = 'g_' + it.id;
-  return '<svg viewBox="0 0 100 100" class="sh-prev" aria-hidden="true"><defs>' +
-    '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + it.c1 + '"/><stop offset="1" stop-color="' + it.c2 + '"/></linearGradient>' +
-    '</defs><g>' + previewShape(it, 'url(#' + gid + ')') + '</g></svg>';
+  return '<img class="sh-prev" src="' + AV3 + 'it_' + it.id + '.webp" alt="" loading="lazy" decoding="async" draggable="false">';
+}
+function lookPreview(l){
+  return '<img class="sh-prev" src="' + AV3 + l.id + 't.webp" alt="" loading="lazy" decoding="async" draggable="false">';
 }
 function previewShape(it, f){
   const c = it.c2;
@@ -4450,107 +4461,186 @@ function previewShape(it, f){
 }
 
 /* ── 상점 화면 ── */
-let shopTab = 'hair';
-let shopTry = null;          /* {id, cat} 미리 입어보기 */
+let shopTab = 'looks';
+let shopTry = null;          /* {id, cat} 아이템 미리보기 */
+let shopTryLook = null;      /* 코디 미리보기 */
 let shopSnapshot = null;     /* 열 때의 착용 상태 */
 function openShop(){
   shopState();
   shopSnapshot = JSON.stringify(S.wardrobe.equipped);
-  shopTry = null; shopTab = 'hair';
+  shopTry = null; shopTryLook = null; shopTab = 'looks';
+  AV_LOOKS.forEach(l => { const im = new Image(); im.src = avImgUrl(l); });
   $('#shopModal').hidden = false;
   renderShop();
 }
 function closeShop(){
-  shopTry = null;
+  shopTry = null; shopTryLook = null;
   $('#shopModal').hidden = true;
   renderProfile(); renderWardrobe();
 }
 function shopEquippedNow(){
+  if (shopTryLook && AV_LOOK_BY[shopTryLook]) return Object.assign({}, AV_LOOK_BY[shopTryLook]);
   const eq = Object.assign({}, shopState().equipped);
   if (shopTry) eq[shopTry.cat] = shopTry.id;
   return eq;
 }
+function shopStageLook(){
+  if (shopTryLook && AV_LOOK_BY[shopTryLook]) return AV_LOOK_BY[shopTryLook];
+  return avPickLook(shopEquippedNow(), shopTry ? shopTry.id : '');
+}
+function lookUnowned(l){ return AV_SLOTS.map(c => l[c]).filter(id => id && !isOwned(id)).filter((id, i, a) => a.indexOf(id) === i); }
+function isOwned(id){
+  const it = itemById(id); if (!it) return true;
+  return it.price === 0 || !!((shopState().owned || {})[id]);
+}
+function lookPrice(l){ return lookUnowned(l).reduce((sum, id) => sum + itemById(id).price, 0); }
+function applyLook(l){
+  const w = shopState();
+  AV_SLOTS.forEach(c => { w.equipped[c] = l[c] || ''; });
+}
 function renderShop(){
   const w = shopState();
+  const look = shopStageLook();
   const stage = $('#shopStage');
-  if (stage) stage.innerHTML = fullBodyAvatar(shopEquippedNow(), { stage:true }) +
-    '<div class="shop-podium"></div>';
+  if (stage){
+    let img = $('#shopAvatar');
+    if (!img){
+      stage.innerHTML = '<img id="shopAvatar" class="fb-avatar" alt="" decoding="async" draggable="false"><div class="shop-podium"></div>';
+      img = $('#shopAvatar');
+    }
+    const src = avImgUrl(look);
+    if (img.getAttribute('src') !== src){
+      img.style.opacity = '0';
+      img.src = src;
+      requestAnimationFrame(() => { img.style.opacity = '1'; });
+    }
+    img.alt = '해율이 3D 아바타 (' + look.name + ')';
+  }
   const coins = $('#shopCoins'); if (coins) coins.textContent = coinBalance();
   const tabs = $('#shopTabs');
-  const mine = Object.keys(w.owned || {}).filter(k => w.owned[k]);
+  const mine = SHOP_ITEMS.filter(i => (w.owned || {})[i.id] || i.price === 0);
   if (tabs) tabs.innerHTML = SHOP_TABS.map(t => {
-    const n = t.id === 'mine' ? mine.length : SHOP_ITEMS.filter(i => i.cat === t.id).length;
+    const n = t.id === 'looks' ? AV_LOOKS.length : (t.id === 'mine' ? mine.length : SHOP_ITEMS.filter(i => i.cat === t.id).length);
     return '<button type="button" class="shop-tab' + (shopTab === t.id ? ' on' : '') + '" data-tab="' + t.id + '">' + t.name + '<small>' + n + '</small></button>';
   }).join('');
   const grid = $('#shopGrid'); if (!grid) return;
-  const list = shopTab === 'mine'
-    ? SHOP_ITEMS.filter(i => (w.owned || {})[i.id] || i.price === 0)
-    : SHOP_ITEMS.filter(i => i.cat === shopTab);
   const eq = shopEquippedNow();
-  grid.innerHTML = list.map(it => {
-    const has = !!((w.owned || {})[it.id]) || it.price === 0;
-    const on = eq[it.cat] === it.id;
-    const tried = shopTry && shopTry.id === it.id;
-    return '<button type="button" class="shop-item' + (on ? ' on' : '') + (tried ? ' tried' : '') + '" data-item="' + it.id + '">' +
-      (has ? '<span class="si-owned">✓</span>' : '') +
-      '<span class="si-prev">' + itemPreview(it) + '</span>' +
-      '<span class="si-name">' + it.name + '</span>' +
-      '<span class="si-price">' + (has ? (on ? '착용 중' : '입기') : '🪙 ' + it.price) + '</span>' +
-      '</button>';
-  }).join('');
+  if (shopTab === 'looks'){
+    grid.innerHTML = AV_LOOKS.map(l => {
+      const on = AV_SLOTS.every(c => (eq[c] || '') === (l[c] || ''));
+      const tried = shopTryLook === l.id;
+      const price = lookPrice(l);
+      return '<button type="button" class="shop-item look-card' + (on ? ' on' : '') + (tried ? ' tried' : '') + '" data-look="' + l.id + '">' +
+        (on ? '<span class="si-owned">✓</span>' : '') +
+        '<span class="si-prev">' + lookPreview(l) + '</span>' +
+        '<span class="si-name">' + l.name + '</span>' +
+        '<span class="si-price">' + (price === 0 ? (on ? '입는 중' : '바로 입기') : '🪙 ' + price) + '</span>' +
+        '</button>';
+    }).join('');
+  } else {
+    const list = shopTab === 'mine' ? mine : SHOP_ITEMS.filter(i => i.cat === shopTab);
+    grid.innerHTML = list.map(it => {
+      const has = isOwned(it.id);
+      const on = eq[it.cat] === it.id;
+      const tried = shopTry && shopTry.id === it.id;
+      return '<button type="button" class="shop-item' + (on ? ' on' : '') + (tried ? ' tried' : '') + '" data-item="' + it.id + '">' +
+        (has ? '<span class="si-owned">✓</span>' : '') +
+        '<span class="si-prev">' + itemPreview(it) + '</span>' +
+        '<span class="si-name">' + it.name + '</span>' +
+        '<span class="si-price">' + (on ? '입는 중' : (has ? '입기' : '🪙 ' + it.price)) + '</span>' +
+        '</button>';
+    }).join('');
+  }
   const intro = $('#shopIntro');
   if (intro){
-    intro.innerHTML = shopTry
-      ? '👀 <b>' + (itemById(shopTry.id) || {}).name + '</b> 미리 입어 봤어요 — 마음에 들면 아래 <b>구매하기</b>를 눌러요!'
-      : '아이템을 누르면 <b>입기 전에 미리 입어 볼 수</b> 있어요. 공부·독후 활동으로 모은 코인으로 사요.';
+    if (shopTryLook){
+      intro.innerHTML = '👀 <b>' + look.name + '</b> 코디 — ' + avLookNames(look);
+    } else if (shopTry){
+      const it = itemById(shopTry.id);
+      intro.innerHTML = '👀 <b>' + it.name + '</b> → <b>' + look.name + '</b> 코디로 보여 줘요<br>' + avLookNames(look);
+    } else {
+      intro.innerHTML = '코디를 누르면 3D 아바타가 바로 바뀌어요. 마음에 들면 <b>입기</b>를 눌러요!';
+    }
   }
   const act = $('#shopAct');
   if (act){
-    const it = shopTry ? itemById(shopTry.id) : null;
-    const has = it && (((w.owned || {})[it.id]) || it.price === 0);
-    act.innerHTML = it
-      ? (has
-        ? '<button class="btn primary" id="btnShopWear" type="button">✨ 이걸 입을래요</button>'
+    if (shopTryLook){
+      const price = lookPrice(look);
+      act.innerHTML = (price === 0
+        ? '<button class="btn primary" id="btnShopWear" type="button">✨ 이 코디 입을래요</button>'
+        : '<button class="btn primary" id="btnShopBuy" type="button">🪙 ' + price + '개로 이 코디 살래요</button>')
+        + '<button class="btn ghost" id="btnShopUndo" type="button">↺ 되돌리기</button>';
+    } else if (shopTry){
+      const it = itemById(shopTry.id);
+      const has = isOwned(it.id);
+      act.innerHTML = (has
+        ? '<button class="btn primary" id="btnShopWear" type="button">✨ 이 코디 입을래요</button>'
         : '<button class="btn primary" id="btnShopBuy" type="button">🪙 ' + it.price + '개로 살래요</button>')
-        + '<button class="btn ghost" id="btnShopUndo" type="button">↺ 되돌리기</button>'
-      : '<button class="btn ghost" id="btnShopUndo" type="button">↺ 처음 모습으로</button>';
+        + '<button class="btn ghost" id="btnShopUndo" type="button">↺ 되돌리기</button>';
+    } else {
+      act.innerHTML = '<button class="btn ghost" id="btnShopUndo" type="button">↺ 처음 모습으로</button>';
+    }
   }
 }
 function shopSelect(id){
   const it = itemById(id); if (!it) return;
-  const w = shopState();
-  const has = !!((w.owned || {})[id]) || it.price === 0;
   shopTry = { id: it.id, cat: it.cat };
+  shopTryLook = null;
   renderShop();
-  if (has){ /* 이미 가진 아이템은 눌러서 바로 입어 볼 수 있게 */ }
+}
+function shopSelectLook(id){
+  if (!AV_LOOK_BY[id]) return;
+  shopTryLook = id; shopTry = null;
+  renderShop();
 }
 function shopWear(){
-  if (!shopTry) return;
-  const it = itemById(shopTry.id); if (!it) return;
-  const w = shopState();
-  const has = !!((w.owned || {})[it.id]) || it.price === 0;
-  if (!has){ shopBuy(); return; }
-  w.equipped[it.cat] = it.id;
+  const look = shopTryLook ? AV_LOOK_BY[shopTryLook] : (shopTry ? AV_LOOK_BY[avPickLook(shopEquippedNow(), shopTry.id).id] : null);
+  if (!look) return;
+  if (shopTry && !isOwned(shopTry.id)){ shopBuy(); return; }
+  if (shopTryLook){
+    const price = lookPrice(look);
+    if (price > 0){ shopBuyLook(); return; }
+  }
+  applyLook(look);
+  shopTry = null; shopTryLook = null;
   saveState(); renderShop(); renderProfile();
-  toast('✨ ' + it.name + ' 입었어요!');
+  toast('✨ ' + look.name + ' 코디로 입었어요!');
 }
 function shopBuy(){
+  if (shopTryLook){ shopBuyLook(); return; }
   if (!shopTry) return;
   const it = itemById(shopTry.id); if (!it) return;
   const w = shopState();
+  if (isOwned(it.id)){ shopWear(); return; }
   if (coinBalance() < it.price){ toast('🪙 코인이 모자라요! 오늘의 학습(+10)과 독후 활동(+5)으로 모아 보세요'); return; }
   S.coins = coinBalance() - it.price;
   w.owned[it.id] = 1;
-  w.equipped[it.cat] = it.id;
+  const look = AV_LOOK_BY[avPickLook(shopEquippedNow(), it.id).id];
+  applyLook(look);
+  shopTry = null; shopTryLook = null;
   saveState(); renderShop(); renderProfile();
-  toast('🛍️ ' + it.name + ' 샀어요! 바로 입었어요 ✨');
+  toast('🛍️ ' + it.name + ' 샀어요! ' + look.name + ' 코디로 입었어요 ✨');
+}
+function shopBuyLook(){
+  const look = shopTryLook ? AV_LOOK_BY[shopTryLook] : null;
+  if (!look) return;
+  const need = lookUnowned(look);
+  const price = need.reduce((sum, id) => sum + itemById(id).price, 0);
+  if (price > 0 && coinBalance() < price){ toast('🪙 코인이 모자라요! 필요한 코인 ' + price + '개, 지금 ' + coinBalance() + '개'); return; }
+  S.coins = coinBalance() - price;
+  const w = shopState();
+  need.forEach(id => { w.owned[id] = 1; });
+  applyLook(look);
+  shopTry = null; shopTryLook = null;
+  saveState(); renderShop(); renderProfile();
+  toast('🛍️ ' + look.name + ' 코디 샀어요! 바로 입었어요 ✨');
 }
 function shopUndo(){
   const w = shopState();
   if (shopSnapshot){
     try { w.equipped = Object.assign({}, JSON.parse(shopSnapshot)); } catch(err){}
   }
-  shopTry = null;
+  shopTry = null; shopTryLook = null;
   saveState(); renderShop(); renderProfile();
   toast('↺ 처음 모습으로 되돌렸어요');
 }
@@ -4908,6 +4998,7 @@ function renderProfile(){
   const box = $('#profileCard'); if (!box) return;
   box.innerHTML =
     '<div class="pf-avatar" id="avatarBox">' + fullBodyAvatar(eq) + '</div>' +
+    '<div class="pf-look" id="pfLook">' + avPickLook(eq).name + '</div>' +
     '<div class="pf-name">정해율 <span>· haeyul</span></div>' +
     '<div class="pf-bubble" id="pfBubble">' + line + '</div>' +
     '<div class="pf-stats">' +
@@ -6261,9 +6352,11 @@ $('#shopModal').addEventListener('click', e => {
   if (e.target === $('#shopModal')){ closeShop(); return; }
   if (e.target.closest('#shopClose') || e.target.closest('#shopDone')){ closeShop(); return; }
   const tab = e.target.closest('.shop-tab');
-  if (tab){ shopTab = tab.dataset.tab; shopTry = null; renderShop(); return; }
+  if (tab){ shopTab = tab.dataset.tab; shopTry = null; shopTryLook = null; renderShop(); return; }
+  const look = e.target.closest('[data-look]');
+  if (look){ shopSelectLook(look.dataset.look); return; }
   const it = e.target.closest('.shop-item');
-  if (it){ shopSelect(it.dataset.item); return; }
+  if (it && it.dataset.item){ shopSelect(it.dataset.item); return; }
   if (e.target.closest('#btnShopWear')){ shopWear(); return; }
   if (e.target.closest('#btnShopBuy')){ shopBuy(); return; }
   if (e.target.closest('#btnShopUndo')){ shopUndo(); return; }
