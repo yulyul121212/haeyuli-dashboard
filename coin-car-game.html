@@ -3789,12 +3789,16 @@
       }
     }
     if (G.boostT > 0){
-      // 부스터 별가루
+      // 부스터 별가루 (3D 별 스프라이트 + 색 알갱이)
       for (var i = 0; i < 2; i++){
         var bx = sx - 54 - Math.random() * 26;
         var by = car.y - 24 - Math.random() * 34;
-        drawPartDot(bx, by, 3 + Math.random() * 3,
-          'hsl(' + Math.floor(Math.random() * 360) + ',95%,68%)', 0.85);
+        if (Math.random() < 0.45 && sp('it_star')){
+          drawSpr('it_star', bx, by, 13 + Math.random() * 7, { alpha: 0.9 });
+        } else {
+          drawPartDot(bx, by, 3 + Math.random() * 3,
+            'hsl(' + Math.floor(Math.random() * 360) + ',95%,68%)', 0.85);
+        }
       }
     }
   }
