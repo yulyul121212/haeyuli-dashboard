@@ -1213,7 +1213,7 @@ body.wb-open{overflow:hidden}
 }
 
 /* ═══════════ 🛍️ 아이템 상점 (3D 렌더 아바타) ═══════════ */
-.pf-avatar{display:flex;align-items:flex-end;justify-content:center;height:152px;overflow:visible;position:relative}
+.pf-avatar{display:flex;align-items:flex-end;justify-content:center;height:clamp(146px,21vh,196px);overflow:visible;position:relative}
 .pf-avatar::before{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:82%;height:15px;
   border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,205,120,.55),rgba(255,236,203,0) 72%)}
 .pf-avatar .fb-avatar{position:relative;z-index:1;width:auto;height:100%;max-width:100%;object-fit:contain;
@@ -1231,14 +1231,13 @@ body.wb-open{overflow:hidden}
 .shop-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center}
 .shop-stage img.fb-avatar{height:100%;width:auto;max-height:336px;max-width:100%;object-fit:contain;
   filter:drop-shadow(0 16px 20px rgba(90,110,160,.22));transition:opacity .16s ease}
-.shop-podium{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:150px;height:18px;border-radius:50%;
-  background:radial-gradient(50% 50% at 50% 50%,#ffd98f 0%,#ffeccb 55%,rgba(255,236,203,0) 100%)}
+.shop-podium{display:none}
 .shop-intro{font-size:12px;font-weight:800;color:#5b6780;line-height:1.45;text-align:center}
 .shop-intro b{color:#d9651a}
 .shop-act{display:flex;gap:8px;justify-content:center;flex:none;padding-bottom:2px}
 .shop-act .btn{font-size:13px;padding:8px 14px}
 .shop-r{display:flex;flex-direction:column;min-height:0}
-.shop-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;flex:none}
+.shop-tabs{display:flex;gap:6px;flex-wrap:wrap;overflow:visible;padding:2px 0 8px;flex:none}
 .shop-tab{flex:none;border:1.5px solid #e6ebf5;background:#f8faff;color:#4a5570;border-radius:999px;
   padding:6px 12px;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
 .shop-tab small{font-size:10.5px;color:#98a2b8;margin-left:4px;font-weight:800}
@@ -1250,7 +1249,7 @@ body.wb-open{overflow:hidden}
 .shop-item:hover{transform:translateY(-2px)}
 .shop-item.on{background:#fffdf5;border-color:#ffc36b;box-shadow:0 4px 12px rgba(255,180,80,.2)}
 .shop-item.tried{border-color:#4f6ef7;box-shadow:0 0 0 2px rgba(79,110,247,.18)}
-.si-prev{display:block;width:100%;height:66px;border-radius:10px;overflow:hidden;background:#eef4fb}
+.si-prev{display:block;width:100%;height:84px;border-radius:10px;overflow:hidden;background:#eef4fb}
 .sh-prev{display:block;width:100%;height:100%;object-fit:cover}
 .look-card .si-prev{height:104px;background:linear-gradient(180deg,#f6f9ff,#e9f0ff)}
 .look-card .sh-prev{object-fit:contain;padding:2px}
@@ -1268,14 +1267,13 @@ body.wb-open{overflow:hidden}
   .look-card .si-prev{height:92px}
 }
 .shop-grid{align-items:start}
-.shop-item{height:142px}
-.shop-item.look-card{height:182px}
+.shop-item{height:158px}
+.shop-item.look-card{height:184px}
 @media (max-width:900px){.shop-item{height:132px}}
 @media (max-width:900px){.shop-item.look-card{height:168px}}
 /* 720 높이에서 한 화면 유지 + 폰 상점 폭 고정 */
 @media (max-height:820px) and (min-width:820px){
-  .pf-avatar{height:118px}
-  .pf-avatar .fb-avatar{height:118px}
+  .pf-avatar{height:124px}
   .pf-name{font-size:15px}
   .pf-bubble{font-size:11.5px;padding:5px 8px}
   .pf-stats{gap:8px}
@@ -4505,7 +4503,7 @@ function renderShop(){
   if (stage){
     let img = $('#shopAvatar');
     if (!img){
-      stage.innerHTML = '<img id="shopAvatar" class="fb-avatar" alt="" decoding="async" draggable="false"><div class="shop-podium"></div>';
+      stage.innerHTML = '<img id="shopAvatar" class="fb-avatar" alt="" decoding="async" draggable="false">';
       img = $('#shopAvatar');
     }
     const src = avImgUrl(look);
