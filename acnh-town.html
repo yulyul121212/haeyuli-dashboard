@@ -556,7 +556,7 @@ a{color:inherit}
 
 /* ---------- 시트 위쪽 일러스트 무대 ---------- */
 .hero7{position:relative;flex:0 0 auto;height:126px;overflow:hidden;
-  background:url("https://jooyoung8989.github.io/wfe-bookshelf/acnh-art/scene.webp") center 76%/cover no-repeat,
+  background:url("assets/acnh3d/o_bg.webp") center 76%/cover no-repeat,
              linear-gradient(#bfe9fb,#dcf4ff)}
 .hero7::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;
   background:linear-gradient(rgba(255,252,244,0),var(--cream))}
@@ -998,7 +998,7 @@ a{color:inherit}
 
 <!-- 유원지 상인 -->
 <div class="sheet" id="vendorSheet" role="dialog" aria-label="유원지 상인">
-  <div class="hero7"><img class="hchar7" src="https://jooyoung8989.github.io/wfe-bookshelf/acnh-art/boat.png" alt=""></div>
+  <div class="hero7"><img class="hchar7" src="assets/acnh3d/o_boat.webp" alt=""></div>
   <div class="sheet-hd">
     <b id="vendorName">🎈 풍선 아저씨</b>
     <span class="hearts" id="vendorBells"></span>
@@ -1012,7 +1012,7 @@ a{color:inherit}
 
 <!-- 해율이의 방 -->
 <div class="sheet" id="roomSheet" role="dialog" aria-label="해율이의 방">
-  <div class="hero7"><img class="hchar7" src="https://jooyoung8989.github.io/wfe-bookshelf/acnh-art/house.png" alt=""></div>
+  <div class="hero7"><img class="hchar7" src="assets/acnh3d/b_home.webp" alt=""></div>
   <div class="sheet-hd">
     <b>🏠 해율이의 방</b>
     <span class="hearts" id="roomHearts"></span>
@@ -2041,7 +2041,7 @@ var A3D_NAMES = ["p_haeyul",
   "b_home", "b_shop", "b_momo", "b_lulu", "b_nana", "b_bam", "b_kkoko",
   "t_apple", "t_peach", "t_orange", "t_pear", "t_pine", "t_round", "t_palm",
   "t_bush", "t_flower", "t_flower2",
-  "o_fountain", "o_mtn", "o_bench", "o_lamp", "o_mail", "o_sign", "o_tent", "o_fire",
+  "o_fountain", "o_mtn", "o_bg", "o_bench", "o_lamp", "o_mail", "o_sign", "o_tent", "o_fire",
   "o_picnic", "o_umbrella", "o_castle", "o_boat", "o_shell",
   "i_bell", "i_apple", "i_peach", "i_orange", "i_pear", "i_shell", "i_star",
   "i_honey", "i_sticker", "i_letter", "i_book", "i_balloon"];
@@ -11472,17 +11472,18 @@ function v9Tree(c, t, ph){
 
 /* 돗단배 */
 function v9Boat(c, x, y, s, t){
-  var im = v9Img("boat");
-  if (!im) return false;
+  var a = a3d("o_boat");
+  if (!a) return false;
   s = s || 1;
-  var w = 84 * s, h = w * im.naturalHeight / im.naturalWidth;
+  var w = 88 * s, h = w * (a.h / a.w);
+  var im = a.img;
   var bob = Math.sin((t || 0) * 1.7) * 1.6;
   c.save();
   c.globalAlpha = .92;
   c.fillStyle = "rgba(20,70,110,.16)";
   c.beginPath(); c.ellipse(x, y + 4, w * .42, w * .12, 0, 0, 7); c.fill();
   c.globalAlpha = 1;
-  c.drawImage(im, x - w / 2, y - h + 8 + bob, w, h);
+  c.drawImage(im, x - w / 2, y - h * .86 + bob, w, h);
   c.restore();
   return true;
 }
