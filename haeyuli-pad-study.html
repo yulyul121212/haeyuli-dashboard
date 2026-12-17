@@ -1261,6 +1261,24 @@ body.wb-open{overflow:hidden}
 .shop-grid{align-items:start}
 .shop-item{height:132px}
 @media (max-width:900px){.shop-item{height:118px}}
+/* 720 높이에서 한 화면 유지 + 폰 상점 폭 고정 */
+@media (max-height:820px) and (min-width:820px){
+  .pf-avatar{height:118px}
+  .pf-avatar .fb-avatar{height:118px}
+  .pf-name{font-size:15px}
+  .pf-bubble{font-size:11.5px;padding:5px 8px}
+  .pf-stats{gap:8px}
+  .pf-wardrobe{font-size:12.5px;padding:7px 10px}
+}
+@media (max-width:900px){
+  .shop-card{grid-template-columns:1fr;max-width:97vw;overflow-x:hidden}
+  .shop-r,.shop-l{min-width:0}
+  .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shop-tabs{gap:4px}
+  .shop-tab{font-size:11.5px;padding:5px 9px}
+}
+.shop-grid{align-content:start}
+.shelf-grid{align-content:start}
 
 </style>
 </head>
