@@ -5941,7 +5941,7 @@ async function syncCode(manual){
     });
     if (applied.length) out.money = money;   /* 용돈만 올린다 */
     if (changed){ out.at = Date.now(); await apiPost(code, out); }
-    already.concat(applied).forEach(k => { if (S.awards[k]) S.awards[k].synced = 1; });
+    applied.forEach(k => { if (S.awards[k]) S.awards[k].synced = 1; });
     if (code !== S.code) S.code = code;
     S.fam.err = ''; S.fam.lastSync = Date.now();
     const stDoc = (out.stars && typeof out.stars === 'object' && !Array.isArray(out.stars)) ? out.stars : { total:0 };
