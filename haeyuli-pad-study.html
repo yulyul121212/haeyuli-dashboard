@@ -314,6 +314,21 @@ h1,h2,h3,h4,p,ul{margin:0}
   .card{min-height:120px}
   .card-ico{width:40px;height:40px;font-size:22px}
 }
+
+/* ── 독서 마라톤 한 줄 통합 트랙 ── */
+.mtn-lane.mtn-single{height:82px!important;margin-top:4px!important}
+.mtn-lane.mtn-single .mtn-track{bottom:18px!important;height:16px!important}
+.mtn-lane.mtn-single .mtn-finish{bottom:18px!important}
+.mtn-lane.mtn-single .mtn-runner.me{bottom:26px!important;z-index:8!important}
+.mtn-lane.mtn-single .mtn-runner.friend{bottom:27px!important;z-index:6!important;transform:translateX(-50%)!important}
+.mtn-lane.mtn-single .mtn-nm.below{top:calc(100% + 4px)!important;bottom:auto!important;margin-top:0!important;z-index:9!important}
+@media (max-width:900px){
+  .mtn-lane.mtn-single{height:70px!important}
+  .mtn-lane.mtn-single .mtn-track{bottom:15px!important;height:13px!important}
+  .mtn-lane.mtn-single .mtn-finish{bottom:15px!important}
+  .mtn-lane.mtn-single .mtn-runner.me{bottom:21px!important}
+  .mtn-lane.mtn-single .mtn-runner.friend{bottom:22px!important}
+}
 </style>
 <style id="v2-style">
 /* ═══════════ v2: 요일 통합 홈 · 추천책 · 원고지/자모 · 수모형 도우미 ═══════════ */
@@ -5318,13 +5333,12 @@ function renderMarathon(){
   const total = Object.keys(S.read || {}).length;
   const done = total >= MARATHON_GOAL;
   const friends = MARATHON_FRIENDS.map((f, i) => {
-    /* 해율이가 100권(완주)이면 해율이가 1등 골인, 친구들은 결승선 바로 뒤에서 축하 */
     const books = done ? (98 - i) : Math.max(0, Math.min(99, n + f.delta));
     return Object.assign({}, f, { books: books, pct: Math.max(0, Math.min(100, books / MARATHON_GOAL * 100)) });
   });
   const ahead = friends.filter(f => f.books > n);
   const lead = ahead.length ? (ahead[0].full + '가 ' + Math.abs(ahead[0].books - n) + '권 앞서 달려요!') : '해율이가 앞서 달려요! 🎉';
-  const pos = (p, dx) => 'calc(38px + (100% - var(--mtn-gap, 116px)) * ' + (Math.max(0, Math.min(100, p)) / 100).toFixed(4) + (dx ? ' + ' + dx + 'px' : '') + ')';
+  const pos = (p, dx) => 'calc(38px + (100% - var(--mtn-gap, 116px)) * ' + (Math.max(0, Math.min(100, p)) / 100).toFixed(4) + (dx ? (dx > 0 ? ' + ' + dx + 'px' : ' - ' + (-dx) + 'px') : '') + ')';
   const runnerSvg = '<svg viewBox="0 0 44 40" class="mtn-runner-svg" aria-hidden="true">' +
       '<ellipse cx="22" cy="36" rx="12" ry="3" fill="#2f3a4f" opacity=".12"/>' +
       '<circle cx="27" cy="8" r="5.2" fill="#ffd2a6" stroke="#e8b184" stroke-width="1.6"/>' +
@@ -5335,19 +5349,32 @@ function renderMarathon(){
       '<path d="M22 25 L15 33 M24 25 L31 30 L29 36" fill="none" stroke="#26324a" stroke-width="3.4" stroke-linecap="round"/>' +
       '<path d="M17 33 L12 35" stroke="#ff8a3d" stroke-width="3.2" stroke-linecap="round"/>' +
     '</svg>';
+  /* 한 줄 트랙 위에서 겹치지 않도록 가까운 주자끼리 살짝 간격/위아래 라벨 분산 */
+  const all = [{ me: true, books: n, pct: pct }].concat(friends.map((f, i) => Object.assign({ me: false, idx: i }, f)));
+  all.sort((a, b) => a.books - b.books || (a.me ? 1 : -1));
+  let lastBooks = -999, cluster = 0;
+  all.forEach(r => {
+    if (r.books - lastBooks <= 3) cluster++;
+    else cluster = 0;
+    lastBooks = r.books;
+    r.dx = r.me ? 0 : (cluster % 2 === 1 ? 18 : -16) * (r.books === n ? 1 : 0.4);
+    if (!r.me && Math.abs(r.books - n) <= 1) r.dx = r.idx === 0 ? -24 : 24;
+    r.below = !r.me && (cluster % 2 === 1);
+  });
+  const meR = all.find(r => r.me);
+  const fHtml = all.filter(r => !r.me).map(f =>
+    '<span class="mtn-runner friend ' + f.cls + '" style="left:' + pos(f.pct, Math.round(f.dx)) + '" title="' + f.name + ' ' + f.books + '권">' +
+      '<span class="mtn-nm ' + f.cls + (f.below ? ' below' : '') + '">' + f.name + '<i>' + f.books + '</i></span>' +
+      '<span class="mtn-face">' + f.emoji + '</span></span>'
+  ).join('');
   box.innerHTML =
     '<div class="mtn-head"><span class="mtn-title">🏃‍♂️ 독서 마라톤</span>' +
       '<span class="mtn-count" id="mtnCount">' + n + ' / ' + MARATHON_GOAL + '권</span>' +
       '<span class="mtn-left" id="mtnLeft">' + (done ? '🏁 완주! 🎁 장난감!' : lead) + '</span>' +
       '<span class="mtn-friends" aria-hidden="true">' + friends.map(f => '<span class="mtn-fb">' + f.emoji + f.books + '</span>').join('') + '</span></div>' +
-    '<div class="mtn-friendlane" aria-hidden="true">' +
-      '<div class="mtn-ftrack"></div>' +
-      friends.map((f, i) => '<span class="mtn-runner friend ' + f.cls + '" style="left:' + pos(f.pct) + '" title="' + f.name + ' ' + f.books + '권">' +
-        '<span class="mtn-nm ' + f.cls + (i === 1 ? ' below' : '') + '">' + f.name + '<i>' + f.books + '</i></span>' +
-        '<span class="mtn-face">' + f.emoji + '</span></span>').join('') +
-    '</div>' +
-    '<div class="mtn-lane" aria-hidden="true">' +
-      '<span class="mtn-runner me" id="mtnRunner" style="left:' + pos(pct) + '" title="해율 ' + n + '권">' +
+    '<div class="mtn-lane mtn-single" aria-hidden="true">' +
+      fHtml +
+      '<span class="mtn-runner me" id="mtnRunner" style="left:' + pos(meR.pct, 0) + '" title="해율 ' + n + '권">' +
         '<span class="mtn-nm me">해율<i>' + n + '권</i></span>' + runnerSvg + '</span>' +
       '<div class="mtn-track" id="mtnTrack">' +
         '<div class="mtn-road"></div>' +
