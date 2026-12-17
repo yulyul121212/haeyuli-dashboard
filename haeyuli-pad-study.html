@@ -6067,6 +6067,39 @@ function candidates(code){
   return out;
 }
 function urlOf(c){ return API + encodeURIComponent('haeyuli-' + String(c).toLowerCase()) + '/data'; }
+/* ── 가족 대시보드(등교 루틴 3D 아바타)로 지금 입은 옷차림만 공개한다.
+      용돈(money) 문서는 그대로 두고, 별도 문서 haeyuli-dash-<코드>-av 만 쓴다. */
+let avPubT = 0, avPubLast = '';
+function avPubPayload(){
+  const w = (S && S.wardrobe) || {};
+  const eq = Object.assign({}, (w.equipped || {}));
+  return { v:1, at: Date.now(), equipped: eq };
+}
+function publishWardrobe(force){
+  const c = normCode((S && S.code) || '');
+  if (!c) return;
+  clearTimeout(avPubT);
+  avPubT = setTimeout(() => {
+    let doc;
+    try { doc = avPubPayload(); } catch(e){ return; }
+    const sig = c + '|' + JSON.stringify(doc.equipped);
+    if (!force && sig === avPubLast) return;
+    if (doc.equipped) doc.at2 = 0;
+    const ns = 'haeyuli-dash-' + c.toLowerCase() + '-av';
+    try {
+      fetch(API + encodeURIComponent(ns) + '/data', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(doc)
+      }).then(() => { avPubLast = sig; }).catch(() => {});
+    } catch(e){}
+  }, 700);
+}
+try {
+  document.addEventListener('click', () => { try { publishWardrobe(false); } catch(e){} }, true);
+  setInterval(() => { try { publishWardrobe(false); } catch(e){} }, 20000);
+  setTimeout(() => { try { publishWardrobe(true); } catch(e){} }, 3000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { try { publishWardrobe(true); } catch(e){} });
+} catch(e){}
+
 function apiGet(c){
   return fetch(urlOf(c) + '?t=' + Date.now(), { cache:'no-store', mode:'cors' }).then(r => {
     if (r.status === 404) return null;
