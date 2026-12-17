@@ -4246,10 +4246,19 @@ function avLookScore(eq, l){ let n = 0; AV_SLOTS.forEach(c => { if ((eq[c] || ''
 function avPickLook(eq, mustId){
   const e = eq || {};
   for (let i = 0; i < AV_LOOKS.length; i++){ if (avLookScore(e, AV_LOOKS[i]) === AV_SLOTS.length) return AV_LOOKS[i]; }
-  const want = mustId ? (AV_ITEM_LOOK[mustId] || '') : '';
-  const pool = want ? AV_LOOKS.filter(l => l.id === want).concat(AV_LOOKS.filter(l => l.id !== want)) : AV_LOOKS;
-  let best = pool[0], bs = -1;
-  pool.forEach(l => { const n = avLookScore(e, l); if (n > bs){ bs = n; best = l; } });
+  if (mustId){
+    const matching = AV_LOOKS.filter(l => AV_SLOTS.some(c => l[c] === mustId));
+    if (matching.length){
+      const want = AV_ITEM_LOOK[mustId] || '';
+      const pool = want ? matching.filter(l => l.id === want).concat(matching.filter(l => l.id !== want)) : matching;
+      let best = pool[0], bs = -1;
+      pool.forEach(l => { const n = avLookScore(e, l); if (n > bs){ bs = n; best = l; } });
+      return best;
+    }
+    if (AV_ITEM_LOOK[mustId] && AV_LOOK_BY[AV_ITEM_LOOK[mustId]]) return AV_LOOK_BY[AV_ITEM_LOOK[mustId]];
+  }
+  let best = AV_LOOKS[0], bs = -1;
+  AV_LOOKS.forEach(l => { const n = avLookScore(e, l); if (n > bs){ bs = n; best = l; } });
   return best;
 }
 function avLookNames(l){
