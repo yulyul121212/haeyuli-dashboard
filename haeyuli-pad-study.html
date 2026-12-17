@@ -4522,10 +4522,10 @@ function renderShop(){
     return '<button type="button" class="shop-tab' + (shopTab === t.id ? ' on' : '') + '" data-tab="' + t.id + '">' + t.name + '<small>' + n + '</small></button>';
   }).join('');
   const grid = $('#shopGrid'); if (!grid) return;
-  const eq = shopEquippedNow();
+  const wornEq = Object.assign({}, w.equipped || {});   /* 실제로 입고 있는 상태(미리보기 제외) */
   if (shopTab === 'looks'){
     grid.innerHTML = AV_LOOKS.map(l => {
-      const on = AV_SLOTS.every(c => (eq[c] || '') === (l[c] || ''));
+      const on = AV_SLOTS.every(c => (wornEq[c] || '') === (l[c] || ''));
       const tried = shopTryLook === l.id;
       const price = lookPrice(l);
       return '<button type="button" class="shop-item look-card' + (on ? ' on' : '') + (tried ? ' tried' : '') + '" data-look="' + l.id + '">' +
@@ -4539,7 +4539,7 @@ function renderShop(){
     const list = shopTab === 'mine' ? mine : SHOP_ITEMS.filter(i => i.cat === shopTab);
     grid.innerHTML = list.map(it => {
       const has = isOwned(it.id);
-      const on = eq[it.cat] === it.id;
+      const on = (wornEq[it.cat] || '') === it.id;
       const tried = shopTry && shopTry.id === it.id;
       return '<button type="button" class="shop-item' + (on ? ' on' : '') + (tried ? ' tried' : '') + '" data-item="' + it.id + '">' +
         (has ? '<span class="si-owned">✓</span>' : '') +
