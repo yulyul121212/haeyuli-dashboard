@@ -1518,17 +1518,17 @@ html,body{background:#F6F7F9 !important;}
             <div class="dock-evs" id="dockTomEvs"></div>
           </section>
 
-          <section class="dock dock-pet" aria-label="해율이 다마고치">
+          <section class="dock dock-av" aria-label="해율이 아바타">
             <div class="dock-hd">
-              <span class="dock-lb">🥚 다마고치</span>
-              <a class="dock-more" href="./haeyuli-english-board.html#room">방 ▶</a>
+              <span class="dock-lb">👦 해율이 아바타</span>
+              <a class="dock-more" id="homeAvLink" href="./haeyuli-pad-study.html" title="학습패드에서 옷 갈아입기">옷 갈아입기 ▶</a>
             </div>
-            <div class="petw">
-              <div class="petimg" id="dockPetImg"><span class="pet-egg">🥚</span></div>
-              <div class="petin">
-                <div class="petnm"><b id="dockPetName">알</b><i id="dockPetLv">🥚</i></div>
-                <div class="petst" id="dockPetSt">스터디 보드에서 불러와요</div>
-                <div id="dockPetGauges"></div>
+            <div class="avw2">
+              <div class="avstage" aria-hidden="true"><span class="avfigure" id="homeAvatar"></span></div>
+              <div class="avin">
+                <div class="avlook" id="homeAvLook">기본 단발 · 하얀 티셔츠 · 청 반바지 · 흰 운동화</div>
+                <div class="avprog" id="homeAvProg">오늘의 학습 · 🪙 코인</div>
+                <div class="avcheer" id="homeAvCheer">해율이 화이팅! 💪</div>
               </div>
             </div>
           </section>
@@ -2268,6 +2268,47 @@ html,body{background:#F6F7F9 !important;}
 </style>
 
 
+
+<style id="homeAvatar1218css">
+/* ===== 2026-12-18 · 👦 해율이 아바타 홈 카드 (다마고치 요약 자리) ===== */
+.dock-av{gap:.22vh;padding-right:.5vh;}
+.dock-av .dock-more{font-size:.84vh;}
+.avw2{flex:1;min-height:0;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5vh;align-items:stretch;}
+.avstage{position:relative;height:100%;aspect-ratio:2 / 3;max-width:42%;border-radius:1.2vh;overflow:hidden;
+  background:
+    radial-gradient(120% 52% at 50% 104%, #E7D6BC 0%, #F1E6D2 44%, rgba(241,230,210,0) 72%),
+    linear-gradient(180deg,#FFFDF9 0%,#F8F2E7 58%,#EFE4D2 100%);
+  box-shadow:inset 0 0 0 .16vh #E5E7EB, inset 0 -.7vh 1.2vh rgba(180,150,110,.12);}
+.avstage::before{content:"";position:absolute;left:-10%;right:-10%;bottom:2.2%;height:9%;border-radius:50%;z-index:1;
+  background:radial-gradient(52% 52% at 50% 50%, rgba(112,72,34,.36), rgba(112,72,34,.16) 58%, rgba(112,72,34,0) 84%);}
+.avstage::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;pointer-events:none;z-index:0;
+  background:radial-gradient(72% 100% at 50% 0%, rgba(255,255,255,.9), rgba(255,255,255,0) 82%);}
+.avfigure{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);height:93%;aspect-ratio:2 / 3;z-index:2;
+  filter:drop-shadow(0 .32vh .5vh rgba(93,64,32,.22));}
+.avfigure .avl{position:absolute;display:block;width:auto;height:auto;opacity:1;pointer-events:none;user-select:none;-webkit-user-drag:none;
+  border:0 !important;border-radius:0 !important;box-shadow:none !important;background:none !important;object-fit:fill !important;}
+.avin{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.34vh;overflow:hidden;}
+.avlook{font-size:1.2vh;font-weight:900;color:#1F2937;line-height:1.32;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;}
+.avprog{font-size:1.14vh;font-weight:800;color:#374151;line-height:1.3;word-break:keep-all;white-space:normal;}
+.avprog b{font-weight:900;color:#111827;}
+.avcheer{font-size:1.1vh;font-weight:800;color:#6B7280;line-height:1.3;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+@media (max-width:960px){
+  .dock-av{min-height:22vh;}
+  .avstage{max-width:none;}
+  .avlook{font-size:1.42vh;-webkit-line-clamp:2;}
+  .avprog{font-size:1.34vh;}
+  .avcheer{font-size:1.3vh;}
+  .dock-av .dock-more{font-size:1.12vh;}
+}
+@media (max-width:640px){
+  .dock-av{min-height:23vh;}
+  .avlook{font-size:1.5vh;}
+  .avprog{font-size:1.4vh;}
+  .avcheer{font-size:1.36vh;}
+}
+</style>
 
 <!-- 📌 일정 추가·수정 (캘린더) -->
 <div class="msheet evsheet" id="evSheet" aria-hidden="true">
@@ -5423,6 +5464,129 @@ html,body{background:#F6F7F9 !important;}
       .forEach(function(t){ html += avLayer(t.id, AV_PARTS[t.id].f, avZOf(t.id, t.cat), srcOf(t.id)); });
     return html;
   }
+  /* 2026-12-18 · 아이템 이름표 — 《오늘의 학습지》 SHOP_ITEMS 와 같은 이름 */
+  var AV_NAMES = {
+    "hair_basic":"기본 단발",
+    "hair_long":"긴 웨이브",
+    "hair_twin":"양갈래",
+    "hair_pony":"높은 묶음",
+    "hair_curly":"곱슬머리",
+    "hair_bun":"동그란 상투",
+    "hair_short":"짧은 머리",
+    "hair_wave":"물결 웨이브",
+    "hair_bob_brown":"밤색 단발",
+    "hair_pink":"분홍 물결",
+    "hair_mint":"민트 컬",
+    "hair_star":"별빛 머리",
+    "top_tee":"하얀 티셔츠",
+    "top_hood":"파란 후드",
+    "top_stripe":"줄무늬 셔츠",
+    "top_jumper":"주황 점퍼",
+    "top_knit":"노란 니트",
+    "top_green":"초록 맨투맨",
+    "top_purple":"보라 셔츠",
+    "top_hanbok":"분홍 저고리",
+    "top_rain":"무지개 티",
+    "top_snow":"겨울 패딩",
+    "top_hero":"영웅 망토",
+    "top_royal":"왕실 예복",
+    "btm_short":"청 반바지",
+    "btm_jean":"긴 청바지",
+    "btm_jogger":"회색 츄리닝",
+    "btm_beige":"베이지 면바지",
+    "btm_skirt":"민트 반바지",
+    "btm_hanbok":"한복 바지",
+    "btm_black":"까만 바지",
+    "btm_star":"별빛 바지",
+    "shoe_sneak":"흰 운동화",
+    "shoe_run":"파란 러닝화",
+    "shoe_hightop":"빨간 하이탑",
+    "shoe_boot":"갈색 부츠",
+    "shoe_yellow":"노란 장화",
+    "shoe_slipper":"분홍 슬리퍼",
+    "shoe_green":"초록 운동화",
+    "shoe_purple":"보라 스니커",
+    "shoe_hanbok":"꽃신",
+    "shoe_star":"별빛 운동화",
+    "hat_cap":"파란 야구모자",
+    "hat_bucket":"버킷햇",
+    "hat_beret":"빨간 베레모",
+    "hat_beanie":"겨울 비니",
+    "hat_crown":"황금 왕관",
+    "hat_wizard":"마법사 모자",
+    "hat_flower":"꽃 화관",
+    "hat_star":"별 왕관",
+    "gl_round":"동글 안경",
+    "gl_sun":"선글라스",
+    "gl_heart":"하트 안경",
+    "gl_star":"별 안경",
+    "gl_gold":"금테 안경",
+    "gl_sky":"하늘 안경",
+    "acc_scarf":"빨간 목도리",
+    "acc_bag":"책가방",
+    "acc_bow":"리본 머리핀",
+    "acc_telescope":"망원경",
+    "acc_flag":"작은 깃발",
+    "acc_wing":"천사 날개",
+    "acc_medal":"금메달",
+    "acc_crownbag":"보석 가방"
+  };
+  function avWornNames(eq){
+    var e = avNormEq(eq);
+    return AV_SLOTS2.map(function(c){ return e[c] ? (AV_NAMES[e[c]] || e[c]) : ""; })
+      .filter(function(t){ return !!t; }).join(" · ");
+  }
+  /* 이 기기에 있는 학습패드 기록(haeyuli.padstudy.v1)에서 오늘 진도·코인을 읽는다 */
+  function padTodayInfo(){
+    try {
+      var raw = localStorage.getItem("haeyuli.padstudy.v1");
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return null;
+      var day = o.days && o.days[dateKey()];
+      return { done: !!(day && day.done), total: (day && Number(day.total)) || 20, coins: Math.max(0, Number(o.coins) || 0) };
+    } catch(e){ return null; }
+  }
+  /* 가족 코드 문서를 못 읽어도(오프라인·코드 없음) 이 기기 패드 옷차림이 있으면 그대로 입힌다 */
+  function padLocalEq(){
+    try {
+      var raw = localStorage.getItem("haeyuli.padstudy.v1");
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      var w = o && o.wardrobe && o.wardrobe.equipped;
+      if (w && typeof w === "object" && Object.keys(w).length) return w;
+    } catch(e){}
+    return null;
+  }
+  /* 홈 첫 화면 《👦 해율이 아바타》 카드 — 등교 4카드·등교 바와 같은 레이어를 밝은 무대 위에 */
+  function renderHomeAvatar(){
+    var box = document.getElementById("homeAvatar");
+    if (!box) return;
+    var html = avHTML(AV3EQ, { base:"base_body_warm", warm:true });
+    if (box.getAttribute("data-sig") !== html) {
+      box.innerHTML = html;
+      box.setAttribute("data-sig", html);
+    }
+    var look = document.getElementById("homeAvLook");
+    if (look) look.textContent = avWornNames(AV3EQ) || "기본 코디";
+    var prog = document.getElementById("homeAvProg");
+    var cheer = document.getElementById("homeAvCheer");
+    var info = padTodayInfo();
+    var h = new Date().getHours();
+    if (cheer) {
+      cheer.textContent = (info && info.done) ? "오늘 학습 완료! 정말 멋져! 🎉"
+        : (h < 12 ? "좋은 아침! 오늘도 반짝반짝! ☀️" : (h < 18 ? "같이 힘차게 해 보자! 💪" : "오늘도 해율이 화이팅! 🌙"));
+    }
+    if (prog) {
+      if (info) {
+        prog.style.display = "";
+        prog.innerHTML = "오늘 학습 <b>" + (info.done ? info.total + "/" + info.total + " 완료" : "0/" + info.total) + "</b> · 🪙 <b>" + info.coins + "</b>개";
+      } else {
+        prog.style.display = "none";
+        prog.innerHTML = "";
+      }
+    }
+  }
   /* 카드 4장 속 해율이도 같은 옷차림으로 */
   function renderCardAvatars(){
     var boxes = document.querySelectorAll("#cards .card .avw");
@@ -5438,6 +5602,7 @@ html,body{background:#F6F7F9 !important;}
   }
   function renderWalkAvatar(){
     renderCardAvatars();
+    try { renderHomeAvatar(); } catch(e){}
     var box = document.getElementById("walkAvatar");
     if (!box) return;
     var html = avHTML(AV3EQ);
@@ -5457,7 +5622,11 @@ html,body{background:#F6F7F9 !important;}
   }
   function avFetchEq(){
     var c = avCode();
-    if (!c) return Promise.resolve(false);
+    if (!c) {
+      var lq0 = padLocalEq();
+      if (lq0 && JSON.stringify(avNormEq(lq0)) !== JSON.stringify(avNormEq(AV3EQ))) { AV3EQ = lq0; renderWalkAvatar(); }
+      return Promise.resolve(false);
+    }
     var d = "haeyuli-dash-" + c.toLowerCase();
     var f = "haeyuli-" + c.toLowerCase();
     var t = "?t=" + Date.now();
@@ -5473,6 +5642,7 @@ html,body{background:#F6F7F9 !important;}
         var eq = w && typeof w === "object" ? (w.equipped || w) : (doc.equipped || null);
         if (eq && typeof eq === "object" && Object.keys(eq).length) { got = eq; break; }
       }
+      if (!got) got = padLocalEq();
       if (!got) return false;
       var sig = JSON.stringify(avNormEq(got));
       if (sig === JSON.stringify(avNormEq(AV3EQ))) return false;
@@ -5483,9 +5653,23 @@ html,body{background:#F6F7F9 !important;}
   }
   function avBoot(){
     renderWalkAvatar();
+    window.HOMAV = { render: renderHomeAvatar, refresh: function(){ try { avFetchEq(); } catch(e){} renderHomeAvatar(); } };
     try { avFetchEq(); } catch(e){}
     clearInterval(AV3POLL);
-    AV3POLL = setInterval(function(){ try { avFetchEq(); } catch(e){} }, 30000);
+    AV3POLL = setInterval(function(){ try { avFetchEq(); } catch(e){} renderHomeAvatar(); }, 20000);
+    try {
+      document.addEventListener("visibilitychange", function(){
+        if (document.hidden) return;
+        try { avFetchEq(); } catch(e){}
+        try { renderHomeAvatar(); } catch(e){}
+      });
+      window.addEventListener("storage", function(ev){
+        if (!ev || ev.key === "haeyuli.padstudy.v1" || ev.key === "haeyuli.family.v1") {
+          try { avFetchEq(); } catch(e){}
+          try { renderHomeAvatar(); } catch(e){}
+        }
+      });
+    } catch(e){}
   }
 
   function positionBubble(pos){
@@ -12268,36 +12452,9 @@ function renderTomEvents(){
   });
 }
 
-var GAUGES = [
-  { k:"hunger", nm:"배고픔", warnHigh:true },
-  { k:"joy",    nm:"신남",   warnLow:true },
-  { k:"clean",  nm:"깨끗함", warnLow:true }
-];
+/* 2026-12-18 · 홈의 다마고치 요약 칸 → 3D 해율이 아바타 칸 (아바타 렌더는 HOMAV 가 맡는다) */
 function renderPet(){
-  var info = null;
-  try { if (window.HWPLAN && HWPLAN.tamaInfo) info = HWPLAN.tamaInfo(); } catch(e){}
-  var imgBox = $("dockPetImg"), nm = $("dockPetName"), lv = $("dockPetLv"), st = $("dockPetSt"), gg = $("dockPetGauges");
-  if (!info) {
-    if (nm) nm.textContent = "다마고치";
-    if (st) st.textContent = "숙제 탭에서 불러와요";
-    if (gg) gg.innerHTML = "";
-    return;
-  }
-  if (imgBox) imgBox.innerHTML = info.img || '<span class="pet-egg">🥚</span>';
-  if (nm) nm.textContent = info.label || "알";
-  if (lv) lv.textContent = (info.stage ? "Lv." + info.stage : "🥚");
-  if (st) st.textContent = (info.status ? (info.status.em + " " + info.status.t) : "");
-  if (gg) {
-    gg.innerHTML = "";
-    GAUGES.forEach(function(g){
-      var v = Math.max(0, Math.min(100, Math.round(Number(info[g.k]) || 0)));
-      var warn = g.warnHigh ? v >= 70 : v <= 30;
-      var row = document.createElement("div");
-      row.className = "pg" + (warn ? " warn" : "");
-      row.innerHTML = '<em>' + g.nm + '</em><i><s style="width:' + v + '%"></s></i><b>' + v + '</b>';
-      gg.appendChild(row);
-    });
-  }
+  try { if (window.HOMAV && HOMAV.render) HOMAV.render(); } catch(e){}
 }
 
 function renderDock(){
@@ -12645,7 +12802,7 @@ function boot(){
   window.addEventListener("storage", function(e){
     if (!e || !e.key) return;
     if (e.key === KMOM) { mom = loadMom(); renderMom(); return; }
-    if (e.key.indexOf("haeyuli.tama.v1") === 0 || e.key.indexOf("yuli.fam.v1") === 0) renderDock();
+    if (e.key.indexOf("haeyuli.tama.v1") === 0 || e.key.indexOf("yuli.fam.v1") === 0 || e.key === "haeyuli.padstudy.v1") renderDock();
   });
   window.addEventListener("focus", function(){ renderDock(); });
   /* 가족 할 일을 더하거나 지우면 오른쪽 목록도 바로 따라간다 */
@@ -13241,5 +13398,79 @@ window.POPUP1217 = {
 };
 })();
 </script>
+<style id="fit1218css">
+/* ==========================================================================
+   2026-12-18 · 14~15인치 덱스/데스크톱에서 오른쪽 잘림·가로 스크롤 0
+   · 상단 탭은 자리가 모자라면 다음 줄로 내려가 모두 보인다 (가로 잘림 없음)
+   · 《오늘 할 일》 제목줄은 줄바꿈, 엄마·아빠·해율이 3열은 정확히 1/3씩
+   · 《준비물》 입력줄이 눌리지 않게 높이를 조금 늘리고 입력칸은 줄어들게
+   ========================================================================== */
+html,body{max-width:100%;overflow-x:hidden;}
+.app{width:100%;max-width:100vw;min-width:0;overflow-x:clip;}
+.pane,.dash-grid,.dg-col,.dg-left,.dg-right,.dock3,.dock,.dbox,.famcard,#pane-home{min-width:0;max-width:100%;}
+
+/* ---- 상단 바 ---- */
+.nav{height:auto;min-height:6.6vh;flex-wrap:wrap;column-gap:.6vh;row-gap:.3vh;padding:.35vh 1.1vh;}
+.brand,.starbadge,.moneybadge,.refreshbtn{flex:0 0 auto;}
+.starbadge,.moneybadge{white-space:nowrap;}
+.tabs{flex:1 1 0;min-width:0;flex-wrap:wrap;row-gap:.3vh;overflow:visible !important;}
+.tab{flex:0 0 auto;max-width:100%;}
+@media (min-width:1681px){
+  .nav{column-gap:.7vh;}
+  .tab{padding:.82vh 1.05vh !important;font-size:max(calc(12px*var(--tg)),calc(1.62vh*var(--tg))) !important;}
+  .tab.tab-pad{padding:.82vh 1.1vh !important;font-size:max(calc(11.5px*var(--tg)),calc(1.56vh*var(--tg))) !important;}
+  .starbadge,.moneybadge{padding:.6vh 1vh !important;}
+}
+@media (max-width:1500px){
+  .nav{column-gap:.45vh;padding:.35vh .9vh;}
+  .tabs{column-gap:.22vh;}
+  .tab{padding:.66vh .8vh !important;font-size:max(calc(12px*var(--tg)),calc(1.58vh*var(--tg))) !important;min-height:var(--tap2);}
+  .tab.tab-pad{padding:.66vh .86vh !important;font-size:max(calc(11.5px*var(--tg)),calc(1.52vh*var(--tg))) !important;}
+  .brand{font-size:max(calc(13px*var(--tg)),calc(1.8vh*var(--tg)));}
+  .starbadge,.moneybadge{padding:.5vh .78vh !important;gap:.3vh;}
+  .starbadge b,.moneybadge b{font-size:max(calc(11.5px*var(--tg)),calc(1.72vh*var(--tg)));}
+  .refreshbtn{width:4vh;height:4vh;}
+}
+@media (max-width:1360px){
+  .brand-text{display:none;}
+  .tab{padding:.62vh .72vh !important;font-size:max(calc(11.5px*var(--tg)),calc(1.5vh*var(--tg))) !important;}
+  .tab.tab-pad{padding:.62vh .78vh !important;font-size:max(calc(11px*var(--tg)),calc(1.44vh*var(--tg))) !important;}
+}
+@media (max-width:1120px){
+  .nav{padding:.3vh .7vh;column-gap:.3vh;}
+  .tab{padding:.5vh .5vh !important;}
+  .moneybadge,.starbadge{padding:.45vh .6vh !important;}
+}
+
+/* ---- 오늘 할 일 ---- */
+.famcard{overflow:hidden;}
+.fam-bar{flex-wrap:wrap;row-gap:.22vh;column-gap:.4vh;min-width:0;}
+.fam-bar .fdl{flex:1 1 auto;min-width:0;}
+.fam-bar .ftoday{margin-left:.25vh;}
+.fam-bar .eng-link{margin-left:auto;flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+#pane-home .fam-board{grid-template-columns:repeat(3,minmax(0,1fr)) !important;width:100%;min-width:0;}
+#pane-home .fam-col{min-width:0;overflow:hidden;}
+#pane-home .fam-head{min-width:0;}
+#pane-home .fam-head .fn{flex:0 1 auto;min-width:0;}
+#pane-home .fam-add{min-width:0;width:100%;}
+#pane-home .fam-add input{flex:1 1 0;min-width:0;}
+
+/* ---- 준비물 ---- */
+@media (min-width:961px){
+  .dg-right{grid-template-rows:minmax(0,.8fr) minmax(0,1fr) clamp(112px,15vh,140px) !important;}
+}
+.prep-head{flex-wrap:wrap;row-gap:.2vh;min-width:0;}
+.prep-title{flex:0 0 auto;}
+.prep-date{min-width:0;}
+.prep-tools{flex-wrap:nowrap;gap:.4vh;min-width:0;}
+.prep-form{flex:1 1 54%;min-width:0;}
+.prep-memo{flex:1 1 46%;min-width:0;}
+.prep-form input,.prep-memo input{flex:1 1 0;width:auto;min-width:0;}
+@media (max-width:1200px){
+  .prep-memo span{display:none;}
+  .prep-row .ptxt{font-size:max(12px,1.55vh);}
+  .prep-link{font-size:max(10px,1.05vh);padding:0 .6vh;}
+}
+</style>
 </body>
 </html>
