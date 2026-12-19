@@ -497,184 +497,241 @@ var PRESETS = [
       high:[0.052,0.027,-0.005], highAmt:0.90,
       green:0.38, blue:0.22, vig:0.12, grainMul:1.00, mono:0, clarity:0.00 } },
 /* ===== Fujifilm Film Simulations (2026-12-19 실제 설계 노트 기반 재구성) ===== */
-  /* PROVIA/Standard — Fujifilm 공식 메모리 컬러: 중간 대비·중간 채도, 하늘 또렷(마젠타 제어)·초록 풍성·피부 오렌지 절제 */
+  /* PROVIA/Standard (v3) — Fujifilm 공식 메모리 컬러: 중간 대비·중간 채도, 하늘 또렷(마젠타 제어)·초록 풍성·피부 오렌지 절제. v3: 실제 작례 바닥색(따뜻한 블랙) 반영 */
   { id:"provia", name:"후지 프로비아", p:{
       exposure:0.01, contrast:0.48, sat:1.03, fade:0.004, roll:0.16,
       shoulder:0.28, halo:0.14, warmth:0.0, tint:0.0, shadowTone:0.04, highTone:0.02, toe:0.02,
       shadow:[0.002, 0.006, 0.012], shadowAmt:0.18,
       high:[0.006, 0.004, 0.002], highAmt:0.14,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.07, grainMul:0.3, mono:0, clarity:0.07,
+      vig:0.07, grainMul:0.3, mono:0, clarity:0.07, floor:[0.876, 0.85, 0.674],
       mat:[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
       hslH:[0.0, 0.0, 0.0, 0.008, -0.004, -0.008, 0.0, 0.0],
       hslS:[0.06, -0.08, 0.04, 0.1, 0.08, 0.14, 0.04, 0.02],
       hslL:[0.0, 0.0, 0.0, 0.0, 0.0, -0.01, 0.0, 0.0],
       cce:0.15, cceBlue:0.25, satComp:0.1,
       grainChroma:0.0, grainShadow:0.15 } },
-  /* VELVIA/Vivid — Fujifilm 공식: 전 색상 균일하게 높은 채도·단단한 하이라이트/섀도우, 블루에 살짝 마젠타, 깊은 초록 */
+  /* VELVIA/Vivid (v3) — 실제 12장 분석: 오렌지·노랑·초록 채도 대폭 강조(노랑 ×2.2), 초록 에메랄드(+4°), 블루 마젠타(+6°)·채도 억제, 따뜻한 딥 블랙, 대비는 프로비아 수준으로 낮춤 */
   { id:"velvia", name:"후지 벨비아", p:{
-      exposure:0.0, contrast:0.68, sat:1.16, fade:0.0, roll:0.08,
-      shoulder:0.14, halo:0.1, warmth:0.006, tint:0.0, shadowTone:0.28, highTone:0.1, toe:0.14,
+      exposure:0.0, contrast:0.6, sat:1.12, fade:0.0, roll:0.1,
+      shoulder:0.16, halo:0.1, warmth:0.004, tint:0.0, shadowTone:0.2, highTone:0.06, toe:0.08,
       shadow:[0.002, 0.004, 0.01], shadowAmt:0.2,
-      high:[0.004, 0.008, 0.006], highAmt:0.14,
+      high:[0.016, 0.018, -0.002], highAmt:0.4,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.13, grainMul:0.3, mono:0, clarity:0.2,
-      mat:[1.02, 0.0, -0.02, 0.0, 1.02, -0.02, 0.04, 0.0, 0.96],
-      hslH:[0.0, 0.0, -0.006, -0.01, 0.004, 0.014, 0.0, 0.0],
-      hslS:[0.1, 0.06, 0.08, 0.15, 0.1, 0.2, 0.05, 0.05],
-      hslL:[0.0, 0.0, 0.0, -0.025, 0.0, -0.02, 0.0, 0.0],
-      cce:0.3, cceBlue:0.35, satComp:0.0,
+      vig:0.13, grainMul:0.3, mono:0, clarity:0.2, floor:[1.072, 0.907, 0.421],
+      mid:[-0.002, 0.026, -0.008], midAmt:0.6,
+      mat:[1.0, 0.01, -0.02, 0.0, 1.03, -0.01, 0.0, 0.01, 0.99],
+      hslH:[0.0, 0.0, -0.004, 0.016, 0.0, 0.024, 0.0, 0.0],
+      hslS:[-0.02, 0.12, 0.26, 0.12, 0.16, -0.03, 0.04, -0.04],
+      hslL:[0.0, 0.0, 0.0, -0.02, 0.0, -0.015, 0.0, 0.0],
+      cce:0.22, cceBlue:0.05, satComp:0.0,
       grainChroma:0.0, grainShadow:0.15 } },
-  /* ASTIA/Soft — Fujifilm 공식: 하이라이트↔섀도우 부드러운 전이, 채도는 유지, 밝은 역광·피부에 강함 */
+  /* ASTIA/Soft (v3) — 실제 10장 분석: 오렌지·노랑·피부 채도 강조(피부 +0.10), 블루·마젠타 절제, 따뜻한 중간톤, 부드러운 하이라이트 롤오프, 블랙 살짝 들림 */
   { id:"astia", name:"후지 아스티아", p:{
-      exposure:0.03, contrast:0.4, sat:1.02, fade:0.012, roll:0.3,
-      shoulder:0.4, halo:0.22, warmth:0.004, tint:0.002, shadowTone:-0.1, highTone:-0.14, toe:0.0,
-      shadow:[0.006, 0.012, 0.018], shadowAmt:0.24,
-      high:[0.012, 0.008, 0.005], highAmt:0.22,
+      exposure:0.024, contrast:0.53, sat:0.86, fade:0.008, roll:0.3,
+      shoulder:0.4, halo:0.22, warmth:0.006, tint:0.002, shadowTone:-0.06, highTone:-0.02, toe:0.0,
+      shadow:[0.016, 0.02, 0.002], shadowAmt:0.45,
+      high:[0.028, 0.02, -0.004], highAmt:0.4,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.07, grainMul:0.32, mono:0, clarity:0.02,
-      mat:[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
-      hslH:[0.0, 0.004, 0.0, 0.0, 0.0, -0.004, 0.0, 0.0],
-      hslS:[0.04, 0.05, 0.02, 0.07, 0.04, 0.03, 0.02, 0.0],
+      vig:0.07, grainMul:0.32, mono:0, clarity:0.02, floor:[0.978, 0.881, 0.541],
+      mid:[0.028, 0.014, -0.006], midAmt:0.7,
+      mat:[1, 0, 0, 0, 1, 0, 0, 0, 1],
+      hslH:[0.012, 0.002, -0.002, -0.016, -0.002, 0.022, 0.0, -0.03],
+      hslS:[0.04, 0.26, 0.3, 0.1, 0.12, -0.1, 0.02, -0.06],
       hslL:[0.0, 0.03, 0.01, 0.0, 0.0, 0.0, 0.0, 0.0],
-      cce:0.1, cceBlue:0.08, satComp:0.15,
+      cce:0.1, cceBlue:0.0, satComp:0.15,
       grainChroma:0.0, grainShadow:0.1 } },
-  /* CLASSIC CHROME — Fujifilm X 공식 설계 노트: 최저 채도, 비대칭 톤 커브(어두운 섀도우는 단단하게·하이라이트는 부드럽게), 하늘 마젠타 제거(시안), 붉은색 테라코타·초록 올리브, 차가운 섀도우 */
+  /* CLASSIC CHROME (v3) — 실제 14장 분석: 최저 채도(중앙값 0.60×), 따뜻하게 들린 블랙(+0.032), 올리브-그린 중간톤(−4°·채도 −0.3), 시안-블루 스카이(−8°), 테라코타 레드(+6°), 크림빛 하이라이트, 피부 오렌지 이동(+6°) */
   { id:"chrome", name:"클래식 크롬", p:{
-      exposure:0.012, contrast:0.58, sat:0.82, fade:0.006, roll:0.28,
-      shoulder:0.44, halo:0.26, warmth:0.004, tint:-0.002, shadowTone:0.28, highTone:-0.28, toe:0.1,
-      shadow:[0.0, 0.01, 0.022], shadowAmt:0.6,
-      high:[0.012, 0.008, 0.004], highAmt:0.26,
+      exposure:0.014, contrast:0.5, sat:0.72, fade:0.05, roll:0.22,
+      shoulder:0.44, halo:0.26, warmth:0.004, tint:-0.002, shadowTone:0.08, highTone:-0.22, toe:0.02,
+      shadow:[0.02, 0.01, 0.0], shadowAmt:0.45,
+      high:[0.024, 0.016, -0.004], highAmt:0.5,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.12, grainMul:0.55, mono:0, clarity:0.06, sharp:0.18,
+      vig:0.12, grainMul:0.55, mono:0, clarity:0.06, sharp:0.18, floor:[0.953, 0.886, 0.561],
+      mid:[-0.004, 0.022, -0.006], midAmt:0.62,
       mat:[1.0, 0.02, -0.02, -0.02, 1.0, 0.02, 0.0, -0.01, 1.01],
-      hslH:[0.024, 0.004, -0.004, -0.022, -0.006, -0.02, 0.0, 0.0],
-      hslS:[-0.26, -0.1, -0.18, -0.22, -0.1, -0.22, -0.12, -0.32],
+      hslH:[0.03, 0.014, -0.004, -0.02, -0.026, -0.02, 0.012, 0.008],
+      hslS:[-0.26, -0.1, 0.08, -0.3, 0.1, -0.4, -0.1, 0.06],
       hslL:[0.0, 0.0, -0.01, -0.02, 0.0, -0.01, 0.0, 0.0],
       cce:0.0, cceBlue:0.0, satComp:0.0,
       grainChroma:0.0, grainShadow:0.25 } },
-  /* CLASSIC Neg. — Fujifilm 공식: 섀도우 시안-그린·하이라이트 마젠타, 하드한 대비와 컬러 콘트라스트, 중간톤 채도 강조, 살짝 뜬 필름 암부 */
+  /* CLASSIC Neg. (v3) — 실제 14장 분석: 들린 블랙(+0.033)·따뜻한 중간톤, 마젠타-앰버 하이라이트, 블루 채도 대폭 억제, 레드→테라코타(+5°), 피부 레드 쪽(−4°), 대비는 프로비아와 비슷 */
   { id:"neg", name:"클래식 네거티브", p:{
-      exposure:0.0, contrast:0.74, sat:1.04, fade:0.008, roll:0.12,
-      shoulder:0.32, halo:0.42, warmth:0.006, tint:-0.006, shadowTone:0.36, highTone:0.02, toe:0.12,
-      shadow:[0.0, 0.034, 0.032], shadowAmt:0.85,
-      high:[0.028, 0.008, 0.018], highAmt:0.55,
+      exposure:0.004, contrast:0.6, sat:0.8, fade:0.062, roll:0.14,
+      shoulder:0.32, halo:0.42, warmth:0.006, tint:-0.004, shadowTone:0.22, highTone:0.0, toe:0.05,
+      shadow:[0.016, 0.026, 0.022], shadowAmt:0.55,
+      high:[0.04, 0.022, 0.006], highAmt:0.55,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.15, grainMul:0.95, mono:0, clarity:0.14, sharp:0.18,
+      vig:0.15, grainMul:0.95, mono:0, clarity:0.14, sharp:0.18, floor:[0.963, 0.938, 0.5],
+      mid:[0.026, 0.008, -0.006], midAmt:0.55,
       mat:[1.03, -0.02, -0.01, -0.02, 1.01, 0.01, -0.01, -0.01, 1.02],
-      hslH:[0.008, 0.004, -0.018, 0.02, 0.006, -0.022, 0.0, 0.0],
-      hslS:[0.16, 0.14, 0.08, 0.06, 0.12, 0.08, 0.06, 0.06],
+      hslH:[0.014, -0.026, -0.026, -0.004, 0.012, -0.022, 0.006, 0.008],
+      hslS:[0.02, 0.08, 0.06, -0.02, 0.04, -0.26, 0.02, -0.04],
       hslL:[0.0, 0.015, -0.02, -0.035, 0.0, -0.01, 0.0, 0.0],
-      cce:0.42, cceBlue:0.15, satComp:0.0,
+      cce:0.3, cceBlue:0.05, satComp:0.0,
       grainChroma:0.15, grainShadow:0.35 } },
-  /* NOSTALGIC Neg. — Fujifilm 공식: 앰버빛 하이라이트와 깊은 섀도우(섀도우까지 앰버), 1970년대 미국 뉴컬러 인쇄 사진 느낌 */
+  /* NOSTALGIC Neg. (v3) — 실제 12장 분석: 낮은 중앙 채도(0.53×)·낮은 대비, 블랙 들림(+0.044), 쿨한 중간톤·앰버빛 하이라이트(+3°), 피부 오렌지 절제, 그린·옐로 채도 억제 */
   { id:"nostalgic", name:"노스탤직 네거티브", p:{
-      exposure:0.02, contrast:0.58, sat:1.0, fade:0.018, roll:0.24,
-      shoulder:0.38, halo:0.36, warmth:0.02, tint:0.006, shadowTone:0.14, highTone:0.04, toe:0.05,
-      shadow:[0.03, 0.016, 0.0], shadowAmt:0.78,
-      high:[0.032, 0.018, 0.0], highAmt:0.7,
+      exposure:0.018, contrast:0.38, sat:0.78, fade:0.048, roll:0.24,
+      shoulder:0.38, halo:0.36, warmth:0.012, tint:0.004, shadowTone:0.1, highTone:-0.04, toe:0.04,
+      shadow:[0.004, 0.012, 0.016], shadowAmt:0.45,
+      high:[0.044, 0.018, 0.008], highAmt:0.7,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.16, grainMul:0.85, mono:0, clarity:0.08, sharp:0.18,
-      mat:[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
-      hslH:[0.004, 0.006, 0.004, -0.026, 0.0, -0.008, 0.0, 0.0],
-      hslS:[0.06, 0.12, 0.1, -0.06, -0.02, -0.12, -0.04, -0.04],
+      vig:0.16, grainMul:0.85, mono:0, clarity:0.08, sharp:0.18, floor:[0.925, 0.842, 0.634],
+      mid:[-0.004, 0.008, 0.024], midAmt:0.65,
+      mat:[1, 0, 0, 0, 1, 0, 0, 0, 1],
+      hslH:[0.004, -0.026, -0.016, -0.014, -0.022, -0.01, 0.0, -0.016],
+      hslS:[0.04, -0.12, -0.04, -0.14, -0.06, -0.04, -0.02, -0.06],
       hslL:[0.0, 0.02, 0.01, 0.0, 0.0, 0.0, 0.0, 0.0],
-      cce:0.2, cceBlue:0.0, satComp:0.1,
+      cce:0.1, cceBlue:0.0, satComp:0.25,
       grainChroma:0.1, grainShadow:0.35 } },
-  /* REALA ACE — Fujifilm 공식: 진할수록 눌러 주는 비선형 채도 압축, 보라·연두 표현, 깊고 부드러운 섀도우·단단한 하이라이트 */
+  /* REALA ACE (v3) — 실제 10장 분석: 비선형 채도 압축(고채도 억제), 블랙 들림(+0.06), 쿨한 하이라이트, 아쿠아·블루 채도 억제, 그린 → 옐로우-올리브(−9°), 레드·블루 채도 절제, 퍼플·마젠타 유지 */
   { id:"reala", name:"리얼라 에이스", p:{
-      exposure:0.012, contrast:0.56, sat:0.96, fade:0.01, roll:0.08,
-      shoulder:0.2, halo:0.18, warmth:0.0, tint:0.0, shadowTone:-0.12, highTone:0.22, toe:0.0,
-      shadow:[0.004, 0.012, 0.02], shadowAmt:0.28,
-      high:[0.01, 0.006, 0.002], highAmt:0.2,
+      exposure:0.01, contrast:0.54, sat:0.9, fade:0.03, roll:0.08,
+      shoulder:0.24, halo:0.18, warmth:0.0, tint:0.0, shadowTone:-0.08, highTone:0.18, toe:0.0,
+      shadow:[0.002, 0.012, 0.022], shadowAmt:0.42,
+      high:[0.0, 0.004, 0.018], highAmt:0.3,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.08, grainMul:0.4, mono:0, clarity:0.05, sharp:0.2,
-      mat:[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
-      hslH:[0.0, -0.004, -0.006, 0.01, 0.004, -0.004, 0.01, 0.01],
-      hslS:[-0.06, 0.02, 0.04, 0.04, 0.02, 0.04, 0.14, 0.08],
+      vig:0.08, grainMul:0.4, mono:0, clarity:0.05, sharp:0.2, floor:[0.847, 0.889, 0.665],
+      mid:[0.012, 0.01, -0.004], midAmt:0.35,
+      mat:[1, 0, 0, 0, 1, 0, 0, 0, 1],
+      hslH:[0.01, -0.004, -0.006, -0.034, 0.008, -0.014, 0.012, 0.012],
+      hslS:[-0.14, 0.0, 0.02, 0.0, 0.1, -0.1, 0.16, 0.06],
       hslL:[0.0, 0.01, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-      cce:0.0, cceBlue:0.1, satComp:0.55,
+      cce:0.0, cceBlue:0.05, satComp:0.8,
       grainChroma:0.0, grainShadow:0.15 } },
-  /* ETERNA — Fujifilm 공식: 하이라이트·섀도우 모두 부드럽게, 블루를 시안 쪽으로 이동, 색을 절제하는 시네마 필름 룩 */
+  /* ETERNA (v3) — 실제 10장 분석: 하이라이트·섀도우 모두 부드럽게, 블랙 대폭 들림(+0.13), 고채도 압축, 블루→시안(−4°), 레드→오렌지(+4°), 따뜻한 중간톤·하이라이트, 피부 톤 +4.5° 보존 */
   { id:"eterna", name:"후지 에테르나", p:{
-      exposure:0.03, contrast:0.28, sat:0.84, fade:0.04, roll:0.42,
-      shoulder:0.56, halo:0.3, warmth:0.002, tint:-0.002, shadowTone:-0.28, highTone:-0.34, toe:0.0,
-      shadow:[0.004, 0.015, 0.018], shadowAmt:0.36,
-      high:[0.01, 0.008, 0.004], highAmt:0.3,
+      exposure:0.028, contrast:0.33, sat:0.84, fade:0.042, roll:0.42,
+      shoulder:0.52, halo:0.3, warmth:0.006, tint:-0.002, shadowTone:-0.24, highTone:-0.3, toe:0.0,
+      shadow:[0.022, 0.012, 0.004], shadowAmt:0.4,
+      high:[0.024, 0.016, 0.002], highAmt:0.45,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.1, grainMul:0.55, mono:0, clarity:0.0, sharp:0.16,
+      vig:0.1, grainMul:0.55, mono:0, clarity:0.0, sharp:0.16, floor:[0.954, 0.858, 0.589],
+      mid:[0.026, 0.018, -0.006], midAmt:0.55,
       mat:[1.0, 0.02, -0.02, -0.01, 1.0, 0.01, 0.0, 0.0, 1.0],
-      hslH:[0.0, 0.0, -0.004, 0.004, 0.0, -0.024, 0.0, 0.0],
-      hslS:[-0.1, -0.04, -0.12, -0.1, 0.02, -0.12, -0.06, -0.08],
+      hslH:[0.004, 0.008, 0.0, -0.006, -0.002, -0.016, 0.0, -0.004],
+      hslS:[-0.2, 0.02, 0.02, -0.16, 0.06, -0.18, -0.04, 0.0],
       hslL:[0.0, 0.015, 0.0, -0.01, 0.0, 0.0, 0.0, 0.0],
-      cce:0.0, cceBlue:0.0, satComp:0.1,
+      cce:0.0, cceBlue:0.0, satComp:0.45,
       grainChroma:0.1, grainShadow:0.3 } },
-  /* ACROS — Fujifilm 공식: 중간톤→하이라이트 압축 강화(디테일 선명), 섀도우는 부드럽게 디테일 보존, 하이라이트는 고운 입자·섀도우는 거친 입자 */
+  /* ACROS (v3) — Fujifilm 공식: 중간톤→하이라이트 압축(디테일 선명), 섀도우 부드럽게 디테일 보존 + v3 실제 8장 대비 상향(+0.025)·딥 블랙 */
   { id:"acros", name:"아크로스 B&W", p:{
-      exposure:0.01, contrast:0.6, sat:1.0, fade:0.0, roll:0.12,
-      shoulder:0.28, halo:0.18, warmth:0.0, tint:0.0, shadowTone:-0.08, highTone:0.26, toe:0.02,
+      exposure:0.006, contrast:0.72, sat:1.0, fade:0.0, roll:0.12,
+      shoulder:0.28, halo:0.18, warmth:0.0, tint:0.0, shadowTone:-0.06, highTone:0.2, toe:0.08,
       shadow:[0.0, 0.003, 0.008], shadowAmt:0.1,
       high:[0.006, 0.005, 0.002], highAmt:0.14,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.13, grainMul:1.05, mono:1, clarity:0.14, sharp:0.24,
+      vig:0.13, grainMul:1.05, mono:1, clarity:0.14, sharp:0.24, floor:[0.8, 0.8, 0.8],
       mat:[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
       monoMix:[0.2126, 0.7152, 0.0722],
       cce:0.0, cceBlue:0.0, satComp:0.0,
       grainChroma:0.0, grainShadow:0.55 } },
-/* ===== Ricoh GR Image Control ===== */
-  /* RICOH GR Positive Film — 짙고 진한 슬라이드 필름 발색·깊은 검정·높은 대비, 클립 직전까지 색을 머금는 거리 스냅 펀치감 */
+/* ===== Ricoh GR Image Control (v3: 실제 GR III/IIIx 작례 100장 분석) ===== */
+  /* GR 스탠다드 (신규) — RICOH GR III/IIIx Standard 실제 14장: 담백한 채도, 단단한 딥 블랙, 약간 누런 중간톤, 부드러운 하이라이트 — GR 계열 기준 프리셋 */
+  { id:"grstd", name:"GR 스탠다드", p:{
+      exposure:0.0, contrast:0.45, sat:0.93, fade:0.006, roll:0.2,
+      shoulder:0.36, halo:0.16, warmth:0.0, tint:0.0, shadowTone:0.1, highTone:0.0, toe:0.12,
+      shadow:[0.002, 0.006, 0.01], shadowAmt:0.3,
+      high:[0.004, 0.005, 0.003], highAmt:0.18,
+      green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
+      vig:0.1, grainMul:0.35, mono:0, clarity:0.2, sharp:0.22, floor:[0.881, 0.881, 0.637],
+      mat:[1, 0, 0, 0, 1, 0, 0, 0, 1],
+      hslH:[0.0, 0.0, 0.0, -0.006, -0.002, -0.006, 0.0, 0.0],
+      hslS:[-0.02, -0.04, 0.0, -0.06, -0.02, -0.06, 0.0, 0.0],
+      hslL:[0, 0, 0, 0, 0, 0, 0, 0],
+      cce:0.1, cceBlue:0.08, satComp:0.12,
+      grainChroma:0.0, grainShadow:0.15 } },
+  /* GR 비비드 (신규) — RICOH GR Vivid 실제 8장: 채도 2.4× 급상승(레드·블루 중심), 블루→마젠타(+11°), 하드한 하이라이트 클리핑, 피부 레드 쪽(−5.5°) */
+  { id:"grvivid", name:"GR 비비드", p:{
+      exposure:0.0, contrast:0.62, sat:1.06, fade:0.012, roll:0.06,
+      shoulder:0.08, halo:0.14, warmth:0.0, tint:0.0, shadowTone:0.12, highTone:0.12, toe:0.08,
+      shadow:[0.0, 0.004, 0.014], shadowAmt:0.4,
+      high:[0.002, 0.004, 0.006], highAmt:0.15,
+      green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
+      vig:0.14, grainMul:0.4, mono:0, clarity:0.32, sharp:0.26, floor:[0.777, 0.774, 0.851],
+      mid:[0.0, 0.006, 0.012], midAmt:0.3, hlGain:0.02,
+      mat:[1, 0, 0, 0, 1, 0, 0, 0, 1],
+      hslH:[-0.01, -0.004, 0.0, -0.004, -0.01, 0.03, 0.006, 0.0],
+      hslS:[0.18, -0.06, -0.02, 0.04, 0.0, 0.24, 0.06, 0.02],
+      hslL:[0, 0, 0, 0, 0, 0, 0, 0],
+      cce:0.45, cceBlue:0.35, satComp:0.0,
+      grainChroma:0.0, grainShadow:0.15 } },
+  /* GR 포지티브 필름 (v3) — 실제 20장 분석: 낮은 중앙 채도·높은 대비, 딥 블랙, 시원한 섀도우, 그린→에메랄드(+14°), 블루 채도 강조, 피부 레드 쪽(−4°), 하이라이트는 단단하게 */
   { id:"grpos", name:"GR 포지티브 필름", p:{
-      exposure:0.0, contrast:0.64, sat:1.1, fade:0.0, roll:0.06,
-      shoulder:0.24, halo:0.18, warmth:0.002, tint:0.0, shadowTone:0.24, highTone:0.06, toe:0.14,
-      shadow:[0.002, 0.006, 0.012], shadowAmt:0.26,
-      high:[0.006, 0.004, 0.0], highAmt:0.16,
+      exposure:0.0, contrast:0.6, sat:0.84, fade:0.016, roll:0.06,
+      shoulder:0.22, halo:0.18, warmth:0.002, tint:0.0, shadowTone:0.18, highTone:0.04, toe:0.08,
+      shadow:[0.0, 0.008, 0.022], shadowAmt:0.55,
+      high:[0.0, 0.004, 0.012], highAmt:0.25,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.14, grainMul:0.45, mono:0, clarity:0.3, sharp:0.26,
-      mat:[1.03, -0.01, -0.02, -0.01, 1.02, -0.01, 0.0, -0.01, 1.01],
-      hslH:[0.0, 0.0, -0.004, -0.01, 0.0, -0.006, 0.0, 0.0],
-      hslS:[0.16, 0.06, 0.1, 0.1, 0.08, 0.14, 0.05, 0.04],
-      hslL:[0.0, 0.0, 0.0, -0.03, 0.0, -0.03, 0.0, 0.0],
-      cce:0.4, cceBlue:0.26, satComp:0.0,
+      vig:0.14, grainMul:0.45, mono:0, clarity:0.3, sharp:0.26, floor:[0.834, 0.834, 0.732],
+      mid:[0.0, 0.01, 0.022], midAmt:0.65,
+      mat:[1.0, 0.01, -0.01, 0.0, 1.01, 0.0, 0.0, 0.01, 1.0],
+      hslH:[-0.006, -0.014, -0.008, 0.045, -0.004, -0.006, 0.01, 0.0],
+      hslS:[0.04, -0.02, -0.04, 0.02, 0.04, 0.16, 0.04, 0.02],
+      hslL:[0.0, 0.0, 0.0, -0.025, 0.0, -0.025, 0.0, 0.0],
+      cce:0.35, cceBlue:0.25, satComp:0.0,
       grainChroma:0.0, grainShadow:0.2 } },
-  /* RICOH GR Negative Film — 인화지처럼 뜬 섀도우·눌린 하이라이트·부드러운 색, 살짝 바랜 베르밀리언 레드, 기본 키 +1·대비 +1·섀도우 대비 −1 */
+  /* GR 네거티브 필름 (v3) — 실제 20장 분석: 들린 블랙(+0.034)·낮은 중앙 채도·낮은 대비, 그린→블루시한 틸(+42°), 레드·오렌지·옐로 채도 감소(바랜 베르밀리언), 피부 레드 쪽(−5°), 시원한 중간톤 */
   { id:"grneg", name:"GR 네거티브 필름", p:{
-      exposure:0.035, contrast:0.52, sat:0.88, fade:0.062, roll:0.3,
-      shoulder:0.46, halo:0.36, warmth:0.006, tint:0.002, shadowTone:-0.3, highTone:-0.26, toe:0.0,
-      shadow:[0.018, 0.014, 0.01], shadowAmt:0.38,
-      high:[0.018, 0.013, 0.008], highAmt:0.38,
+      exposure:0.012, contrast:0.63, sat:0.7, fade:0.02, roll:0.26,
+      shoulder:0.42, halo:0.36, warmth:0.002, tint:0.0, shadowTone:-0.1, highTone:-0.06, toe:0.0,
+      shadow:[0.0, 0.01, 0.016], shadowAmt:0.35,
+      high:[0.0, 0.01, 0.012], highAmt:0.22,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.12, grainMul:0.72, mono:0, clarity:0.06, sharp:0.16,
-      mat:[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
-      hslH:[0.022, 0.008, -0.006, -0.01, 0.0, -0.01, 0.0, 0.0],
-      hslS:[-0.18, -0.02, -0.12, -0.12, -0.06, -0.16, -0.1, -0.1],
-      hslL:[0.0, 0.025, 0.01, 0.01, 0.0, 0.02, 0.0, 0.0],
-      cce:0.12, cceBlue:0.0, satComp:0.2,
+      vig:0.12, grainMul:0.72, mono:0, clarity:0.06, sharp:0.16, floor:[0.863, 0.813, 0.724],
+      mid:[0.0, 0.01, 0.022], midAmt:0.7,
+      mat:[1, 0, 0, 0, 1, 0, 0, 0, 1],
+      hslH:[-0.008, -0.024, 0.0, 0.085, -0.022, -0.004, 0.014, 0.0],
+      hslS:[-0.1, -0.14, -0.14, 0.02, 0.0, 0.0, 0.0, 0.0],
+      hslL:[0.0, 0.02, 0.01, 0.01, 0.0, 0.01, 0.0, 0.0],
+      cce:0.45, cceBlue:0.1, satComp:0.0,
       grainChroma:0.1, grainShadow:0.3 } },
-  /* RICOH GR Hi-Contrast B&W — 푸시 현상처럼 극단적으로 높은 콘트라스트·막힌 암부·번지는 하이라이트·강한 입자 */
+  /* GR 레트로 (신규) — RICOH GR Retro 실제 5장: 보라-블루 암부(a +7, b −10), 시안 블루 중간톤, 따뜻한 하이라이트, 낮은 대비, 들린 블랙, 블루→퍼플(+18°) */
+  { id:"grretro", name:"GR 레트로", p:{
+      exposure:0.0, contrast:0.22, sat:0.74, fade:0.04, roll:0.22,
+      shoulder:0.4, halo:0.34, warmth:0.0, tint:0.0, shadowTone:-0.06, highTone:-0.04, toe:0.0,
+      shadow:[0.018, -0.004, 0.03], shadowAmt:0.8,
+      high:[0.05, 0.034, -0.012], highAmt:0.8,
+      green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
+      vig:0.16, grainMul:0.55, mono:0, clarity:0.18, sharp:0.22, floor:[0.444, 0.506, 1.45],
+      mid:[-0.006, 0.008, 0.022], midAmt:0.55,
+      mat:[1, 0, 0, 0, 1, 0, 0, 0, 1],
+      hslH:[-0.006, -0.008, -0.02, 0.0, 0.014, 0.05, 0.014, 0.0],
+      hslS:[-0.3, -0.26, -0.18, -0.08, 0.22, 0.34, 0.06, 0.0],
+      hslL:[0, 0, 0, 0, 0, 0, 0, 0],
+      cce:0.5, cceBlue:0.7, satComp:0.0,
+      grainChroma:0.08, grainShadow:0.3 } },
+  /* GR 하이콘트라스트 (v3) — 실제 12장: 푸시 현상 같은 극단 대비(+0.067)·막힌 딥 블랙·하드한 하이라이트 클리핑·강한 입자, 모노 채널 믹서 0.28/0.65/0.07 */
   { id:"grhcbw", name:"GR 하이콘트라스트", p:{
-      exposure:-0.01, contrast:0.84, sat:1.0, fade:0.0, roll:0.1,
-      shoulder:0.14, halo:0.55, warmth:0.0, tint:0.0, shadowTone:0.4, highTone:0.24, toe:0.35,
+      exposure:-0.01, contrast:0.88, sat:1.0, fade:0.0, roll:0.1,
+      shoulder:0.08, halo:0.55, warmth:0.0, tint:0.0, shadowTone:0.4, highTone:0.3, toe:0.35,
       shadow:[0.0, 0.0, 0.002], shadowAmt:0.1,
       high:[0.006, 0.004, 0.0], highAmt:0.16,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.22, grainMul:1.5, mono:1, clarity:0.28, sharp:0.3,
-      mat:[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
+      vig:0.22, grainMul:1.5, mono:1, clarity:0.28, sharp:0.3, floor:[0.8, 0.8, 0.8],
+      mat:[1, 0, 0, 0, 1, 0, 0, 0, 1],
+      hslH:[0, 0, 0, 0, 0, 0, 0, 0],
+      hslS:[0, 0, 0, 0, 0, 0, 0, 0],
+      hslL:[0, 0, 0, 0, 0, 0, 0, 0],
       monoMix:[0.28, 0.65, 0.07],
       cce:0.0, cceBlue:0.0, satComp:0.0,
       grainChroma:0.0, grainShadow:0.8 } },
-  /* RICOH GR Bleach Bypass — 표백을 건너뛴 필름처럼 낮은 채도·높은 콘트라스트, 은빛의 거친 질감 */
+  /* GR 블리치 바이패스 (v3) — 실제 10장 분석: 전역 시안-그린 캐스트(중간톤 a* ≈ −8), 리프트된 블랙(+0.06), 하이라이트 6.9% 클리핑, 중간톤·하이라이트 채도 대폭 감소, 피부 레드 쪽(−5.9°) */
   { id:"grbb", name:"GR 블리치 바이패스", p:{
-      exposure:-0.03, contrast:0.86, sat:0.52, fade:0.01, roll:0.1,
-      shoulder:0.16, halo:0.3, warmth:0.0, tint:-0.004, shadowTone:0.42, highTone:0.06, toe:0.35,
-      shadow:[0.006, 0.01, 0.016], shadowAmt:0.3,
-      high:[0.01, 0.008, 0.006], highAmt:0.26,
+      exposure:-0.01, contrast:0.88, sat:0.42, fade:0.085, roll:0.06,
+      shoulder:0.06, halo:0.3, warmth:0.0, tint:0.0, shadowTone:0.3, highTone:0.12, toe:0.1,
+      shadow:[0.0, 0.004, 0.018], shadowAmt:0.45,
+      high:[0.0, 0.004, 0.008], highAmt:0.24,
       green:0, blue:0, cyan:0, blueHue:0, greenHue:0, red:0, amber:0, amberHue:0,
-      vig:0.16, grainMul:0.95, mono:0, clarity:0.26, sharp:0.22,
-      mat:[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
-      hslH:[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-      hslS:[-0.25, -0.15, -0.2, -0.2, -0.15, -0.2, -0.15, -0.2],
-      hslL:[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-      cce:0.0, cceBlue:0.0, satComp:0.0,
+      vig:0.16, grainMul:0.95, mono:0, clarity:0.26, sharp:0.22, floor:[0.386, 1.036, 0.975],
+      mid:[0.0, 0.004, 0.012], midAmt:0.35, cast:[-0.04, 0.014, 0.01], castAmt:1.0, hlGain:0.1,
+      mat:[1, 0, 0, 0, 1, 0, 0, 0, 1],
+      hslH:[-0.012, -0.016, 0.0, 0.0, -0.012, -0.024, 0.016, 0.0],
+      hslS:[-0.22, -0.26, -0.16, -0.04, 0.06, 0.1, 0.0, 0.04],
+      hslL:[0, 0, 0, 0, 0, 0, 0, 0],
+      cce:0.3, cceBlue:0.0, satComp:0.0,
       grainChroma:0.05, grainShadow:0.35 } },
 /* ===== 기존 커스텀 프리셋 ===== */
 { id:"gr", name:"리코 GR", p:{
@@ -805,6 +862,12 @@ var FS_SRC = [
 "uniform float uGrainShadow;",
 "uniform float uHaloScale;",
 "uniform float uHueRot;",
+"/* ---- Film Engine v3 : midtone tint · global cast · highlight gain ---- */",
+"uniform vec3  uMidTint;",
+"uniform float uMidAmt;",
+"uniform vec3  uCast;",
+"uniform float uCastAmt;",
+"uniform float uHlGain;",
 "",
 "vec3 rgb2hsv(vec3 c){",
 "  vec4 K = vec4(0.0, -1.0/3.0, 2.0/3.0, -1.0);",
@@ -906,8 +969,20 @@ var FS_SRC = [
 "  col += uShadowTint * (uShadowAmt * wSh * wSh);",
 "  col += uHighTint * (uHighAmt * wHi);",
 "",
+"/* v3 midtone tint : 중간톤(L*≈50) 색조 — 명부·암부와 구분되는 미드톤 아이덴티티 */",
+"  if (uMidAmt > 0.001) {",
+"    float wMid = exp(-pow((l - 0.50) / 0.26, 2.0));",
+"    col += uMidTint * (uMidAmt * wMid);",
+"  }",
+"",
 "/* matte fade : lifted black floor */",
 "  col = col * (1.0 - uFade * 0.30) + uFade * uFloor;",
+"",
+"/* v3 highlight gain : 하이라이트를 1.0 위로 밀어 OOC JPEG처럼 클리핑 (Positive Film · Bleach Bypass · Vivid) */",
+"  if (uHlGain > 0.001) {",
+"    float whg = smoothstep(0.55, 0.95, luma(col));",
+"    col *= 1.0 + uHlGain * whg;",
+"  }",
 "",
 "/* highlight roll-off */",
 "  float hot = smoothstep(0.62, 1.10, luma(col) + 0.001);",
@@ -986,6 +1061,11 @@ var FS_SRC = [
 "      hsv.y *= 1.0 - uSatComp * 0.40 * smoothstep(0.55, 0.95, hsv.y);",
 "    }",
 "    col = hsv2rgb(hsv);",
+"  }",
+"",
+"/* v3 global cast : 필름 전체 색 캐스트 (GR Bleach Bypass 시안-그린, Retro 블루 등) — 곱셈 필터 */",
+"  if (uCastAmt > 0.001) {",
+"    col = max(col, 0.0) * (1.0 + uCast * uCastAmt);",
 "  }",
 "",
 "/* WB 사용자 조절 — 색온도(파랑↔노랑) + 색조(초록↔보라), 밝기(luma)는 그대로 유지 */",
@@ -1098,7 +1178,7 @@ function GLRenderer(canvas, preserve){
   this.tex = tex;
 
   var u = {};
-  ["uTex", "uCover", "uPx", "uMirror", "uStrength", "uBand", "uExposure", "uContrast", "uSat", "uFade", "uRoll", "uWarmth", "uTint", "uShadowTint", "uShadowAmt", "uHighTint", "uHighAmt", "uFloor", "uGreen", "uBlue", "uVig", "uClarity", "uGrain", "uGrainScale", "uSeed", "uMono", "uGreenHue", "uRed", "uAmber", "uAmberHue", "uWB", "uWBT", "uShoulder", "uHalo", "uCyan", "uBlueHue", "uMat0", "uMat1", "uMat2", "uShadowTone", "uHighTone", "uToe", "uCCE", "uCCEBlue", "uSatComp", "uMonoMix", "uHslOn", "uHslH", "uHslS", "uHslL", "uGrainChroma", "uGrainShadow", "uHaloScale", "uHueRot"].forEach(function(n){ u[n] = gl.getUniformLocation(prog, n); });
+  ["uTex", "uCover", "uPx", "uMirror", "uStrength", "uBand", "uExposure", "uContrast", "uSat", "uFade", "uRoll", "uWarmth", "uTint", "uShadowTint", "uShadowAmt", "uHighTint", "uHighAmt", "uFloor", "uGreen", "uBlue", "uVig", "uClarity", "uGrain", "uGrainScale", "uSeed", "uMono", "uGreenHue", "uRed", "uAmber", "uAmberHue", "uWB", "uWBT", "uShoulder", "uHalo", "uCyan", "uBlueHue", "uMat0", "uMat1", "uMat2", "uShadowTone", "uHighTone", "uToe", "uCCE", "uCCEBlue", "uSatComp", "uMonoMix", "uHslOn", "uHslH", "uHslS", "uHslL", "uGrainChroma", "uGrainShadow", "uHaloScale", "uHueRot", "uMidTint", "uMidAmt", "uCast", "uCastAmt", "uHlGain"].forEach(function(n){ u[n] = gl.getUniformLocation(prog, n); });
   this.u = u;
   gl.uniform1i(u.uTex, 0);
   gl.clearColor(0,0,0,1);
@@ -1140,7 +1220,7 @@ GLRenderer.prototype.render = function(src, P, o){
   gl.uniform1f(u.uShadowAmt, P.shadowAmt);
   gl.uniform3f(u.uHighTint, P.high[0], P.high[1], P.high[2]);
   gl.uniform1f(u.uHighAmt, P.highAmt);
-  gl.uniform3f(u.uFloor, FLOOR_COLOR[0], FLOOR_COLOR[1], FLOOR_COLOR[2]);
+  gl.uniform3f(u.uFloor, P.floor[0], P.floor[1], P.floor[2]);
   gl.uniform1f(u.uGreen, P.green);
   gl.uniform1f(u.uBlue, P.blue);
   gl.uniform1f(u.uVig, P.vig);
@@ -1174,6 +1254,11 @@ GLRenderer.prototype.render = function(src, P, o){
   gl.uniform1f(u.uGrainChroma, P.grainChroma || 0);
   gl.uniform1f(u.uGrainShadow, P.grainShadow || 0);
   gl.uniform1f(u.uHueRot, P.hueRot || 0);
+  gl.uniform3f(u.uMidTint, P.midTint[0], P.midTint[1], P.midTint[2]);
+  gl.uniform1f(u.uMidAmt, P.midAmt || 0);
+  gl.uniform3f(u.uCast, P.cast[0], P.cast[1], P.cast[2]);
+  gl.uniform1f(u.uCastAmt, P.castAmt || 0);
+  gl.uniform1f(u.uHlGain, P.hlGain || 0);
   var minPx = Math.min(this.canvas.width, this.canvas.height);
   gl.uniform1f(u.uHaloScale, Math.max(0.5, Math.min(2.0, minPx / 1080)));
 
@@ -1210,11 +1295,11 @@ C2DRenderer.prototype.render = function(src, P, o){
   ctx.save();
   ctx.clearRect(0,0,W,H);
   ctx.fillStyle = "#000"; ctx.fillRect(0,0,W,H);
-  var bright = Math.pow(2, P.exposure) * (1 - P.fade*0.25);
-  var fContrast = 1 + P.contrast*0.32 + ((P.shadowTone||0)*0.10) + ((P.highTone||0)*0.10) + ((P.toe||0)*0.06);
-  var fSat = P.sat*(1-P.green*0.25) + ((P.cce||0)*0.10);
+  var bright = Math.pow(2, P.exposure) * (1 - P.fade*0.25) * (1 + (P.hlGain||0)*0.45);
+  var fContrast = 1 + P.contrast*0.32 + ((P.shadowTone||0)*0.10) + ((P.highTone||0)*0.10) + ((P.toe||0)*0.06) + ((P.hlGain||0)*0.12);
+  var fSat = Math.max(0, P.sat*(1-P.green*0.25) + ((P.cce||0)*0.10) - ((P.castAmt||0)*0.02));
   var filt = "brightness(" + bright.toFixed(3) + ") contrast(" + Math.max(0.3, fContrast).toFixed(3) +
-             ") saturate(" + Math.max(0.0, fSat).toFixed(3) + ")";
+             ") saturate(" + fSat.toFixed(3) + ")";
   if (P.mono>0.5) filt += " grayscale(1)";
   if (P.warmth>0) filt += " sepia(" + Math.min(0.5,P.warmth*1.6).toFixed(3) + ")";
   if (ctx.filter !== undefined) ctx.filter = filt;
@@ -1236,6 +1321,30 @@ C2DRenderer.prototype.render = function(src, P, o){
     ctx.globalCompositeOperation = "soft-light";
     ctx.fillStyle = P.wbt > 0 ? "rgba(200,120,240," + Math.min(0.45, P.wbt*1.1).toFixed(3) + ")"
                               : "rgba(70,200,140," + Math.min(0.45, -P.wbt*1.1).toFixed(3) + ")";
+    ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation = "source-over";
+  }
+  if (P.castAmt>0.001 && P.cast){
+    ctx.globalCompositeOperation = "soft-light";
+    ctx.fillStyle = "rgba(" + Math.round(128 + Math.max(-110, Math.min(110, P.cast[0]*900))) + "," +
+      Math.round(128 + Math.max(-110, Math.min(110, P.cast[1]*900))) + "," +
+      Math.round(128 + Math.max(-110, Math.min(110, P.cast[2]*900))) + "," + Math.min(0.5, P.castAmt*0.45).toFixed(3) + ")";
+    ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation = "source-over";
+  }
+  if (P.midAmt>0.001 && P.midTint){
+    ctx.globalCompositeOperation = "soft-light";
+    ctx.fillStyle = "rgba(" + Math.round(128 + Math.max(-110, Math.min(110, P.midTint[0]*900))) + "," +
+      Math.round(128 + Math.max(-110, Math.min(110, P.midTint[1]*900))) + "," +
+      Math.round(128 + Math.max(-110, Math.min(110, P.midTint[2]*900))) + "," + Math.min(0.4, P.midAmt*0.35).toFixed(3) + ")";
+    ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation = "source-over";
+  }
+  if (P.fade>0.001){
+    ctx.globalCompositeOperation = "lighten";
+    var fc = P.floor || FLOOR_COLOR;
+    ctx.fillStyle = "rgba(" + Math.round(P.fade*fc[0]*255) + "," +
+      Math.round(P.fade*fc[1]*255) + "," + Math.round(P.fade*fc[2]*255) + ",1)";
     ctx.fillRect(0,0,W,H);
     ctx.globalCompositeOperation = "source-over";
   }
@@ -1401,6 +1510,13 @@ function buildParams(st){
     grainChroma: p.grainChroma || 0,
     grainShadow: p.grainShadow || 0,
     hueRot: p.hueRot || 0,
+    /* --- Film Engine v3 --- */
+    floor: (p.floor && p.floor.length === 3) ? p.floor : FLOOR_COLOR,
+    midTint: (p.mid && p.mid.length === 3) ? p.mid : [0,0,0],
+    midAmt: p.midAmt || 0,
+    cast: (p.cast && p.cast.length === 3) ? p.cast : [0,0,0],
+    castAmt: p.castAmt || 0,
+    hlGain: p.hlGain || 0,
     sharp: (typeof p.sharp === "number") ? p.sharp : 0
   };
 }
