@@ -1669,6 +1669,27 @@ body.wb-open{overflow:hidden}
   .panel{padding-top:5px;padding-bottom:5px}
 }
 </style>
+<style id="mompop1219css">
+/* ══════════════ 📢 엄마 한마디 팝업 — 가족 문서 haeyuli-<코드> popup (2026-12-19) ══════════════ */
+#momPop{position:fixed;inset:0;z-index:260;display:flex;align-items:center;justify-content:center;padding:3vh;background:rgba(30,41,59,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#momPop[hidden]{display:none!important}
+#momPop .mp-card{position:relative;width:min(92vw,620px);max-height:92vh;overflow:auto;text-align:center;padding:clamp(18px,3.4vh,34px) clamp(16px,2.6vw,30px) clamp(16px,2.8vh,26px);border-radius:32px;background:radial-gradient(circle at 50% 0%,#fff6dd,#fff 60%);border:3px solid #ffe0a0;box-shadow:0 24px 60px rgba(20,30,60,.34);animation:modalIn .28s cubic-bezier(.2,1.4,.4,1)}
+#momPop .mp-bell{width:clamp(70px,12vh,104px);height:clamp(70px,12vh,104px);margin:0 auto 4px;display:grid;place-items:center;font-size:clamp(40px,6.8vh,60px);border-radius:50%;background:linear-gradient(180deg,#fff3c9,#ffe08a);border:3px solid #ffd166;box-shadow:0 8px 18px rgba(230,150,40,.25);animation:mpBob 1.4s ease-in-out infinite}
+@keyframes mpBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+#momPop .mp-from{font-size:clamp(14px,2vh,18px);font-weight:900;color:#b45309;letter-spacing:.02em}
+#momPop .mp-msg{font-size:clamp(24px,4.6vh,44px);font-weight:900;color:#2f3a4f;line-height:1.24;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:break-word;margin:clamp(8px,1.4vh,14px) auto 4px}
+#momPop .mp-time{font-size:clamp(12px,1.5vh,14px);font-weight:800;color:#98a2b8}
+#momPop .mp-ok{display:flex;align-items:center;justify-content:center;width:100%;min-height:clamp(54px,8.4vh,74px);margin-top:clamp(12px,2.4vh,24px);padding:10px 18px;border-radius:999px;background:linear-gradient(180deg,#ffb443,#ff8a3d);color:#fff;font-size:clamp(19px,2.9vh,27px);font-weight:900;box-shadow:0 5px 0 #e0702a,0 10px 20px rgba(255,140,50,.35);cursor:pointer}
+#momPop .mp-ok:active{transform:translateY(3px);box-shadow:0 2px 0 #e0702a}
+#momPop .mp-snd{display:none;align-items:center;justify-content:center;gap:6px;margin:12px auto 0;min-height:44px;padding:6px 18px;border-radius:999px;background:#fff;border:2px solid #ffd18a;color:#8a5a1a;font-size:clamp(13px,1.7vh,16px);font-weight:900;cursor:pointer}
+#momPop .mp-snd.on{display:inline-flex;animation:nextPulse 1.6s ease-in-out infinite}
+#momPop .mp-tip{margin-top:8px;font-size:clamp(11px,1.3vh,13px);font-weight:800;color:#98a2b8}
+body.mompop-open{overflow:hidden}
+@media (max-width:700px){
+  #momPop{padding:14px}
+  #momPop .mp-card{border-radius:24px;padding:16px 14px 18px}
+}
+</style>
 </head>
 <body>
 <div id="app">
@@ -1945,6 +1966,19 @@ body.wb-open{overflow:hidden}
       <div class="set-head"><h3 id="vidTitle">🎬 영상</h3><button class="x-btn" id="vidClose" type="button" aria-label="닫기">✕</button></div>
       <div class="vid-player" id="vidPlayer" hidden></div>
       <div class="vid-list" id="vidList"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 📢 엄마 한마디 팝업 (가족 문서 haeyuli-<코드> popup) ═══════════ -->
+  <div class="modal" id="momPop" role="dialog" aria-modal="true" aria-label="엄마의 한마디" hidden>
+    <div class="mp-card">
+      <div class="mp-bell" aria-hidden="true">📢</div>
+      <div class="mp-from">엄마의 한마디!</div>
+      <div class="mp-msg" id="mpMsg"></div>
+      <div class="mp-time" id="mpTime"></div>
+      <button class="mp-snd" id="mpSnd" type="button">🔊 소리 듣기</button>
+      <button class="mp-ok" id="mpOk" type="button">🙋 네, 알겠어요!</button>
+      <div class="mp-tip">누르면 엄마한테 ‘확인했어요’ 하고 알려 줘요</div>
     </div>
   </div>
 
@@ -6997,7 +7031,8 @@ function finishWholeDay(){
   renderHome();
   if (reward) notifyNtfy('🎉 오늘의 학습 완료!', '🎉 해율이가 오늘의 학습(' + WD_NAME[wd] + ')을 모두 끝냈어요! ⭐ 별 +20 · 💰 용돈 +500원 · 🪙 코인 +10');
   if (weekKey) notifyNtfy('🎁 주간 개근 보너스!', '이번 주 월~토 6일을 모두 출석했어요! 💰 +1,000원');
-  if (reward || weekKey) queueSync(120);
+  /* 가족 코드가 있으면 용돈과 함께 오늘의 학습 완료(simpleHw.days[오늘].padDone)도 바로 올린다 */
+  queueSync(120);
 }
 
 /* ══════════════ 7. 연습장 캔버스 ══════════════ */
@@ -7167,13 +7202,25 @@ function queueSync(ms){
   clearTimeout(syncT);
   syncT = setTimeout(() => { syncCode(false); }, ms || 150);
 }
-/* GET 최신 문서를 복사한 뒤 이 앱이 바꾸는 필드만 병합해 올린다.
-   · stars · sled · money · study · tama  — 보상/출석 반영 · ntfy — 알림 토픽
-   그 밖의 plan · planner · hw · done · coupons · annual · shelves · momnote · carry … 는 손대지 않는다. */
-async function syncCode(manual){
-  if (!S.code){ if (manual) toast('먼저 가족 코드를 연결해 주세요'); return false; }
-  if (syncing) return false;
+/* 가족 문서(haeyuli-<코드>) 쓰기는 한 줄로 줄 세운다 (2026-12-19)
+   · 용돈 동기화(syncCode) · 엄마 팝업 확인(ackAt) · 오늘의 학습 완료(simpleHw)가
+     서로의 GET→POST 사이에 끼어들어 다른 쪽 변경을 덮어쓰지 않게 한 줄로 처리한다. */
+let famChain = Promise.resolve();
+function famRun(fn){
+  const p = famChain.then(fn, fn);
+  famChain = p.then(() => {}, () => {});
+  return p;
+}
+function syncCode(manual){
+  if (!S.code){ if (manual) toast('먼저 가족 코드를 연결해 주세요'); return Promise.resolve(false); }
+  if (syncing) return Promise.resolve(false);
   syncing = true;
+  return famRun(() => syncCodeInner(manual)).catch(() => false).then(ok => { syncing = false; return ok; });
+}
+/* GET 최신 문서를 복사한 뒤 이 앱이 바꾸는 필드만 병합해 올린다.
+   · money — 용돈 반영 · simpleHw.days[오늘].padDone — 오늘의 학습지 완료(parent.html 호환)
+   그 밖의 plan · planner · hw · done · coupons · annual · shelves · momnote · carry · popup … 는 손대지 않는다. */
+async function syncCodeInner(manual){
   if (manual) paintFamStatus('🔄 스터디 보드와 맞추는 중…');
   let ok = false;
   try {
@@ -7223,6 +7270,35 @@ async function syncCode(manual){
       applied.push(key);
     });
     if (applied.length) out.money = money;   /* 용돈만 올린다 */
+    /* 📚 오늘의 학습지 완료 → 가족 문서 simpleHw.days[YYYY-MM-DD].padDone (참외 확정 스키마 · 2026-12-19)
+       simpleHw: { v:1, days: { "YYYY-MM-DD": { padDone:true, padAt:<ms>, padTotal:20, padFirst:<n>, padWd:<0~6>, padBy:"pad-study" } } }
+       오늘 완료했으면 padDone:true + padAt(ms)를 기록하고, 완료를 되둘렸으면 padDone:false 로 바꾼다.
+       다른 날짜·다른 필드는 받은 그대로 보존한다. */
+    const todayKey = dateKey();
+    const todayRec = (S.days && S.days[todayKey]) || null;
+    const shIn = (out.simpleHw && typeof out.simpleHw === 'object' && !Array.isArray(out.simpleHw)) ? out.simpleHw : {};
+    const shDays = (shIn.days && typeof shIn.days === 'object' && !Array.isArray(shIn.days)) ? Object.assign({}, shIn.days) : {};
+    const curPad = (shDays[todayKey] && typeof shDays[todayKey] === 'object') ? shDays[todayKey] : {};
+    if (todayRec && todayRec.done){
+      const recAt = Number(todayRec.at) || Date.now();
+      if (curPad.padDone !== true || Number(curPad.padAt) !== recAt){
+        shDays[todayKey] = Object.assign({}, curPad, {
+          padDone: true, padAt: recAt,
+          padTotal: Number(todayRec.total) || 20, padFirst: Number(todayRec.first) || 0,
+          padWd: (typeof todayRec.wd === 'number' ? todayRec.wd : new Date().getDay()),
+          padBy: 'pad-study'   /* 참외 확정 스키마(2026-12-19 09:13) 그대로 */
+        });
+        const dks = Object.keys(shDays).sort(); while (dks.length > 120) delete shDays[dks.shift()];
+        shIn.v = 1; shIn.days = shDays; shIn.updatedAt = Date.now();
+        out.simpleHw = shIn;
+        changed = true;
+      }
+    } else if (curPad.padDone === true){
+      shDays[todayKey] = Object.assign({}, curPad, { padDone: false, padUndoneAt: Date.now() });
+      shIn.v = 1; shIn.days = shDays; shIn.updatedAt = Date.now();
+      out.simpleHw = shIn;
+      changed = true;
+    }
     if (changed){ out.at = Date.now(); await apiPost(code, out); }
     applied.forEach(k => { if (S.awards[k]) S.awards[k].synced = 1; });
     if (code !== S.code) S.code = code;
@@ -7246,7 +7322,6 @@ async function syncCode(manual){
     saveState();
     if (manual) toast('동기화하지 못했어요 · 인터넷을 확인해 주세요');
   }
-  syncing = false;
   paintFamStatus();
   if (manual && ok) toast('🔄 가족 기록과 맞췄어요');
   return ok;
@@ -7273,6 +7348,7 @@ async function connectCode(raw){
   if (isSettingsOpen()) { renderMoneySec(); renderHwList(); }
   paintFamStatus();
   if (ok) toast('🔗 가족 코드 ' + found + ' 를 연결했어요');
+  try { mpopCheck(); } catch(e){}
 }
 async function createNewCode(){
   const A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -7293,6 +7369,7 @@ async function createNewCode(){
 }
 function leaveCode(){
   S.code = ''; S.fam.err = ''; S.fam.lastSync = 0; S.cache = emptyCache(); saveState();
+  try { mpopHide(); } catch(e){}
   paintFamStatus();
   renderHome();
   if (isSettingsOpen()){ renderMoneySec(); renderHwList(); }
@@ -7412,6 +7489,152 @@ function paintNtfyBtn(){
   b.setAttribute('aria-checked', on ? 'true' : 'false');
   const ni = $('#ntfyInput'); if (ni && document.activeElement !== ni) ni.value = S.ntfy.topic || '';
 }
+/* ══════════════ 11-2. 📢 엄마 한마디 팝업 — 가족 문서(haeyuli-<코드>) popup (2026-12-19) ══════════════
+   · parent.html 이 가족 문서에 남긴 popup: { id, msg, at, ackAt, by } 를
+     8초마다(+ 포커스·화면 복귀·온라인 시) 확인한다. 가족 코드가 연결돼 있을 때만 동작.
+   · at·ackAt 은 ISO8601 문자열과 ms 숫자 둘 다 읽는다.
+   · 🙋 네, 알겠어요! → 이 기기에 확인을 적고, GET 최신 문서의 popup.ackAt 만 ms 숫자로 채워 merge-POST. */
+const MPOP = { busy:false, cur:null, ac:null, poll:0, sounds:0, lastErr:'' };
+const MPOP_ACK = 'haeyuli.popupack.v1';
+const MPOP_STALE = 8 * 60 * 60 * 1000;
+function mpopMs(v){
+  if (v == null || v === '') return 0;
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  const s = String(v).trim();
+  if (/^\d+$/.test(s)){ const n = Number(s); return isFinite(n) ? n : 0; }
+  const t = Date.parse(s);
+  return isFinite(t) ? t : 0;
+}
+function mpopId(p){
+  if (!p || typeof p !== 'object') return '';
+  if (p.id) return String(p.id);
+  return 'p@' + mpopMs(p.at) + '@' + String(p.msg == null ? '' : p.msg).slice(0, 24);
+}
+function mpopAckMap(){
+  try { const m = JSON.parse(localStorage.getItem(MPOP_ACK) || 'null'); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; } catch(e){ return {}; }
+}
+function mpopAckSave(id, at){
+  const m = mpopAckMap(); m[id] = Number(at) || Date.now();
+  const ks = Object.keys(m).sort(); while (ks.length > 40) delete m[ks.shift()];
+  try { localStorage.setItem(MPOP_ACK, JSON.stringify(m)); } catch(e){}
+}
+function mpopTime(at){
+  const d = new Date(mpopMs(at));
+  return (d.getHours() < 12 ? '오전 ' : '오후 ') + ((d.getHours() % 12) || 12) + ':' + pad2(d.getMinutes());
+}
+/* 띵동~ 알림음 (참외 index.html 과 같은 소리 3번) */
+function mpopCtx(){
+  if (MPOP.ac) return MPOP.ac;
+  try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; MPOP.ac = new A(); } catch(e){ MPOP.ac = null; }
+  return MPOP.ac;
+}
+function mpopTone(ac, t, freq, dur, vol){
+  const o = ac.createOscillator(), g = ac.createGain(), o2 = ac.createOscillator(), g2 = ac.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.03);
+  o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 2, t);
+  g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(vol * 0.32, t + 0.015); g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.8);
+  o2.connect(g2); g2.connect(ac.destination); o2.start(t); o2.stop(t + dur + 0.03);
+}
+function mpopRing(done){
+  const ac = mpopCtx();
+  if (!ac){ if (done) done(false); return; }
+  const fire = () => {
+    try {
+      const t0 = ac.currentTime + 0.03;
+      for (let k = 0; k < 3; k++){
+        mpopTone(ac, t0 + k * 0.62, 987.77, 0.5, 0.28);
+        mpopTone(ac, t0 + k * 0.62 + 0.26, 659.25, 0.6, 0.3);
+      }
+      MPOP.sounds++;
+      if (done) done(true);
+    } catch(e){ if (done) done(false); }
+  };
+  if (ac.state === 'running'){ fire(); return; }
+  try {
+    const pr = ac.resume();
+    if (pr && pr.then) pr.then(() => setTimeout(() => { if (ac.state === 'running') fire(); else if (done) done(false); }, 80), () => { if (done) done(false); });
+    else setTimeout(() => { if (ac.state === 'running') fire(); else if (done) done(false); }, 80);
+  } catch(e){ if (done) done(false); }
+}
+function mpopSound(){
+  const btn = $('#mpSnd'); if (btn) btn.classList.remove('on');
+  mpopRing(ok => { if (!ok && btn) btn.classList.add('on'); });
+}
+function mpopShow(p){
+  const el = $('#momPop'); if (!el) return;
+  const msg = $('#mpMsg'), tm = $('#mpTime');
+  if (msg) msg.textContent = String(p.msg || '');
+  const atM = mpopMs(p.at);
+  if (tm) tm.textContent = atM ? ('엄마가 ' + mpopTime(atM) + '에 보냈어요') : '엄마가 보냈어요';
+  el.hidden = false;
+  try { document.body.classList.add('mompop-open'); } catch(e){}
+  MPOP.cur = { id: String(p.id || mpopId(p)), msg: String(p.msg || ''), at: atM };
+  mpopSound();
+  try { const ok = $('#mpOk'); if (ok) ok.focus({ preventScroll:true }); } catch(e){}
+}
+function mpopHide(){
+  const el = $('#momPop'); if (el) el.hidden = true;
+  try { document.body.classList.remove('mompop-open'); } catch(e){}
+  MPOP.cur = null;
+}
+/* 확인 → GET 최신 문서의 popup.ackAt 만 ms 숫자로 채워 merge-POST (다른 필드 그대로) */
+function mpopPushAck(id, at){
+  if (!S.code) return Promise.resolve(false);
+  const run = async () => {
+    let code = S.code, doc = await apiGet(code);
+    if (!doc){
+      const alt = candidates(code).filter(c => c !== code);
+      if (alt.length){ const d2 = await apiGet(alt[0]); if (d2){ code = alt[0]; doc = d2; } }
+    }
+    if (!doc || typeof doc !== 'object') return false;
+    const p = (doc.popup && typeof doc.popup === 'object') ? doc.popup : null;
+    if (!p || mpopId(p) !== String(id)) return false;      /* 그새 새 팝업으로 바뀌었으면 그대로 */
+    const cur = mpopMs(p.ackAt), ts = mpopMs(at) || Date.now();
+    if (cur && cur >= ts) return true;
+    p.ackAt = ts;                                           /* parent.html num(p.ackAt) 호환 — ms 숫자 */
+    doc.popup = p;
+    doc.v = doc.v || 1; doc.code = doc.code || code; doc.at = Date.now();
+    await apiPost(code, doc);
+    if (code !== S.code) S.code = code;
+    return true;
+  };
+  return famRun(run).catch(e => { MPOP.lastErr = String((e && e.message) || e); return false; });
+}
+function mpopAck(){
+  const cur = MPOP.cur; if (!cur || !cur.id) return;
+  const id = cur.id, at = Date.now();
+  mpopAckSave(id, at);
+  mpopHide();
+  mpopPushAck(id, at);
+}
+function mpopCheck(){
+  if (!S.code || document.hidden || MPOP.busy) return Promise.resolve(false);
+  MPOP.busy = true;
+  return apiGet(S.code).then(doc => {
+    MPOP.busy = false;
+    const p = (doc && typeof doc.popup === 'object' && doc.popup) ? doc.popup : null;
+    if (!p || !p.msg) return false;
+    const id = mpopId(p), at = mpopMs(p.at), ackAt = mpopMs(p.ackAt);
+    const local = mpopMs(mpopAckMap()[id]);
+    if (MPOP.cur && MPOP.cur.id === id) return true;                 /* 이미 떠 있음 */
+    if (local && !ackAt){ mpopPushAck(id, local); return false; }     /* 확인은 했는데 클라우드에 아직 → 다시 올린다 */
+    if (local || ackAt) return false;                                 /* 이 기기에서 확인했거나 이미 확인된 팝업 */
+    if (at && (Date.now() - at) > MPOP_STALE) return false;           /* 너무 오래된 팝업은 띄우지 않는다 */
+    mpopShow({ id, msg: String(p.msg).slice(0, 60), at });
+    return true;
+  }).catch(e => { MPOP.busy = false; MPOP.lastErr = String((e && e.message) || e); return false; });
+}
+$('#mpOk').addEventListener('click', mpopAck);
+$('#mpSnd').addEventListener('click', () => mpopSound());
+/* 팝업이 떠 있는 동안 소리가 막혀 있었으면, 화면을 한 번 만지는 순간 울린다 */
+document.addEventListener('pointerdown', () => {
+  if (!MPOP.cur) return;
+  const ac = MPOP.ac; if (ac && ac.state === 'running') return;
+  mpopRing(ok => { if (ok){ const b = $('#mpSnd'); if (b) b.classList.remove('on'); } });
+}, true);
+
 /* ══════════════ 12. 이벤트 연결 ══════════════ */
 function undoToday(){
   const today = dateKey();
@@ -7430,6 +7653,7 @@ function undoToday(){
   saveState();
   renderHome();
   if (isSettingsOpen()) renderHwList();
+  queueSync(120);   /* 가족 문서 simpleHw.days[오늘].padDone 도 false 로 맞춘다 */
   toast('오늘 학습 완료를 되돌렸어요 (받은 보상은 그대로)');
 }
 
@@ -7643,6 +7867,7 @@ $('#btnAgain').addEventListener('click', () => {
 document.addEventListener('keydown', e => {
   const t = e.target;
   if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+  if (!$('#momPop').hidden){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); mpopAck(); } return; }
   if (!$('#gateModal').hidden) { if (e.key === 'Escape') $('#gateModal').hidden = true; return; }
   if (!$('#settingsModal').hidden) { if (e.key === 'Escape') closeSettings(); return; }
   if (!$('#marathonModal').hidden) { if (e.key === 'Escape') $('#marathonModal').hidden = true; return; }
@@ -7689,11 +7914,19 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && S.
 window.addEventListener('focus', () => { if (S.code) queueSync(250); });
 window.addEventListener('online', () => { if (S.code) queueSync(250); });
 if (S.code) setTimeout(() => { syncCode(false); }, 600);
+/* 📢 엄마 한마디 팝업 확인 주기 — 가족 코드가 연결돼 있을 때만 */
+setTimeout(() => { if (S.code) mpopCheck(); }, 1400);
+setInterval(() => { if (S.code && !document.hidden) mpopCheck(); }, 8000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.code) mpopCheck(); });
+window.addEventListener('focus', () => { if (S.code) mpopCheck(); });
+window.addEventListener('online', () => { if (S.code) mpopCheck(); });
 
 /* 테스트·디버그용 내부 핸들 */
 window.PadStudy = {
   state: () => S,
   sync: () => syncCode(true),
+  momPopup: { check: () => mpopCheck(), show: (p) => mpopShow(p), hide: () => mpopHide(), ack: () => mpopAck(),
+              state: () => ({ cur: MPOP.cur, busy: MPOP.busy, sounds: MPOP.sounds, lastErr: MPOP.lastErr, ackMap: mpopAckMap(), on: !!MPOP.cur }) },
   quiz: () => {
     const q = curQ(); if (!q) return null;
     return { sub:q.__sub, idx:FLOW.idx, total:FLOW.total, type:q.type, ans:q.ans, opts:q.opts || null, answerIdx:q.answerIdx, q:q.q, hint:q.hint || '', grid:!!q.grid,

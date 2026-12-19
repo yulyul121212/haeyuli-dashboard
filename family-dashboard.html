@@ -13129,12 +13129,14 @@ body.pop1217-open{overflow:hidden}
 </style>
 <script id="popup1217js">
 /* =====================================================================
-   📢 엄마 긴급 팝업 (2026-12-17) — 패드/아이 화면
-   · 부모 페이지(parent.html)가 가족 문서(haeyuli-<코드>)에 남긴
-       popup: { id, msg, at, ackAt }
+   📢 엄마 긴급 팝업 (2026-12-17 · 2026-12-19 공용 스키마 보강) — 패드/아이 화면
+   · 부모 페이지(parent.html)와 참외(index.html)가 가족 문서(haeyuli-<코드>)에 남긴
+       popup: { id, msg, at, ackAt, by }
      를 8초마다 가볍게 확인한다 (화면이 켜져 있을 때만 · 저장은 하지 않는다)
+   · at · ackAt 은 ISO8601 문자열("2026-12-19T09:00:00+09:00")과 ms 숫자(Date.now()) 둘 다 읽는다
    · 이 기기에서 아직 확인하지 않은 새 팝업이면 화면 가득 팝업 + 띵동~ 알림음 3회
-   · 🙋 네, 알겠어요! 를 누르면 이 기기에 확인을 적어 두고 popup.ackAt 을 클라우드에 올린다
+   · 🙋 네, 알겠어요! 를 누르면 GET 으로 최신 문서를 다시 읽어 popup.ackAt 만 채워(다른 필드 보존)
+     merge-POST 한다 — parent.html 의 num(p.ackAt) 과 바로 맞도록 ms 숫자로 쓴다
      (올리지 못하면 다음 확인 때 다시 올린다 — 그래서 엄마 화면에 🙋 확인 표시가 뜬다)
    ===================================================================== */
 (function(){
@@ -13147,8 +13149,24 @@ var S = { busy:false, cur:null, ac:null, poll:0, sounds:0, lastErr:"" };
 
 function $(id){ return document.getElementById(id); }
 function num(v){ var n = Number(v); return isFinite(n) ? n : 0; }
+/* ISO8601 문자열 · ms 숫자 · 숫자 문자열 모두 ms 숫자로 — 호환용 */
+function toMs(v){
+  if (v == null || v === "") return 0;
+  if (typeof v === "number") return isFinite(v) ? v : 0;
+  if (typeof v === "object" && typeof v.getTime === "function"){ var g = v.getTime(); return isFinite(g) ? g : 0; }
+  var s = String(v).trim();
+  if (/^\d+$/.test(s)){ var n = Number(s); return isFinite(n) ? n : 0; }
+  var p = Date.parse(s);
+  return isFinite(p) ? p : 0;
+}
 function pad2(n){ return n < 10 ? "0" + n : "" + n; }
-function hhmm(at){ var d = new Date(num(at)); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+function hhmm(at){ var d = new Date(toMs(at)); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+/* 팝업 구분자 — id 가 없는 옛 문서도 at·msg 로 같은 팝업인지 알아본다 */
+function popIdOf(p){
+  if (!p || typeof p !== "object") return "";
+  if (p.id) return String(p.id);
+  return "p@" + toMs(p.at) + "@" + String(p.msg == null ? "" : p.msg).slice(0, 24);
+}
 function rd(k, fb){ try { var v = localStorage.getItem(k); return v === null ? fb : JSON.parse(v); } catch(e){ return fb; } }
 function wr(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
 
@@ -13166,6 +13184,8 @@ function famCode(){
     } catch(e){}
   }
   if (!c){ try { if (window.FAMSYNC && FAMSYNC.code) c = String(FAMSYNC.code() || ""); } catch(e){} }
+  /* 가족 코드가 대시보드(FAMSYNC)에 없으면 스터디 보드·패드 학습지가 쓰던 같은 가족 코드를 본다 */
+  if (!c){ try { var ps = rd("haeyuli.padstudy.v1", null); if (ps && typeof ps === "object" && ps.code) c = String(ps.code); } catch(e){} }
   return String(c || "").toUpperCase();
 }
 function nsOf(code){ return "haeyuli-" + String(code || "").toLowerCase(); }
@@ -13191,7 +13211,7 @@ function ackMap(){
 }
 function ackSave(id, at){
   var m = ackMap();
-  m[id] = num(at) || Date.now();
+  m[id] = toMs(at) || Date.now();
   var ks = Object.keys(m).sort();
   while (ks.length > 40) delete m[ks.shift()];
   wr(ACK_KEY, m);
@@ -13287,10 +13307,11 @@ function show(p){
   var el = ensure();
   var m = $("ppMsg"), tt = $("ppTime");
   if (m) m.textContent = String(p.msg || "");
-  if (tt) tt.textContent = "엄마가 " + hhmm(p.at) + "에 보냈어요";
+  var atM = toMs(p.at);
+  if (tt) tt.textContent = atM ? ("엄마가 " + hhmm(atM) + "에 보냈어요") : "엄마가 보냈어요";
   el.classList.add("on");
   try { document.body.classList.add("pop1217-open"); } catch(e){}
-  S.cur = { id:String(p.id || ""), msg:String(p.msg || ""), at:num(p.at) };
+  S.cur = { id:String(p.id || popIdOf(p)), msg:String(p.msg || ""), at:atM };
   sound(false);
 }
 function hide(){
@@ -13300,16 +13321,17 @@ function hide(){
   S.cur = null;
 }
 
-/* ---------- 확인 → 클라우드에 ackAt ---------- */
+/* ---------- 확인 → 클라우드에 ackAt (GET 최신 문서 → popup.ackAt 만 채워 merge-POST) ---------- */
 function pushAck(id, at){
   var code = famCode();
   if (!code) return Promise.resolve(false);
   return mbGet(code).then(function(doc){
     if (!doc || typeof doc !== "object") return false;
     var p = (doc.popup && typeof doc.popup === "object") ? doc.popup : null;
-    if (!p || String(p.id || "") !== String(id)) return false;   /* 그새 새 팝업으로 바뀌었으면 그대로 */
-    p.ackAt = Math.max(num(p.ackAt), num(at));
-    p.ackBy = "pad";
+    if (!p || popIdOf(p) !== String(id)) return false;   /* 그새 새 팝업으로 바뀌었으면 그대로 */
+    var cur = toMs(p.ackAt), ts = toMs(at) || Date.now();
+    if (cur && cur >= ts) return true;                    /* 이미 같은 시각 이상으로 확인됨 */
+    p.ackAt = ts;                                         /* parent.html num(p.ackAt) 호환 — ms 숫자 */
     doc.popup = p;
     doc.v = doc.v || 1;
     doc.code = doc.code || code;
@@ -13335,9 +13357,9 @@ function check(){
   return mbGet(code).then(function(doc){
     S.busy = false;
     var p = (doc && typeof doc.popup === "object" && doc.popup) ? doc.popup : null;
-    if (!p || !p.id || !p.msg) return false;
-    var id = String(p.id), at = num(p.at), ackAt = num(p.ackAt);
-    var local = num(ackMap()[id]);
+    if (!p || !p.msg) return false;
+    var id = popIdOf(p), at = toMs(p.at), ackAt = toMs(p.ackAt);
+    var local = toMs(ackMap()[id]);
     if (S.cur && S.cur.id === id) return true;                 /* 이미 떠 있음 */
     if (local && !ackAt){ pushAck(id, local); return false; }   /* 확인은 했는데 클라우드에 아직 → 다시 올린다 */
     if (local || ackAt) return false;                           /* 이 기기에서 확인했거나 이미 확인된 팝업 */
