@@ -2589,19 +2589,19 @@ const PAD_VIDEOS = {"science":[["QcRr-oR9nOw","🍠 만약 내 몸속 원자의 
 const WD_NAME = ['일', '월', '화', '수', '목', '금', '토'];
 const TOPICS = {
   korea: {
-    0: { label:'종합 복습' }, 1: { label:'맞춤법·받침' }, 2: { label:'원고지 띄어쓰기' },
+    0: { label:'이번 주 복습 · 낱말' }, 1: { label:'맞춤법·받침' }, 2: { label:'원고지 띄어쓰기' },
     3: { label:'반대말·짝꿍말' }, 4: { label:'낱말 뜻·어휘싹' }, 5: { label:'자음·모음 글자 조합' }, 6: { label:'종합 복습' }
   },
   math: {
-    0: { label:'혼합 복습' }, 1: { label:'덧셈' }, 2: { label:'뺄셈' }, 3: { label:'세 자릿수·네 자릿수' },
+    0: { label:'이번 주 복습 · 수 놀이' }, 1: { label:'덧셈' }, 2: { label:'뺄셈' }, 3: { label:'세 자릿수·네 자릿수' },
     4: { label:'시계 읽기' }, 5: { label:'수감각·우표놀이' }, 6: { label:'혼합 복습' }
   },
   english: {
-    0: { label:'영어 종합 복습', icon:'🧩' }, 1: { label:'파닉스 숏바울', icon:'🔤' }, 2: { label:'사이트워드', icon:'👀' },
+    0: { label:'이번 주 복습 · English', icon:'🧩' }, 1: { label:'파닉스 숏바울', icon:'🔤' }, 2: { label:'사이트워드', icon:'👀' },
     3: { label:'파닉스 숏바울', icon:'🔤' }, 4: { label:'그림 낱말·실사 영단어', icon:'🐾' }, 5: { label:'파닉스 숏바울', icon:'🔤' }, 6: { label:'워드 플레이·기초 수수께끼', icon:'🎲' }
   },
   quiz: {
-    0: { label:'통합 복습' }, 1: { label:'기초 한자' }, 2: { label:'과학' }, 3: { label:'학교생활·예절' },
+    0: { label:'이번 주 복습 · 통합' }, 1: { label:'기초 한자' }, 2: { label:'과학' }, 3: { label:'학교생활·예절' },
     4: { label:'역사·위인' }, 5: { label:'자연·동물' }, 6: { label:'통합 복습' }
   }
 };
@@ -2798,6 +2798,79 @@ function buildSatKoreaSet(){
   return shuffleRnd(out, rngFrom('korea|sat|order|' + r));
 }
 
+/* ---------- ☀️ 일요일 주간 복습(국어): 날짜(주)로 다섯 갈래를 골고루 섞어 매주 새 문제로 ---------- */
+const SUN_ANCHOR_ORD = ordinalOf('2026-12-20');
+function sunWeekRound(){
+  const day = ordinalOf(dateKey()) - SUN_ANCHOR_ORD;
+  return Math.max(1, Math.floor(day / 7) + 1);
+}
+const K_SUN_SPELL_SRC = [
+  ['엄마', '엄머', '엄마아'], ['아빠', '아바', '아빠아'], ['할머니', '할머리', '할머니이'], ['할아버지', '할아부지', '할아버지이'], ['선생님', '선셍님', '선생닙'],
+  ['냉장고', '내장고', '냉장꼬'], ['텔레비전', '텔레비젼', '텔레비전은'], ['자전거', '자젼거', '자전거어'], ['우산', '우샨', '우산우'], ['장갑', '장갚', '장갑우'],
+  ['양말', '얌말', '양말우'], ['가위', '가우이', '가위이'], ['크레파스', '크래파스', '크레파수'], ['물병', '물볍', '물병우'], ['의자', '의짜', '의자아']
+];
+const K_SUN_SPELL_Q = K_SUN_SPELL_SRC.map(it => CA('바르게 쓴 낱말은 무엇일까요?', it[0], [it[1], it[2]], '‘' + it[0] + '’를 소리 내어 읽고 정확히 써 보세요.'));
+const K_SUN_FINAL_SRC = [
+  ['귤', 'ㄹ'], ['굴', 'ㄹ'], ['부엌', 'ㅋ'], ['무릎', 'ㅍ'], ['새싹', 'ㄱ'], ['솥', 'ㅌ'], ['낫', 'ㅅ'], ['젓', 'ㅅ'],
+  ['꿩', 'ㅇ'], ['낯', 'ㅊ'], ['겉', 'ㅌ'], ['붓', 'ㅅ'], ['잣', 'ㅅ'], ['수박', 'ㄱ'], ['여섯', 'ㅅ']
+];
+const K_SUN_FINAL_Q = K_SUN_FINAL_SRC.map((it, i) => {
+  const word = it[0], fin = it[1];
+  const letters = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const base = letters.indexOf(fin);
+  const wrong = [];
+  for (let k = 1; k < 14 && wrong.length < 2; k++){
+    const c = letters[((base + k * 3) % 14 + 14) % 14];
+    if (c !== fin && wrong.indexOf(c) < 0) wrong.push(c);
+  }
+  return CA('‘' + word + '’에서 받침 글자는 무엇일까요?', fin, wrong, '‘' + word + '’의 맨 끝소리가 받침이에요. ‘' + word + '’을 길게 읽어 보세요.');
+});
+const K_SUN_SPACE_SRC = [
+  '할아버지가 정원에 꽃을 심으세요.', '나는 동생과 함께 그림을 그려요.', '엄마가 맛있는 과일을 썰어 주세요.', '차가 빨간불에 멈추었어요.', '우리 가족은 주말에 산책을 가요.',
+  '고양이가 창가에서 낮잠을 자요.', '친구에게 생일 축하 카드를 써요.', '아침에 일어나 이불을 정리해요.', '돼지가 진흙에서 뒹굴고 있어요.', '겨울 방학에는 눈사람을 만들 거예요.',
+  '형이 맛있는 김밥을 만들어 주었어요.', '도서관에서는 조용히 책을 읽어요.', '비둘기가 공원에서 모이를 쪼아요.', '나는 매일 저녁 책을 한 권 읽어요.', '아빠가 주말마다 자전거를 고쳐 주세요.'
+];
+const K_SUN_SPACE_Q = K_SUN_SPACE_SRC.map(sentence => {
+  const words = sentence.split(' ');
+  const joined = words.join('');
+  const merged = words[0] + words[1] + ' ' + words.slice(2).join(' ');
+  return ch('‘' + joined + '’를 바르게 띄어 쓴 것은 무엇일까요?', sentence, [sentence, joined, merged],
+    '‘' + words.join('’ ‘') + '’처럼 낱말마다 띄어 써요.');
+});
+const K_SUN_MEAN_Q = [
+  CA('‘약속’을 지키는 모습은 무엇일까요?', '시간을 꼭 지키고 한 일을 해내요', ['약속을 잊어버려요', '하고 싶지 않으면 안 해요'], '약속을 지키면 믿음이 쌓여요.'),
+  CA('‘칭찬’은 어떤 말일까요?', '친구가 잘한 것을 기뻐하며 해 주는 말', ['친구를 놀리는 말', '친구에게 화내는 말'], '칭찬은 듣는 사람을 기분 좋게 해요.'),
+  CA('‘배려’하는 마음은 어떤 마음일까요?', '친구의 마음을 먼저 생각하는 마음', ['내 것만 챙기는 마음', '친구를 이기려는 마음'], '배려는 다른 사람을 생각하는 마음이에요.'),
+  CA('‘소중하다’는 무슨 뜻일까요?', '아주 아껴서 중요하게 여겨요', ['아주 싫어하고 미워해요', '아무것도 아닌 것처럼 생각해요'], '소중하다 = 꼭 아끼고 지키고 싶은 것'),
+  CA('‘함께’와 뜻이 비슷한 말은 무엇일까요?', '같이', ['혼자', '따로'], '함께 = 같이'),
+  CA('‘조심’하는 것은 어떤 것일까요?', '다치지 않게 살펴보며 행동해요', ['마음대로 막 행동해요', '눈을 감고 걸어 다녀요'], '조심 = 살펴보며 안전하게!'),
+  CA('‘궁금하다’는 어떤 마음일까요?', '알고 싶은 마음', ['배가 부른 마음', '잠이 오는 마음'], '궁금하면 물어보고 찾아봐요.'),
+  CA('‘반갑다’는 언제 드는 느낌일까요?', '오랜만에 친구를 만났을 때', ['친구가 없을 때', '잠이 올 때'], '반갑다 = 기다리던 것을 만나 기쁜 느낌'),
+  CA('‘스스로’는 무슨 뜻일까요?', '다른 사람이 시키지 않아도 내가 직접 해요', ['엄마가 다 해 줘요', '친구가 대신 해 줘요'], '스스로 하면 더 뿌듯해요.'),
+  CA('‘차례’를 지키는 모습은 무엇일까요?', '순서를 기다려서 내 차례에 해요', ['새치기해서 먼저 해요', '순서와 상관없이 해요'], '차례를 지키면 모두 기분이 좋아요.'),
+  CA('‘정직’한 사람은 어떻게 행동할까요?', '사실을 거짓 없이 말해요', ['거짓말로 속여요', '남의 물건을 몰래 가져요'], '정직 = 바르고 참된 것'),
+  CA('‘고마워’는 언제 하는 말일까요?', '도와줘서 고마운 마음이 들 때', ['화가 나서 참을 수 없을 때', '심심해서 할 일이 없을 때'], '고마운 마음을 말로 전해요.'),
+  CA('‘노력’한다는 것은 무엇일까요?', '잘 안 돼도 포기하지 않고 해 보는 것', ['처음부터 포기하는 것', '남에게만 시키는 것'], '노력하면 조금씩 잘하게 돼요.'),
+  CA('‘용기’를 내는 모습은 무엇일까요?', '무서워도 해 보려고 한 걸음 나아가요', ['무서우면 숨기만 해요', '친구를 웃음거리로 만들어요'], '용기를 내면 한 뼘 더 자라요.'),
+  CA('‘이야기’와 뜻이 비슷한 말은 무엇일까요?', '얘기', ['소리', '그림'], '이야기 = 얘기')
+];
+const K_SUN_JAMO_SRC = [
+  ['라', '라면'], ['로', '로봇'], ['루', '루돌프'], ['배', '배추'], ['수', '수박'],
+  ['시', '시계'], ['오', '오리'], ['조', '조개'], ['주', '주사위'], ['전', '전화기'],
+  ['초', '초콜릿'], ['코', '코끼리'], ['피', '피자'], ['모', '모자'], ['부', '부엌']
+];
+const K_SUN_JAMO_Q = K_SUN_JAMO_SRC.map(jamoWordQFrom).filter(Boolean);
+function buildSunKoreaSet(){
+  const r = sunWeekRound();
+  const cats = [K_SUN_SPELL_Q, K_SUN_FINAL_Q, K_SUN_SPACE_Q, K_SUN_MEAN_Q, K_SUN_JAMO_Q];
+  const out = cats.map((p, i) => {
+    const q = cloneQ(shiftPool(p, r, 1, i * 2)[0]);
+    if (q.jamo) q.jamo = { parts:q.jamo.parts.slice(), tiles:q.jamo.tiles.slice(), slots:q.jamo.slots };
+    return q;
+  });
+  return shuffleRnd(out, rngFrom('korea|sun|order|' + r));
+}
+
 function buildKoreaSet(wd, round){
   const r = Math.max(1, round);
   if (wd === 1) return shiftPool(K_SPELL_Q, r, 3, 0).concat(shiftPool(K_FINAL_Q, r, 2, 0));
@@ -2806,11 +2879,84 @@ function buildKoreaSet(wd, round){
   if (wd === 4) return shiftPool(K_MEAN_Q, r, 5, 0);
   if (wd === 5) return shiftPool(K_JAMO_WORD_Q, friWeekRound(), 5, 0);
   if (wd === 6) return buildSatKoreaSet();
+  if (wd === 0) return buildSunKoreaSet();
   const pools = [K_FINAL_Q, K_WONGOJI_Q, K_OPP_Q, K_MEAN_Q, K_SENT_Q];
   return pools.map((p, i) => shiftPool(p, r, 1, i * 3)[0]);
 }
 
 /* ---------- 🌏 한자·통합 빌더 ---------- */
+/* ---------- ☀️ 일요일 주간 복습(한자·통합): 다섯 갈래를 주차마다 골고루 섞어 새 문제로 ---------- */
+const SUN_HANJA_Q = [
+  CA('한자 ‘女’는 무엇을 뜻할까요?', '여자', ['남자', '아이'], '女 = 여자 여', sat3d('hi_brave_girl')),
+  CA('한자 ‘男’은 무엇을 뜻할까요?', '남자', ['여자', '어른'], '男 = 사내 남'),
+  CA('한자 ‘父’는 무엇을 뜻할까요?', '아버지', ['어머니', '형'], '父 = 아버지 부'),
+  CA('한자 ‘母’는 무엇을 뜻할까요?', '어머니', ['아버지', '동생'], '母 = 어머니 모'),
+  CA('한자 ‘家’는 무엇을 뜻할까요?', '집', ['학교', '가게'], '家 = 집 가'),
+  CA('한자 ‘國’은 무엇을 뜻할까요?', '나라', ['집', '마을'], '國 = 나라 국'),
+  CA('한자 ‘草’는 무엇을 뜻할까요?', '풀', ['꽃', '나무'], '草 = 풀 초', sat3d('leaf')),
+  CA('한자 ‘江’은 무엇을 뜻할까요?', '강', ['바다', '산'], '江 = 강 강'),
+  CA('한자 ‘魚’는 무엇을 뜻할까요?', '물고기', ['새', '소'], '魚 = 물고기 어', sat3d('fish')),
+  CA('한자 ‘鳥’는 무엇을 뜻할까요?', '새', ['물고기', '나비'], '鳥 = 새 조', sat3d('bird')),
+  CA('한자 ‘馬’는 무엇을 뜻할까요?', '말', ['소', '개'], '馬 = 말 마', sat3d('horse')),
+  CA('한자 ‘王’은 무엇을 뜻할까요?', '임금님', ['선생님', '친구'], '王 = 임금 왕', sat3d('hi_king'))
+];
+const SUN_SCI_Q = [
+  CA('겨울에 유리창에 하얗게 생기는 꽃 모양은 무엇일까요?', '성에', ['이슬', '무지개'], '찬 유리창에 수증기가 얼어붙으면 성에가 생겨요.', sat3d('ice_cubes')),
+  CA('물이 얼음이 되면 부피는 어떻게 될까요?', '조금 늘어나요', ['조금 줄어들어요', '그대로예요'], '물은 얼면 부피가 조금 커져요.', sat3d('ice_cubes')),
+  CA('무지개는 어떤 색깔이 모두 몇 가지일까요?', '7가지', ['3가지', '5가지'], '무지개는 빨·주·노·초·파·남·보 일곱 가지 색이에요.', sat3d('rainbow')),
+  CA('소리가 날 때 물체는 어떻게 되고 있을까요?', '떨리고 있어요', ['가만히 있어요', '얼어붙어요'], '물체가 떨리면 소리가 나요.'),
+  CA('사람이 숨을 쉴 때 몸속으로 들이마시는 기체는 무엇일까요?', '산소', ['수소', '헬륨'], '우리는 공기 속 산소를 들이마시고 이산화탄소를 내뱉어요.'),
+  CA('우리 몸에서 뼈에 붙어 몸을 움직이게 하는 것은 무엇일까요?', '근육', ['피부', '머리카락'], '근육이 줄었다 늘었다 하며 뼈를 움직여요.', sat3d('muscle_arm')),
+  CA('자석에 붙지 않는 물건은 무엇일까요?', '나무 숟가락', ['쇠 못', '쇠 클립'], '자석은 쇠로 만든 것에만 붙어요.', sat3d('spoon')),
+  CA('봄에 알에서 깨어난 개구리는 무엇일까요?', '올챙이', ['번데기', '병아리'], '개구리의 알에서 올챙이가 깨어나요.', sat3d('tadpole')),
+  CA('거울에 내 얼굴이 보이는 까닭은 무엇일까요?', '빛이 거울에 튕겨 나와서', ['거울이 그림을 그려서', '거울 속에 사람이 살아서'], '빛이 거울에 부딪혀 튕겨 나오면서 얼굴이 보여요.'),
+  CA('그림자가 가장 짧아지는 때는 언제일까요?', '한낮에 해가 가장 높을 때', ['해가 막 떠오를 때', '해가 질 무렵'], '해가 높이 있을수록 그림자가 짧아져요.', sat3d('tree_shadow')),
+  CA('바람이 부는 것을 몸으로 느낄 수 있을까요?', '네, 얼굴에 시원하게 느껴져요', ['아니요, 전혀 느낄 수 없어요', '아니요, 눈으로만 볼 수 있어요'], '바람은 눈에 보이지 않지만 몸으로 느낄 수 있어요.', sat3d('wind'))
+];
+const SUN_SCHOOL_Q = [
+  CA('전화가 왔을 때 바르게 받는 말은 무엇일까요?', '여보세요?', ['누구세요!', '뭐야!'], '전화를 받으면 “여보세요?” 하고 다정하게 말해요.'),
+  CA('어른께 물건을 드릴 때는 어떻게 해야 할까요?', '두 손으로 공손하게 드려요', ['한 손으로 던져요', '등 뒤로 숨겨요'], '두 손으로 공손하게 드려요.'),
+  CA('버스에서 어르신이 타셨어요. 나는 어떻게 할까요?', '자리를 양보해요', ['모른 척해요', '큰 소리로 노래해요'], '어르신께 자리를 양보하면 마음이 따뜻해져요.'),
+  CA('친구가 나와 다른 생각을 말할 때 나는?', '“그렇게 생각할 수도 있구나” 하고 들어요', ['“틀렸어!” 하고 끊어요', '화를 내요'], '생각은 다를 수 있어요. 서로 들어 주면 좋아요.'),
+  CA('수업에 늦게 도착했어요. 나는?', '조용히 들어가 선생님께 늦은 이유를 말씀드려요', ['몰래 창문으로 들어가요', '오늘은 수업을 안 들어요'], '늦었으면 솔직하게 말씀드려요.'),
+  CA('친구가 전해 준 물건을 받을 때 바른 말은?', '“고마워!” 하고 두 손으로 받아요', ['“당연한 거지” 하고 받아요', '아무 말 없이 받아요'], '고마운 마음을 말하며 받아요.'),
+  CA('도서관에서 다른 친구가 읽고 있는 책이 궁금해요. 나는?', '다 읽으면 빌려도 되는지 물어봐요', ['그냥 가로채요', '책을 찢어요'], '빌리고 싶으면 먼저 물어봐요.'),
+  CA('학교 끝나고 집에 가기 전에 해야 할 일은?', '선생님께 인사하고 준비물을 챙겨요', ['가방을 두고 가요', '교실에 쓰레기를 버려요'], '인사하고 내 물건을 챙겨요.'),
+  CA('친구가 내 물건을 빌려 가고 싶어 해요. 나는?', '“다 쓴 다음에 빌려줄게” 하고 이야기해요', ['말없이 때려요', '창문 밖으로 던져요'], '차례를 정해서 빌려주면 사이가 좋아요.'),
+  CA('급식실에서 친구가 국을 쏟았어요. 나는?', '“괜찮아?” 하고 휴지를 가져다줘요', ['웃으며 놀려요', '모른 척 지나가요'], '친구가 힘들 때 도와주면 좋은 친구예요.')
+];
+const SUN_HIST_Q = [
+  CA('고조선을 세운 임금님은 누구일까요?', '단군왕검', ['이성계', '왕건'], '단군왕검이 고조선을 세웠어요.', sat3d('hi_king')),
+  CA('고려를 세운 사람은 누구일까요?', '왕건', ['이성계', '주몽'], '왕건이 고려를 세웠어요.', sat3d('hi_king')),
+  CA('고구려의 장군으로 중국 수나라의 큰 군대를 물리친 사람은 누구일까요?', '을지문덕', ['강감찬', '이순신'], '을지문덕은 살수에서 큰 승리를 거두었어요.', sat3d('hi_general')),
+  CA('해의 그림자로 시간을 알려 주는 세종 대왕 때 만든 시계는 무엇일까요?', '앙부일구', ['거북선', '첨성대'], '앙부일구는 해가 움직이는 것을 보고 시간을 알려 주는 시계예요.', sat3d('hj_clock')),
+  CA('포도와 풀벌레를 섬세하게 그린 조선의 화가는 누구일까요?', '신사임당', ['박수근', '피카소'], '신사임당은 자연을 그림으로 그린 화가예요.', sat3d('hi_artist')),
+  CA('옛날 장날에 사람들이 모여 물건을 사고팔던 곳은 어디일까요?', '시장', ['도서관', '병원'], '옛날에도 장이 서는 시장에서 물건을 사고팔았어요.', sat3d('hi_time')),
+  CA('설날에 어른께 새해 인사를 하면 받는 것은 무엇일까요?', '세뱃돈', ['떡국', '송편'], '설날에 세배를 하면 세뱃돈을 받아요.', sat3d('hi_time')),
+  CA('단오에 하는 놀이로 알맞은 것은 무엇일까요?', '그네 뛰기', ['눈싸움하기', '썰매 타기'], '단오에는 그네를 뛰고 창포물에 머리를 감았어요.'),
+  CA('한복을 입을 때 남자는 바지를, 여자는 무엇을 입을까요?', '치마', ['바지', '조끼'], '여자 한복은 저고리와 치마를 입어요.'),
+  CA('거북선을 만든 사람은 누구일까요?', '이순신 장군', ['세종 대왕', '김정호'], '거북선은 이순신 장군이 만든 배예요.', sat3d('hi_general'))
+];
+const SUN_NATURE_Q = [
+  CA('개미는 서로 만나면 더듬이로 무엇을 할까요?', '냄새를 맡고 인사해요', ['소리를 질러요', '잠을 자요'], '개미는 더듬이로 냄새를 맡아 친구를 알아봐요.', sat3d('insect_six')),
+  CA('나비의 애벌레는 무엇을 먹고 자랄까요?', '나뭇잎', ['고기', '꿀'], '애벌레는 나뭇잎을 갉아 먹으며 자라요.', sat3d('caterpillar')),
+  CA('꿀벌은 꿀을 어디에 모아 둘까요?', '벌집', ['개미집', '새 둥지'], '꿀벌은 벌집에 꿀을 모아요.', sat3d('beehive')),
+  CA('제비는 겨울에 어디로 갔다가 봄에 돌아올까요?', '따뜻한 남쪽 나라', ['북극', '동굴'], '제비는 추운 겨울을 따뜻한 남쪽에서 나요.', sat3d('bird')),
+  CA('오리는 무엇으로 헤엄칠까요?', '물갈퀴가 있는 발', ['날개', '부리'], '오리는 발가락 사이에 물갈퀴가 있어 헤엄을 잘 쳐요.', sat3d('duck')),
+  CA('고양이의 수염은 무슨 일을 할까요?', '어두운 곳에서 길을 찾아요', ['먹이를 저장해요', '날아다녀요'], '고양이는 수염으로 주변을 살펴요.', sat3d('cat')),
+  CA('강아지가 더울 때 혀를 내밀고 하는 일은 무엇일까요?', '헉헉 숨을 쉬며 몸을 식혀요', ['노래를 불러요', '잠을 자요'], '강아지는 혀를 내밀고 헉헉 숨을 쉬며 체온을 낮춰요.', sat3d('puppy')),
+  CA('황제펭귄은 알을 어떻게 품을까요?', '발등 위에 올려놓고 배로 덮어요', ['입에 물고 다녀요', '날개로 던져요'], '황제펭귄은 발등 위에 알을 올리고 따뜻하게 품어요.', sat3d('penguin')),
+  CA('낙엽이 쌓인 흙에서 무엇이 자랄까요?', '새싹과 버섯', ['자동차', '전화기'], '낙엽이 썩어 좋은 흙이 되면 새싹이 자라요.', sat3d('soil_sprout')),
+  CA('무당벌레가 많이 있으면 농부들이 좋아하는 까닭은 무엇일까요?', '진딧물을 잡아 먹어서', ['꽃을 모두 먹어서', '흙을 단단하게 해서'], '무당벌레는 해충인 진딧물을 먹어요.', sat3d('bee_flower')),
+  CA('단풍잎이 가을에 빨갛게 물드는 까닭은 무엇일까요?', '잎 속 초록색이 줄고 다른 색이 보여서', ['물이 얼어서', '나무가 아파서'], '가을에는 잎의 초록색이 줄어 노랑·빨강이 보여요.', sat3d('autumn_leaves'))
+];
+function buildSunQuizSet(){
+  const r = sunWeekRound();
+  const cats = [SUN_HANJA_Q, SUN_SCI_Q, SUN_SCHOOL_Q, SUN_HIST_Q, SUN_NATURE_Q];
+  const out = cats.map((p, i) => cloneQ(shiftPool(p, r, 1, i * 2)[0]));
+  return shuffleRnd(out, rngFrom('quiz|sun|order|' + r));
+}
+
 function buildQuizSet(wd, round){
   const r = Math.max(1, round);
   if (wd === 1) return buildHanjaDndSet(r);
@@ -2819,6 +2965,7 @@ function buildQuizSet(wd, round){
   if (wd === 4) return buildFiguresSet(r);
   if (wd === 5) return buildNatDndSet(r);
   if (wd === 6) return buildSatQuizSet();
+  if (wd === 0) return buildSunQuizSet();
   const pools = [HANJA_CHAR_Q, Q_SCI, Q_SAFE, Q_HIST, Q_NATURE];
   return pools.map((p, i) => shiftPool(p, r, 1, i * 3)[0]);
 }
@@ -2886,6 +3033,66 @@ function buildSatEnglishSet(round){
   const rd = shiftPool(E_SAT_RIDDLE_Q, r, 2, 0);
   return shuffleRnd(wp.concat(rd), rnd);
 }
+/* ---------- ☀️ 일요일 영어: 이번 주 영어 총정리 (그림 낱말 2 · 문장 1 · 반대말 1 · 수수께끼 1) ---------- */
+const E_SUN_WORD_Q = [
+  CA('Which word is this?', 'bear', ['horse', 'panda'], '곰 · bear', sat3d('bear'), 'Which word is this?'),
+  CA('Which word is this?', 'horse', ['cow', 'sheep'], '말 · horse', sat3d('horse'), 'Which word is this?'),
+  CA('Which word is this?', 'panda', ['bear', 'lion'], '판다 · panda', sat3d('panda'), 'Which word is this?'),
+  CA('Which word is this?', 'owl', ['bird', 'duck'], '부엉이 · owl', sat3d('owl'), 'Which word is this?'),
+  CA('Which word is this?', 'spoon', ['fork', 'cup'], '숟가락 · spoon', sat3d('spoon'), 'Which word is this?'),
+  CA('Which word is this?', 'key', ['book', 'map'], '열쇠 · key', sat3d('key_old'), 'Which word is this?'),
+  CA('Which word is this?', 'spider', ['ant', 'bee'], '거미 · spider', sat3d('spider_eight'), 'Which word is this?'),
+  CA('Which word is this?', 'butterfly', ['bird', 'bee'], '나비 · butterfly', sat3d('butterfly'), 'Which word is this?'),
+  CA('Which word is this?', 'chick', ['duck', 'hen'], '병아리 · chick', sat3d('chick'), 'Which word is this?'),
+  CA('Which word is this?', 'eagle', ['owl', 'duck'], '독수리 · eagle', sat3d('eagle'), 'Which word is this?'),
+  CA('Which word is this?', 'scissors', ['spoon', 'key'], '가위 · scissors', sat3d('scissors'), 'Which word is this?'),
+  CA('Which word is this?', 'paperclip', ['spoon', 'key'], '클립 · paperclip', sat3d('paperclip'), 'Which word is this?')
+];
+const E_SUN_SENT_Q = [
+  CA('We ___ with a ball.', 'play', ['sleep', 'drink'], '공으로 놀아요 · play with a ball'),
+  CA('A bird can ___.', 'fly', ['swim', 'walk'], '날다 · fly'),
+  CA('A fish can ___.', 'swim', ['fly', 'jump'], '헤엄치다 · swim'),
+  CA('I ___ my teeth every day.', 'brush', ['eat', 'open'], '양치하다 · brush my teeth'),
+  CA('Clap your ___.', 'hands', ['feet', 'nose'], '손뼉을 쳐요 · clap your hands'),
+  CA('The cat is ___ the box.', 'under', ['on', 'in'], '상자 아래에 · under'),
+  CA('I see three ___.', 'birds', ['bird', 'birdes'], '새 세 마리 · three birds'),
+  CA('We ___ to school every day.', 'go', ['eat', 'sleep'], '학교에 가요 · go to school'),
+  CA('It is ___ today. I need my umbrella.', 'rainy', ['sunny', 'snowy'], '비 오는 날 · rainy'),
+  CA('My mom ___ a cake.', 'makes', ['make', 'making'], '케이크를 만들어요 · makes')
+];
+const E_SUN_OPP_Q = [
+  CA('The opposite of **DIRTY** is ___.', 'clean', ['tidy', 'wet'], 'dirty(더러운) ↔ clean(깨끗한)'),
+  CA('The opposite of **LEFT** is ___.', 'right', ['front', 'up'], 'left(왼쪽) ↔ right(오른쪽)'),
+  CA('The opposite of **YOUNG** is ___.', 'old', ['new', 'small'], 'young(어린) ↔ old(나이 든)'),
+  CA('The opposite of **SOFT** is ___.', 'hard', ['weak', 'light'], 'soft(부드러운) ↔ hard(딱딱한)'),
+  CA('The opposite of **HEAVY** is ___.', 'light', ['small', 'long'], 'heavy(무거운) ↔ light(가벼운)'),
+  CA('The opposite of **PUSH** is ___.', 'pull', ['give', 'open'], 'push(밀다) ↔ pull(당기다)'),
+  CA('The opposite of **BACK** is ___.', 'front', ['side', 'down'], 'back(뒤) ↔ front(앞)'),
+  CA('The opposite of **FIRST** is ___.', 'last', ['one', 'next'], 'first(처음) ↔ last(마지막)'),
+  CA('The opposite of **SIT** is ___.', 'stand', ['run', 'jump'], 'sit(앉다) ↔ stand(서다)'),
+  CA('The opposite of **GIVE** is ___.', 'take', ['make', 'put'], 'give(주다) ↔ take(가져가다)')
+];
+const E_SUN_RIDDLE_Q = [
+  CA('I have orange fur with black stripes and I live in the jungle. What am I?', 'tiger', ['lion', 'bear'], '호랑이 · tiger'),
+  CA('I say "baa baa" and my wool is soft and warm. What am I?', 'sheep', ['goat', 'pig'], '양 · sheep'),
+  CA('I say "cluck cluck" and I lay eggs on the farm. What am I?', 'chicken', ['duck', 'cow'], '닭 · chicken'),
+  CA('I have no legs and I slide on the ground. I say "hiss". What am I?', 'snake', ['worm', 'frog'], '뱀 · snake'),
+  CA('I jump on two big feet and carry my baby in a pouch. Who am I?', 'kangaroo', ['rabbit', 'mouse'], '캥거루 · kangaroo'),
+  CA('I am small with a long thin tail. Cats like to chase me. What am I?', 'mouse', ['bear', 'horse'], '쥐 · mouse'),
+  CA('I am a colorful bird and I can copy what you say. What am I?', 'parrot', ['penguin', 'duck'], '앵무새 · parrot'),
+  CA('I have two wings and I fly high in the sky with people inside. What am I?', 'plane', ['train', 'boat'], '비행기 · plane'),
+  CA('I float on the water and carry people across the river. What am I?', 'boat', ['car', 'plane'], '배 · boat'),
+  CA('You hold me in your hand and write with me. I am made of wood. What am I?', 'pencil', ['book', 'ruler'], '연필 · pencil')
+];
+function buildSunEnglishSet(round){
+  const r = sunWeekRound();
+  const rnd = rngFrom('english|sun|d' + r + '|r' + Math.max(1, round));
+  const w = shiftPool(E_SUN_WORD_Q, r, 2, 0);
+  const s = shiftPool(E_SUN_SENT_Q, r, 1, 0);
+  const o = shiftPool(E_SUN_OPP_Q, r, 1, 0);
+  const rd = shiftPool(E_SUN_RIDDLE_Q, r, 1, 0);
+  return shuffleRnd(w.concat(s, o, rd), rnd);
+}
 function buildEnglishSet(wd, round, phStep){
   const r = Math.max(1, round);
   /* 월·수·금은 내장 파닉스 커리큘럼(숏바울 → 롱바울 → 이중자음 → 이중모음)을 진도(step) 순서대로
@@ -2895,6 +3102,7 @@ function buildEnglishSet(wd, round, phStep){
   if (wd === 2) return shiftPool(E_SIGHT, r, 5, 0);
   if (wd === 4) return shiftPool(E_PICTURE, r, 5, 0);
   if (wd === 6) return buildSatEnglishSet(round);
+  if (wd === 0) return buildSunEnglishSet(round);
   const pools = [E_SIGHT, E_PHONICS, E_SENTENCE, E_PICTURE, E_OPPOSITE];
   return pools.map((p, i) => shiftPool(p, r, 1, i * 3)[0]);
 }
@@ -3259,6 +3467,148 @@ function buildSatMathSet(round){
   const kinds = shuffleRnd(['add', 'sub', 'bignum', 'clock', 'sense'], rngFrom('math|sat|order|d' + wk + '|r' + r));
   return kinds.map(k => k === 'add' ? makeSatAddItem(rnd) : k === 'sub' ? makeSatSubItem(rnd) : k === 'bignum' ? makeSatBigNumItem(rnd) : k === 'clock' ? makeSatClockItem(rnd) : makeSatSenseItem(rnd));
 }
+/* ---------- ☀️ 일요일 주간 복습 전용 수학 (주차 시드, 덧셈·뺄셈·수감각은 수모형·우표놀이 호환 0~99) ---------- */
+function makeSunAddItem(rnd){
+  const kind = rint(rnd, 0, 4);
+  let q;
+  if (kind === 0){
+    const a = rint(rnd, 5, 9), b = rint(rnd, 4, 9);
+    q = nq('연필이 ' + a + '자루, 지우개가 ' + b + '개 있어요. 모두 몇 개일까요?', a + b,
+      '연필 ' + koNum(a) + '자루와 지우개 ' + koNum(b) + '개를 모으면 모두 몇 개일까요?', '수모형을 놓고 하나씩 세어 보세요!');
+  } else if (kind === 1){
+    const t = rint(rnd, 2, 5), o = rint(rnd, 1, 8), b = rint(rnd, 3, 9);
+    const a = t * 10 + o;
+    q = nq('사탕이 ' + a + '개 있어요. ' + b + '개를 더 받으면 모두 몇 개일까요?', a + b, koNum(a) + ' 더하기 ' + koNum(b) + '는 얼마일까요?', '10모형과 1모형을 놓고, 1모형이 10개가 되면 10모형으로 바꿔 보세요.');
+  } else if (kind === 2){
+    const a = rint(rnd, 11, 40), b = rint(rnd, 11, 40);
+    q = nq('첫 번째 수는 ' + a + ', 두 번째 수는 ' + b + '예요. 두 수를 더하면 얼마일까요?', a + b, koNum(a) + ' 더하기 ' + koNum(b) + '는 얼마일까요?', '10모형끼리, 1모형끼리 자리별로 더해 보세요.');
+  } else if (kind === 3){
+    const a = rint(rnd, 4, 9), b = rint(rnd, 3, 8), total = a + b;
+    q = nq('빈칸에 들어갈 수는 무엇일까요? ' + a + ' + ___ = ' + total, b, koNum(a) + ' 더하기 얼마면 ' + koNum(total) + '일까요?', '수모형을 놓고 모자란 만큼 세어 보세요!');
+  } else {
+    const t = rint(rnd, 1, 4), o = rint(rnd, 1, 9);
+    q = nq('구슬이 10개씩 ' + t + '봉지와 낱개 ' + o + '개가 있어요. 모두 몇 개일까요?', t * 10 + o, koNum(t * 10) + '에 ' + koNum(o) + '개를 더하면 몇 개일까요?', '10모형이 몇 개인지 세고, 낱개를 더해 보세요.');
+  }
+  q.helper = true; return q;
+}
+function makeSunSubItem(rnd){
+  const kind = rint(rnd, 0, 4);
+  let q;
+  if (kind === 0){
+    const a = rint(rnd, 8, 18), b = rint(rnd, 2, Math.min(9, a - 1));
+    q = nq('비둘기가 ' + a + '마리 있었어요. ' + b + '마리가 날아가면 몇 마리가 남을까요?', a - b,
+      koNum(a) + '마리에서 ' + koNum(b) + '마리가 날아가면 몇 마리가 남을까요?', '수모형을 놓고 빼 가며 세어 보세요!');
+  } else if (kind === 1){
+    const t = rint(rnd, 3, 8), o = rint(rnd, 2, 9);
+    const a = t * 10 + o, bt = rint(rnd, 1, t - 1), bo = rint(rnd, 1, o);
+    const b = bt * 10 + bo;
+    q = nq('쿠키가 ' + a + '개 있어요. ' + b + '개를 친구에게 주면 몇 개가 남을까요?', a - b, koNum(a) + ' 빼기 ' + koNum(b) + '는 얼마일까요?', '10모형끼리, 1모형끼리 자리별로 빼 보세요.');
+  } else if (kind === 2){
+    const a = rint(rnd, 14, 19), b = rint(rnd, 3, 6), c = rint(rnd, 1, Math.max(1, Math.min(4, a - b - 1)));
+    q = nq('풍선이 ' + a + '개 있어요. ' + b + '개가 터지고 ' + c + '개가 더 터지면 몇 개가 남을까요?', a - b - c, koNum(a) + ' 빼기 ' + koNum(b) + ' 빼기 ' + koNum(c) + '는 얼마일까요?', '앞에서부터 차례로 빼 보세요.');
+  } else if (kind === 3){
+    const a = rint(rnd, 9, 18), d = rint(rnd, 2, a - 2);
+    q = nq('빈칸에 들어갈 수는 무엇일까요? ' + a + ' - ___ = ' + d, a - d, koNum(a) + ' 빼기 얼마면 ' + koNum(d) + '일까요?', '수모형을 놓고 몇 개를 빼야 하는지 세어 보세요!');
+  } else {
+    const a = rint(rnd, 4, 9) * 10, b = rint(rnd, 2, 9);
+    q = nq('초콜릿이 ' + a + '개 있어요. ' + b + '개를 먹으면 몇 개가 남을까요?', a - b, koNum(a) + ' 빼기 ' + koNum(b) + '는 얼마일까요?', '10모형 하나를 1모형 열 개로 바꾸어 빼 보세요.');
+  }
+  q.helper = true; return q;
+}
+function makeSunClockItem(rnd){
+  const h = rint(rnd, 1, 12), half = rnd() < 0.5;
+  const ans = half ? h + '시 30분' : h + '시';
+  const nh = (h % 12) + 1;
+  const w1 = half ? nh + '시 30분' : h + '시 30분';
+  const w2 = half ? (((h + 4) % 12) + 1) + '시' : nh + '시';
+  const q = ch('시계를 보고 몇 시인지 맞혀 보세요.', ans, [ans, w1, w2],
+    half ? '긴바늘이 6을 가리키면 30분이에요.' : '짧은바늘이 가리키는 숫자를 읽어요.',
+    clockArt(h, half ? 30 : 0),
+    half ? '시계를 보고 몇 시 몇 분인지 맞혀 보세요.' : '시계를 보고 몇 시인지 맞혀 보세요.');
+  q.helper = false; return q;
+}
+function makeSunBigNumItem(rnd){
+  const v = rint(rnd, 0, 4);
+  let q;
+  if (v === 0){
+    let h = rint(rnd, 1, 9), t = rint(rnd, 0, 9), o = rint(rnd, 0, 9), guard = 0;
+    if (t === h) t = (t + 3) % 10;
+    while ((o === h || o === t) && guard < 10){ o = (o + 1) % 10; guard++; }
+    const n = h * 100 + t * 10 + o;
+    q = CA('‘' + n + '’에서 백의 자리 숫자는 무엇일까요?', String(h), [String(t), String(o)], '백의 자리는 왼쪽에서 첫 번째 숫자예요.');
+  } else if (v === 1){
+    const n = rnd() < 0.5 ? rint(rnd, 112, 989) : rint(rnd, 1003, 4900);
+    const ans = koBig(n);
+    const cand = [];
+    let g = 0;
+    while (cand.length < 2 && g < 80){
+      g++;
+      const ds = String(n).split('');
+      const i = ds.length - 1 - (g % Math.min(3, ds.length));
+      const j = i - 1;
+      if (j < 0){ break; }
+      const sw = ds[i]; ds[i] = ds[j]; ds[j] = sw;
+      const w = koBig(Number(ds.join('')));
+      if (w !== ans && cand.indexOf(w) < 0) cand.push(w);
+    }
+    let extra = n + 10;
+    while (cand.length < 2){ if (koBig(extra) !== ans && cand.indexOf(koBig(extra)) < 0) cand.push(koBig(extra)); extra += 10; }
+    q = CA('‘' + n + '’을 바르게 읽은 것은 무엇일까요?', ans, cand.slice(0, 2), '백, 십, 일 자리를 차례로 읽어 보세요.');
+  } else if (v === 2){
+    const n = rint(rnd, 115, 989);
+    const word = koBig(n);
+    const w1 = n + 10;
+    const swapped = Number(String(n).split('').reverse().join(''));
+    const w2 = (swapped !== n && swapped >= 100) ? swapped : n + 100;
+    const wrongs = [];
+    [String(w1), String(w2)].forEach(x => { if (Number(x) !== n && wrongs.indexOf(x) < 0) wrongs.push(x); });
+    if (wrongs.length < 2) wrongs.push(String(n + 9));
+    q = CA('‘' + word + '’을 숫자로 바르게 쓴 것은 무엇일까요?', String(n), wrongs.slice(0, 2), '백의 자리부터 차례로 숫자를 써 보세요.');
+  } else if (v === 3){
+    const base = rint(rnd, 1, 8) * 100;
+    q = nq('‘' + koBig(base) + '’보다 100 큰 수는 무엇일까요?', base + 100, koBig(base) + '에 100을 더하면 얼마일까요?', '백이 하나 더 늘어나요.');
+  } else {
+    let h = rint(rnd, 1, 9), t = rint(rnd, 1, 9), o = rint(rnd, 1, 9), guard = 0;
+    if (t === h) t = (t % 9) + 1;
+    while ((o === h || o === t) && guard < 10){ o = (o % 9) + 1; guard++; }
+    const n = h * 100 + t * 10 + o;
+    q = CA('‘' + koBig(n) + '’에서 십의 자리 숫자는 무엇일까요?', String(t), [String(h), String(o)], '십의 자리는 가운데 숫자예요.');
+  }
+  q.helper = false; return q;
+}
+function makeSunSenseItem(rnd){
+  const v = rint(rnd, 0, 4);
+  let q;
+  if (v === 0){
+    const t = rint(rnd, 2, 8), o = rint(rnd, 1, 9);
+    q = nq('10원 동전 ' + t + '개와 1원 동전 ' + o + '개가 있어요. 모두 몇 원일까요?', t * 10 + o,
+      '십 원 동전이 ' + koNum(t) + '개, 일 원 동전이 ' + koNum(o) + '개 있어요.', '10원부터 10, 20, 30 세고 1원을 더해요.');
+  } else if (v === 1){
+    const t = rint(rnd, 2, 8), o = rint(rnd, 1, 9);
+    q = nq('모형을 10개씩 ' + t + '묶음 놓고, 1개짜리를 ' + o + '개 더 놓았어요. 모두 몇 개일까요?', t * 10 + o,
+      koNum(t * 10) + '에 ' + koNum(o) + '를 더하면 몇일까요?', '10이 ' + t + '개면 ' + (t * 10) + '이에요. 1을 더해 보세요.');
+  } else if (v === 2){
+    const n = rint(rnd, 12, 58);
+    if (rnd() < 0.5) q = nq('‘' + n + '’에서 10을 더하면 얼마일까요?', n + 10, koNum(n) + '에서 열을 더하면 얼마일까요?', '10모형을 하나 더 놓으면 돼요.');
+    else q = nq('‘' + (n + 10) + '’에서 10을 빼면 얼마일까요?', n, koNum(n + 10) + '에서 열을 빼면 얼마일까요?', '10모형을 하나 빼면 돼요.');
+  } else if (v === 3){
+    const n = rint(rnd, 12, 89);
+    q = nq('‘' + n + '’에는 10이 모두 몇 개 있을까요?', Math.floor(n / 10),
+      koNum(n) + '에는 십이 몇 개 있을까요?', '10이 ' + Math.floor(n / 10) + '개면 ' + Math.floor(n / 10) * 10 + '이에요.');
+  } else {
+    const t = rint(rnd, 2, 8);
+    q = nq('1원 동전이 ' + (t * 10) + '개 있어요. 10원 동전으로 바꾸면 몇 개가 될까요?', t,
+      koNum(t * 10) + '개를 열 개씩 묶으면 십 원 동전 몇 개가 될까요?', '10개씩 세어 보세요.');
+  }
+  q.helper = true; return q;
+}
+function buildSunMathSet(round){
+  const wk = sunWeekRound();
+  const r = Math.max(1, round);
+  const rnd = rngFrom('math|sun|d' + wk + '|r' + r);
+  const kinds = shuffleRnd(['add', 'sub', 'bignum', 'clock', 'sense'], rngFrom('math|sun|order|d' + wk + '|r' + r));
+  return kinds.map(k => k === 'add' ? makeSunAddItem(rnd) : k === 'sub' ? makeSunSubItem(rnd) : k === 'bignum' ? makeSunBigNumItem(rnd) : k === 'clock' ? makeSunClockItem(rnd) : makeSunSenseItem(rnd));
+}
 function buildMathSet(wd, round){
   const r = Math.max(1, round);
   if (wd === 1){ const rnd = rngFrom('math|add|' + r); return fillUnique(() => makeAddItem(rnd), 5, rnd); }
@@ -3267,6 +3617,7 @@ function buildMathSet(wd, round){
   if (wd === 4){ const rnd = rngFrom('math|clock|' + r); return fillUnique(() => makeClockItem(rnd), 5, rnd, q => q.ans + '|' + q.art); }
   if (wd === 5){ const rnd = rngFrom('math|sense|d' + friWeekRound() + '|r' + r); return fillUnique(() => makeSenseItem(rnd, true), 5, rnd); }
   if (wd === 6) return buildSatMathSet(round);
+  if (wd === 0) return buildSunMathSet(round);
   const rnd = rngFrom('math|mix|' + wd + '|' + r);
   const kinds = shuffleRnd(['add', 'sub', 'bignum', 'clock', 'sense'], rnd);
   return kinds.map(k => k === 'add' ? makeAddItem(rnd) : k === 'sub' ? makeSubItem(rnd) : k === 'bignum' ? makeBigNumItem(rnd) : k === 'clock' ? makeClockItem(rnd) : makeSenseItem(rnd));
@@ -4932,6 +5283,10 @@ function buildFiguresSet(round){
 }
 /* 📖 독후 워크지 데이터: 빨간펜 추천책 주제별 확인 퀴즈 + 생각 질문 (없는 책은 시리즈 맞춤 기본 워크지) */
 const WB_TOPICS = [
+  { k:['박죽이'], emoji:'📖', qs:[
+      ['《박죽이가 잡혀갔어요!》의 제목에서 이야기의 주인공은 누구일까요?', ['박죽이','호랑이','토끼'], '박죽이', '제목에 나오는 ‘박죽이’가 이 책의 주인공이에요.'],
+      ['《박죽이가 잡혀갔어요!》는 어떤 전집에 들어 있는 책일까요?', ['빨간펜 솔루토이 국어','빨간펜 솔루토이 수학','빨간펜 호야·토야의 옛날이야기'], '빨간펜 솔루토이 국어', '솔루토이 국어는 재미있는 창작 동화로 국어를 배우는 책이에요.']
+    ], prompt:'박죽이에게 무슨 일이 일어났을까요? 가장 기억에 남는 장면과, 내가 박죽이라면 어떻게 했을지 써 보세요.' },
   { k:['우렁이'], emoji:'🐌', qs:[
       ['《우렁이 색시》에서 우렁이 속에서 나온 것은 무엇일까요?', ['예쁜 색시','호랑이','도깨비'], '예쁜 색시', '우렁이 속에서 예쁜 색시가 나와 청년을 도와주었어요.'],
       ['우렁이 색시가 청년을 위해 해 준 일은 무엇일까요?', ['맛있는 밥을 짓고 살림을 도와주었어요','농사를 망쳐 버렸어요','집을 불태웠어요'], '맛있는 밥을 짓고 살림을 도와주었어요', '청년이 일하는 동안 우렁이 색시가 맛있는 밥을 지었어요.']
@@ -5925,7 +6280,7 @@ function renderStudyCard(){
     if (s.id === 'english'){
       const ph = phonicsInfoFor(currentPhonicsStep());
       if (wd === 1 || wd === 3 || wd === 5) topicTxt = 'Day ' + round + ' · ' + ph.week + '주차 · ' + ph.weekLabel;
-      else if (wd === 6) topicTxt = 'Day ' + round + ' · ' + (t.icon || '') + ' ' + t.label;
+      else if (wd === 6 || wd === 0) topicTxt = 'Day ' + round + ' · ' + (t.icon || '') + ' ' + t.label;
       else topicTxt = 'Day ' + round + ' · ' + (t.icon || '') + ' ' + t.label + ' · 파닉스 ' + ph.week + '주차';
     }
     let tag = '5문제';
