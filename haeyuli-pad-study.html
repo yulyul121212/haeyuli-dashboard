@@ -2886,9 +2886,45 @@ function buildSunKoreaSet(){
   return shuffleRnd(out, rngFrom('korea|sun|order|' + r));
 }
 
+/* ---------- 🟥 월요일 맞춤법·받침: 날짜(주)로 새 풀을 매주 5문제씩 순환 (앵커 2026-12-21) ---------- */
+const MON_ANCHOR_ORD = ordinalOf('2026-12-21');
+function monWeekRound(){
+  const day = ordinalOf(dateKey()) - MON_ANCHOR_ORD;
+  return Math.max(1, Math.floor(day / 7) + 1);
+}
+const K_MON_SPELL_SRC = [
+  ['여우', '여오', '여우우'], ['다리미', '다리메', '다리미이'], ['이불', '입불', '이불우'], ['베개', '배게', '베개애'], ['냄비', '램비', '냄비이'],
+  ['접시', '점시', '접시이'], ['수건', '수거', '수건우'], ['거울', '고울', '거울우'], ['빗자루', '비자루', '빗자루우'], ['지갑', '지가', '지갑우'],
+  ['우체국', '우체꾹', '우체국우'], ['병원', '병어', '병원우'], ['운동장', '운똥장', '운동장우'], ['숙제', '숙재', '숙제애'], ['급식', '급씩', '급식우'],
+  ['화장실', '화장씰', '화장실우'], ['미끄럼틀', '미끄럼들', '미끄렁틀'], ['그네', '크네', '그네에'], ['분필', '분피', '분필우'], ['칠판', '칠빤', '칠판우']
+];
+const K_MON_SPELL_Q = K_MON_SPELL_SRC.map(it => CA('바르게 쓴 낱말은 무엇일까요?', it[0], [it[1], it[2]], '‘' + it[0] + '’를 소리 내어 읽고 정확히 써 보세요.'));
+const K_MON_FINAL_SRC = [
+  ['얼음', 'ㅁ'], ['사탕', 'ㅇ'], ['인형', 'ㅇ'], ['호박', 'ㄱ'], ['사랑', 'ㅇ'],
+  ['지붕', 'ㅇ'], ['주먹', 'ㄱ'], ['시험', 'ㅁ'], ['바닥', 'ㄱ'], ['소금', 'ㅁ'],
+  ['연못', 'ㅅ'], ['우물', 'ㅁ'], ['사진', 'ㄴ'], ['수첩', 'ㅂ'], ['볼펜', 'ㄴ'],
+  ['자석', 'ㄱ'], ['나팔', 'ㄹ'], ['그릇', 'ㅅ'], ['땅콩', 'ㅇ'], ['도시락', 'ㄱ']
+];
+const K_MON_FINAL_Q = K_MON_FINAL_SRC.map((it, i) => {
+  const word = it[0], fin = it[1];
+  const letters = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const base = letters.indexOf(fin);
+  const wrong = [];
+  for (let k = 1; k < 14 && wrong.length < 2; k++){
+    const c = letters[((base + k * 3) % 14 + 14) % 14];
+    if (c !== fin && wrong.indexOf(c) < 0) wrong.push(c);
+  }
+  return CA('‘' + word + '’에서 받침 글자는 무엇일까요?', fin, wrong, '‘' + word + '’의 맨 끝소리가 받침이에요. ‘' + word + '’을 길게 읽어 보세요.');
+});
+function buildMonKoreaSet(){
+  const r = monWeekRound();
+  const out = shiftPool(K_MON_SPELL_Q, r, 3, 0).concat(shiftPool(K_MON_FINAL_Q, r, 2, 0)).map(q => cloneQ(q));
+  return shuffleRnd(out, rngFrom('korea|mon|order|' + r));
+}
+
 function buildKoreaSet(wd, round){
   const r = Math.max(1, round);
-  if (wd === 1) return shiftPool(K_SPELL_Q, r, 3, 0).concat(shiftPool(K_FINAL_Q, r, 2, 0));
+  if (wd === 1) return buildMonKoreaSet();
   if (wd === 2) return shiftPool(K_WONGOJI_Q, r, 5, 0);
   if (wd === 3) return shiftPool(K_OPP_Q, r, 5, 0);
   if (wd === 4) return shiftPool(K_MEAN_Q, r, 5, 0);
@@ -2974,7 +3010,7 @@ function buildSunQuizSet(){
 
 function buildQuizSet(wd, round){
   const r = Math.max(1, round);
-  if (wd === 1) return buildHanjaDndSet(r);
+  if (wd === 1) return buildMonHanjaDndSet();
   if (wd === 2) return buildSciDndSet(r);
   if (wd === 3) return shiftPool(Q_SCHOOL, r, 5, 0).map(q => cloneQ(q));
   if (wd === 4) return buildFiguresSet(r);
@@ -3113,7 +3149,8 @@ function buildEnglishSet(wd, round, phStep){
   /* 월·수·금은 내장 파닉스 커리큘럼(숏바울 → 롱바울 → 이중자음 → 이중모음)을 진도(step) 순서대로
      (금요일은 복습 + 다음 주 맛보기 연결 세트) */
   if (wd === 5) return buildPhonicsBridgeSet(phStep || currentPhonicsStep());
-  if (wd === 1 || wd === 3) return buildPhonicsSet(phStep || currentPhonicsStep());
+  if (wd === 1) return buildMonPhonicsSet(phStep || currentPhonicsStep());
+  if (wd === 3) return buildPhonicsSet(phStep || currentPhonicsStep());
   if (wd === 2) return shiftPool(E_SIGHT, r, 5, 0);
   if (wd === 4) return shiftPool(E_PICTURE, r, 5, 0);
   if (wd === 6) return buildSatEnglishSet(round);
@@ -3624,9 +3661,42 @@ function buildSunMathSet(round){
   const kinds = shuffleRnd(['add', 'sub', 'bignum', 'clock', 'sense'], rngFrom('math|sun|order|d' + wk + '|r' + r));
   return kinds.map(k => k === 'add' ? makeSunAddItem(rnd) : k === 'sub' ? makeSunSubItem(rnd) : k === 'bignum' ? makeSunBigNumItem(rnd) : k === 'clock' ? makeSunClockItem(rnd) : makeSunSenseItem(rnd));
 }
+/* ---------- 🟥 월요일 덧셈: 날짜(주) 시드로 매주 새 숫자 조합 (받아올림 기초·문장제·빈칸, 0~99, helper 유지) ---------- */
+function makeMonAddItem(rnd){
+  const kind = rint(rnd, 0, 6);
+  let q;
+  if (kind === 0){
+    const a = rint(rnd, 2, 9), b = rint(rnd, 2, 9);
+    q = nq(a + ' + ' + b + ' = ?', a + b, koNum(a) + ' 더하기 ' + koNum(b) + '는 얼마일까요?', '수모형을 놓고 하나씩 세어 보세요!');
+  } else if (kind === 1){
+    const a = rint(rnd, 5, 9), b = rint(rnd, Math.max(2, 11 - a), 9);
+    q = nq(a + ' + ' + b + ' = ?', a + b, koNum(a) + ' 더하기 ' + koNum(b) + '는 얼마일까요?', '10을 넘으면 10모형 하나와 낱개로 나누어 생각해 보세요!');
+  } else if (kind === 2){
+    const t = rint(rnd, 1, 7), o = rint(rnd, 3, 9), b = rint(rnd, 3, 9);
+    const a = t * 10 + o;
+    q = nq('사탕이 ' + a + '개 있어요. ' + b + '개를 더 받으면 모두 몇 개일까요?', a + b, koNum(a) + ' 더하기 ' + koNum(b) + '는 얼마일까요?', '10모형과 1모형을 놓고, 1모형이 10개가 되면 10모형으로 바꿔 보세요.');
+  } else if (kind === 3){
+    let t1 = rint(rnd, 1, 5), t2 = rint(rnd, 1, 4);
+    if (t1 + t2 > 8) t2 = 8 - t1;
+    const o1 = rint(rnd, 1, 9), o2 = rint(rnd, 1, 9);
+    const a = t1 * 10 + o1, b = t2 * 10 + o2;
+    q = nq('모형이 ' + a + '개와 ' + b + '개가 있어요. 모두 몇 개일까요?', a + b, koNum(a) + ' 더하기 ' + koNum(b) + '는 얼마일까요?', '10모형끼리, 1모형끼리 자리별로 더해 보세요.');
+  } else if (kind === 4){
+    const a = rint(rnd, 2, 8), b = rint(rnd, 2, 8), c = rint(rnd, 1, 5);
+    q = nq(a + ' + ' + b + ' + ' + c + ' = ?', a + b + c, koNum(a) + ' 더하기 ' + koNum(b) + ' 더하기 ' + koNum(c) + '는 얼마일까요?', '앞에서부터 차례로 더해 보세요.');
+  } else if (kind === 5){
+    const a = rint(rnd, 11, 59), b = rint(rnd, 3, 9);
+    q = nq(a + ' + ___ = ' + (a + b), b, koNum(a) + ' 더하기 얼마면 ' + koNum(a + b) + '일까요?', '수모형을 놓고 모자란 만큼 세어 보세요!');
+  } else {
+    const t = rint(rnd, 2, 6), o = rint(rnd, 1, 8), b = rint(rnd, 4, 9);
+    const a = t * 10 + o;
+    q = nq('연필이 ' + a + '자루, 지우개가 ' + b + '개 있어요. 모두 몇 개일까요?', a + b, '연필 ' + koNum(a) + '자루와 지우개 ' + koNum(b) + '개를 모으면 모두 몇 개일까요?', '10모형과 1모형을 놓고 세어 보세요!');
+  }
+  q.helper = true; return q;
+}
 function buildMathSet(wd, round){
   const r = Math.max(1, round);
-  if (wd === 1){ const rnd = rngFrom('math|add|' + r); return fillUnique(() => makeAddItem(rnd), 5, rnd); }
+  if (wd === 1){ const rnd = rngFrom('math|add|mon|d' + monWeekRound() + '|r' + r); return fillUnique(() => makeMonAddItem(rnd), 5, rnd); }
   if (wd === 2){ const rnd = rngFrom('math|sub|' + r); return fillUnique(() => makeSubItem(rnd), 5, rnd); }
   if (wd === 3){ const rnd = rngFrom('math|bignum|' + r); return fillUnique(() => makeBigNumItem(rnd), 5, rnd); }
   if (wd === 4){ const rnd = rngFrom('math|clock|' + r); return fillUnique(() => makeClockItem(rnd), 5, rnd, q => q.ans + '|' + q.art); }
@@ -3681,7 +3751,7 @@ function linkChipHTML(key, wd){
 function bookThemePools(wd){
   const T = {
     0: ['솔루토이 국어', '솔루토이 세계사', '조물조물 사회놀이'],
-    1: ['솔루토이 국어', '호야·토야의 옛날이야기'],
+    1: ['호야·토야의 옛날이야기', '솔루토이 국어'],
     2: ['솔루토이 과학', '조물조물 자연놀이', '조물조물 탐구놀이'],
     3: ['꼬잉꼬잉 이솝극장과 철학동화', '호야·토야의 세계 옛이야기'],
     4: ['솔루토이 위인', '솔루토이 한국사', '역사 챌린지 어린이 조선왕조실록'],
@@ -3690,10 +3760,19 @@ function bookThemePools(wd){
   };
   return T[wd] || ['솔루토이 국어'];
 }
+/* 월요일은 최근 며칠 추천책과 겹치지 않게 건너뛰고 새 책을 고른다 (12-20 박죽이 · 12-19 우렁이 색시 · 12-18 물고기꼬리) */
+const MON_BOOK_SKIP = ['박죽이', '우렁이 색시', '물고기꼬리'];
 function bookForDay(dateStr, wd){
   /* 완료 체크한 책만 다음 권으로: 날짜와 상관없이 아직 '다 읽었어요' 체크하지 않은 첫 책을 이어서 추천 */
   const list = bookPoolForWd(wd);
   const read = (typeof S !== 'undefined' && S && S.read) ? S.read : {};
+  const skip = (wd === 1) ? MON_BOOK_SKIP : [];
+  for (let i = 0; i < list.length; i++){
+    const b = list[i];
+    if (read[b[0] + '|' + b[2]]) continue;
+    if (skip.some(k => b[3].indexOf(k) >= 0)) continue;
+    return b;
+  }
   for (let i = 0; i < list.length; i++){
     const b = list[i];
     if (!read[b[0] + '|' + b[2]]) return b;
@@ -4348,6 +4427,251 @@ function buildPhonicsSet(step){
   return out;
 }
 function phonicsWeekForStep(step){ const i = phonicsInfoFor(step); return i.week; }
+/* 🧩 월요일 파닉스: 진도(step)의 주차·세션은 그대로 따르면서, 그 세션의 새 문제 2개(월요일 전용) + 기존 풀 3개를 5문항으로 */
+const MON_PH_EXTRA = {
+  '1-0': [
+    CA('Which word rhymes with **pan**?', 'fan', ['bed', 'dog'], 'pan(프라이팬) · fan(부채) — -an 소리로 끝나요'),
+    CA('A ___ can fly in the sky.', 'bat', ['cup', 'box'], 'bat · 박쥐 — 하늘을 날아요')
+  ],
+  '1-1': [
+    CA('Which word rhymes with **pen**?', 'hen', ['cat', 'sun'], 'pen(펜) · hen(암탉) — -en 소리로 끝나요'),
+    CA('I get into my ___ at night.', 'bed', ['jet', 'hat'], '밤에 자는 침대는 bed')
+  ],
+  '1-2': [
+    CA('Which word has the **short a** sound?', 'cap', ['pen', 'ten'], 'cap · 야구 모자 (짧은 a)'),
+    CA('Which word has the **short e** sound?', 'ten', ['cat', 'hat'], 'ten · 열 (짧은 e)')
+  ],
+  '2-0': [
+    CA('Which word rhymes with **pin**?', 'win', ['dog', 'bed'], 'pin(핀) · win(이기다) — -in 소리로 끝나요'),
+    CA('The pig is very ___.', 'big', ['box', 'sun'], '돼지가 아주 커요 · big')
+  ],
+  '2-1': [
+    CA('Which word rhymes with **pot**?', 'dot', ['hat', 'cup'], 'pot(냄비) · dot(점) — -ot 소리로 끝나요'),
+    CA('I use a ___ to clean the floor.', 'mop', ['top', 'pot'], '바닥을 닦는 대걸레는 mop')
+  ],
+  '2-2': [
+    CA('Which word has the **short i** sound?', 'fish', ['pot', 'dog'], 'fish · 물고기 (짧은 i)'),
+    CA('Which word has the **short o** sound?', 'hop', ['pin', 'dig'], 'hop · 깡충 뛰다 (짧은 o)')
+  ],
+  '3-0': [
+    CA('Which word rhymes with **mug**?', 'hug', ['pin', 'cat'], 'mug(머그컵) · hug(안아 주기) — -ug 소리로 끝나요'),
+    CA('Which word ends with **-ug**?', 'mug', ['sun', 'cup'], 'mug · 머그컵 (-ug로 끝나요)')
+  ],
+  '3-1': [
+    CA('Which word has the **short a** sound?', 'jam', ['pen', 'bug'], 'jam · 잼 (짧은 a)'),
+    CA('Which word has the **short o** sound?', 'box', ['pig', 'hen'], 'box · 상자 (짧은 o)')
+  ],
+  '3-2': [
+    CA('Which word has the **short e** sound?', 'pet', ['cat', 'fin'], 'pet · 반려동물 (짧은 e)'),
+    CA('Which word has the **short u** sound?', 'bus', ['pot', 'hat'], 'bus · 버스 (짧은 u)')
+  ],
+  '4-0': [
+    CA('**can** + **e** = ___?', 'cane', ['cat', 'cap'], 'can(캔)에 e를 더하면 cane(지팡이)'),
+    CA('Which word has the **long a** sound?', 'lake', ['cat', 'bed'], 'lake · 호수 (긴 a)')
+  ],
+  '4-1': [
+    CA('**bit** + **e** = ___?', 'bite', ['bat', 'bed'], 'bit(한 입)에 e를 더하면 bite(물다)'),
+    CA('Which word has the **long i** sound?', 'kite', ['cat', 'cup'], 'kite · 연 (긴 i)')
+  ],
+  '4-2': [
+    CA('**hid** + **e** = ___?', 'hide', ['hat', 'hot'], 'hid(숨었다)에 e를 더하면 hide(숨다)'),
+    CA('Which word has the **long i** sound?', 'nine', ['cat', 'sun'], 'nine · 구 (긴 i)')
+  ],
+  '5-0': [
+    CA('Which word has the **long o** sound?', 'bone', ['bug', 'pan'], 'bone · 뼈 (긴 o)'),
+    CA('I write a ___ to my friend.', 'note', ['net', 'nut'], 'note · 짧은 글 (긴 o)')
+  ],
+  '5-1': [
+    CA('Which word has the **long u** sound?', 'tube', ['cat', 'bed'], 'tube · 관 (긴 u)'),
+    CA('Which word has the **long u** sound?', 'flute', ['bed', 'pig'], 'flute · 플루트 (긴 u)')
+  ],
+  '5-2': [
+    CA('Which word has the **long a** sound?', 'name', ['cat', 'pen'], 'name · 이름 (긴 a)'),
+    CA('Which word has the **long i** sound?', 'line', ['sun', 'cup'], 'line · 줄 (긴 i)')
+  ],
+  '6-0': [
+    CA('Which word starts with **sh**?', 'shop', ['chair', 'lunch'], 'shop · 가게'),
+    CA('Which word starts with **ch**?', 'chick', ['fish', 'ship'], 'chick · 병아리')
+  ],
+  '6-1': [
+    CA('Which word has the **th** sound?', 'bath', ['cat', 'dog'], 'bath · 목욕 (th 소리)'),
+    CA('Which word starts with **wh**?', 'white', ['three', 'bath'], 'white · 흰')
+  ],
+  '6-2': [
+    CA('Which word has the **sh** sound?', 'fish', ['chair', 'whale'], 'fish · 물고기 (sh 소리)'),
+    CA('Which word has the **th** sound?', 'mouth', ['ship', 'chick'], 'mouth · 입 (th 소리)')
+  ],
+  '7-0': [
+    CA('Which word starts with **bl**?', 'blanket', ['clock', 'clown'], 'blanket · 담요'),
+    CA('Which word starts with **cl**?', 'cloud', ['blue', 'block'], 'cloud · 구름')
+  ],
+  '7-1': [
+    CA('Which word starts with **st**?', 'stick', ['spoon', 'spin'], 'stick · 막대기'),
+    CA('Which word starts with **sp**?', 'sport', ['star', 'stop'], 'sport · 운동')
+  ],
+  '7-2': [
+    CA('Which word starts with **cl**?', 'clap', ['star', 'spoon'], 'clap · 박수 치다'),
+    CA('Which word starts with **sp**?', 'spider', ['block', 'stop'], 'spider · 거미')
+  ],
+  '8-0': [
+    CA('Which word has **ai**?', 'paint', ['tree', 'boat'], 'paint · 페인트 (ai)'),
+    CA('Which word has **ea**?', 'leaf', ['rain', 'play'], 'leaf · 잎 (ea)')
+  ],
+  '8-1': [
+    CA('Which word has **oa**?', 'coat', ['snow', 'window'], 'coat · 코트 (oa)'),
+    CA('Which word has **ow**?', 'grow', ['boat', 'goat'], 'grow · 자라다 (ow)')
+  ],
+  '8-2': [
+    CA('Which word has **ai**?', 'tail', ['bee', 'sea'], 'tail · 꼬리 (ai)'),
+    CA('Which word has **ee**?', 'feet', ['boat', 'play'], 'feet · 발 (ee)')
+  ]
+};
+const MON_SND_AVOID = {
+  'short a': ['cat', 'man', 'map'], 'short e': ['net', 'wet', 'hen'], 'short i': ['hit', 'kit'], 'short o': ['dog', 'log', 'pop'], 'short u': ['bug'],
+  'long a': ['cake', 'lake', 'gate'], 'long i': ['write', 'hike'], 'long o': ['phone', 'bone'], 'long u': ['cube']
+};
+const MON_PIC_AVOID = (function(){
+  const o = {};
+  PH_WEEKS.forEach(wk => wk.sessions.forEach(se => {
+    const fw = [];
+    (se.families || []).forEach(f => f[1].forEach(w => fw.push(w[0])));
+    fw.slice(0, 5).forEach(w => { o[w] = 1; });
+  }));
+  [E_SIGHT, E_PICTURE, E_SUN_WORD_Q].forEach(p => (p || []).forEach(q => { if (q && q.q === 'Which word is this?') o[q.ans] = 1; }));
+  return o;
+})();
+/* 이전 풀·금요일 복습 세트에 이미 나온 소리·끝소리·라임 문제 (다른 요일·다른 step 포함) */
+const MON_OLD_AVOID = (function(){
+  const o = {};
+  const add = (q, ans) => { o[q + '|' + ans] = 1; };
+  const snd = { 'short a':['cat','man','map'], 'short e':['net','wet','hen'], 'short i':['hit','kit'], 'short o':['dog','log','pop'], 'short u':['bug'], 'long a':['cake','lake','gate'], 'long i':['write','hike'], 'long o':['phone','bone'], 'long u':['cube'] };
+  Object.keys(snd).forEach(k => snd[k].forEach(w => add('Which word has the **' + k + '** sound?', w)));
+  [['-at','cat'],['-an','man'],['-en','ten'],['-et','jet'],['-ig','big'],['-in','win'],['-in','pin'],['-op','pop'],['-un','bun'],['-ake','make'],['-ame','same'],['-one','phone']].forEach(x => add('Which word ends with **' + x[0] + '**?', x[1]));
+  [['ai',['rain','tail']],['ay',['day','say']],['bl',['block','blanket']],['ch',['lunch']],['ea',['sea']],['ee',['tree']],['oa',['goat','boat','road']],['ow',['slow','snow']],['sh',['fish']],['sp',['sport','spider']],['st',['star']],['th',['bath','three','mouth']],['wh',['whale']]].forEach(x => x[1].forEach(w => add('Which word has **' + x[0] + '**?', w)));
+  [['bike','like'],['bone','cone'],['bug','mug'],['cake','lake'],['cap','map'],['cat','hat'],['dog','log'],['joke','poke'],['kite','bite']].forEach(x => add('Which word rhymes with **' + x[0] + '**?', x[1]));
+  return o;
+})();
+function monPhonicGenerated(info){
+  const s = info.session;
+  const fams = (s.families || []).filter(f => (f[1] || []).length);
+  const others = (s.others && s.others.length >= 8) ? s.others.slice() : ['cat', 'sun', 'pig', 'bed', 'cup', 'fish', 'top', 'box', 'hat', 'map'];
+  const wrongsFor = (ans, seed, avoidFirst) => {
+    const out = []; let k = 0;
+    while (out.length < 2 && k < 90){
+      k++;
+      const x = others[(hashStr(seed + '|w' + k) + k * 3) % others.length];
+      if (x === ans || out.indexOf(x) >= 0) continue;
+      if (avoidFirst && x.charAt(0).toLowerCase() === avoidFirst) continue;
+      out.push(x);
+    }
+    while (out.length < 2) out.push('box');
+    return out.slice(0, 2);
+  };
+  const famWords = [];
+  fams.forEach(f => f[1].forEach(w => famWords.push({ w:w[0], em:w[1], ko:w[2], fam:f[0] })));
+  const b4 = [], bs = [], br = [], bp = [], bl = [], bc = [];
+
+  // 유형① 넷째 단어로 끝소리/소리 문제 (기존 풀은 셋째 단어를 정답으로 씀)
+  fams.forEach(f => {
+    if (f[1].length < 4) return;
+    const ws = f[1], name = f[0], ansW = ws[3][0], isSuffix = name.charAt(0) === '-';
+    const qf = isSuffix ? ('Which word ends with **' + name + '**?') : ('Which word has **' + name + '**?');
+    b4.push(CA(qf, ansW, wrongsFor(ansW, 'mon4|' + name + ansW), ansW + ' · ' + ws[3][2] + (isSuffix ? '' : ' (' + name + ')')));
+  });
+  // 유형② 소리 문제: 기존 풀·다른 요일에서 이미 쓴 단어는 피해서
+  if (s.soundLabel){
+    const avoided = MON_SND_AVOID[s.soundLabel] || [];
+    const targets = famWords.filter(w => w.w.length > 2 && avoided.indexOf(w.w) < 0);
+    targets.slice(0, 5).forEach(t => {
+      bs.push(CA('Which word has the **' + s.soundLabel + '** sound?', t.w, wrongsFor(t.w, 'monsnd|' + t.w), t.w + ' · ' + t.ko + ' (' + s.soundHint + ')'));
+    });
+  } else {
+    fams.forEach(f => {
+      const name = f[0], ws = f[1];
+      if (name.charAt(0) !== '-' && ws.length >= 2){
+        [0, 1, 3].forEach(ix => {
+          if (!ws[ix]) return;
+          const ansW = ws[ix][0];
+          bs.push(CA('Which word has **' + name + '**?', ansW, wrongsFor(ansW, 'monfam|' + name + ansW), ansW + ' · ' + ws[ix][2] + ' (' + name + ')'));
+        });
+      } else if (name.charAt(0) === '-' && ws.length >= 2){
+        const v = name.charAt(1);
+        const isLong = name.length >= 3 && name.charAt(name.length - 1) === 'e';
+        const label = ({a:1,e:1,i:1,o:1,u:1})[v] ? ((isLong ? 'long ' : 'short ') + v) : '';
+        if (label){
+          const avoided = MON_SND_AVOID[label] || [];
+          ws.slice().reverse().forEach(w => {
+            if (avoided.indexOf(w[0]) >= 0) return;
+            bs.push(CA('Which word has the **' + label + '** sound?', w[0], wrongsFor(w[0], 'monv|' + name + w[0]), w[0] + ' · ' + w[2] + ' (' + label + ')'));
+          });
+        }
+      }
+    });
+  }
+  // 유형③ 같은 가족 다른 두 단어 라임 (기존 풀은 첫째→둘째 단어만 씀)
+  fams.filter(f => f[0].charAt(0) === '-' && f[1].length >= 3).forEach(f => {
+    const ws = f[1];
+    br.push(CA('Which word rhymes with **' + ws[0][0] + '**?', ws[2][0], wrongsFor(ws[2][0], 'monrhA|' + ws[0][0] + ws[2][0]), '‘' + ws[0][0] + '’와 ‘' + ws[2][0] + '’는 같은 소리로 끝나요 (' + f[0] + ') · ' + ws[0][2] + ' / ' + ws[2][2]));
+    br.push(CA('Which word rhymes with **' + ws[ws.length - 1][0] + '**?', ws[ws.length - 2][0], wrongsFor(ws[ws.length - 2][0], 'monrhB|' + ws[ws.length - 1][0] + ws[ws.length - 2][0]), '‘' + ws[ws.length - 1][0] + '’와 ‘' + ws[ws.length - 2][0] + '’는 같은 소리로 끝나요 (' + f[0] + ') · ' + ws[ws.length - 1][2] + ' / ' + ws[ws.length - 2][2]));
+  });
+  // 유형④ 그림 낱말: 기존 풀은 앞 5개 단어만 그림 문제를 내므로 6번째 이후 단어로, 이미 그림으로 나온 단어는 피해서
+  famWords.slice(5).forEach(p => {
+    if (bp.length >= 6 || MON_PIC_AVOID[p.w]) return;
+    bp.push(CA('Which word is this?', p.w, wrongsFor(p.w, 'monpic|' + p.w), p.ko + ' · ' + p.w, em(p.em), 'Which word is this?'));
+  });
+  // 유형⑤ 첫 글자 찾기 (starts with 한 글자) — 기존 풀에 없는 새 유형
+  famWords.slice().reverse().forEach(sw => {
+    if (bl.length >= 3) return;
+    const letter = sw.w.charAt(0).toLowerCase();
+    if (bl.some(x => x.q.indexOf('**' + letter + '**') >= 0)) return;
+    bl.push(CA('Which word starts with **' + letter + '**?', sw.w, wrongsFor(sw.w, 'monst|' + sw.w, letter), sw.w + ' · ' + sw.ko + ' — ' + letter + '로 시작해요'));
+  });
+  // 유형⑥ 글자 수 세기 — 가장 긴 낱말로 새 유형
+  famWords.slice().sort((a, b) => b.w.length - a.w.length).forEach(lw => {
+    if (bc.length >= 2 || lw.w.length < 4) return;
+    const n = lw.w.length, wrongs = [];
+    for (let i = 0; i < others.length && wrongs.length < 2; i++){
+      const x = others[i];
+      if (x.length !== n && wrongs.indexOf(x) < 0) wrongs.push(x);
+    }
+    if (wrongs.length >= 2) bc.push(CA('Which word has **' + n + '** letters?', lw.w, wrongs.slice(0, 2), lw.w + ' · ' + lw.ko + ' (' + n + '글자)'));
+  });
+  return [b4, bs, br, bp, bl, bc];
+}
+function buildMonPhonicsSet(step){
+  const info = phonicsInfoFor(step);
+  const key = info.week + '-' + info.sessionIdx;
+  const pool = phonicsSessionPool(info.week - 1, info.sessionIdx);
+  const banned = {};
+  pool.forEach(q => { banned[q.q + '|' + q.ans] = 1; });
+  const out = [], used = {}, usedAns = {};
+  const add = (q) => {
+    if (!q || out.length >= 5) return;
+    const k = q.q + '|' + q.ans;
+    if (used[k] || banned[k] || MON_OLD_AVOID[k] || usedAns[q.ans]) return;
+    used[k] = 1; usedAns[q.ans] = 1;
+    const c = cloneQ(q);
+    if (c.type === 'choice' && !c.say) c.say = String(c.q).replace(/\*\*/g, '');
+    out.push(c);
+  };
+  const buckets = [(MON_PH_EXTRA[key] || []).slice()].concat(monPhonicGenerated(info));
+  const ptrs = buckets.map(() => 0);
+  let progressed = true;
+  while (out.length < 5 && progressed){
+    progressed = false;
+    for (let bi = 0; bi < buckets.length && out.length < 5; bi++){
+      const b = buckets[bi];
+      while (ptrs[bi] < b.length){
+        const before = out.length;
+        add(b[ptrs[bi]++]);
+        if (out.length > before){ progressed = true; break; }
+      }
+    }
+  }
+  for (let i = 0; i < pool.length && out.length < 5; i++) add(pool[i]);
+  return shuffleRnd(out.slice(0, 5), rngFrom('english|mon|s' + info.step + '|c' + info.cycle + '|w' + monWeekRound()));
+}
+
 /* 🏮 월요일 기초 한자: 그림 일러스트 + 단어 빈칸에 한자 끌어 놓기(드래그·탭) */
 const HANJA_DND = [
   { w:'소화기', idx:1, ans:'火', choices:['火','水','木'], korean:'불 화', clue:'불을 끄는 소화기', illu:'extinguisher' },
@@ -4390,7 +4714,27 @@ const HANJA3D_IMG = {
   clock:{img:'hj_clock', bg:'linear-gradient(160deg,#f5f8ff,#dbe6ff)', bd:'#b4c6f5', label:'시계', alt:'시계 그림'},
   gate:{img:'hj_gate', bg:'linear-gradient(160deg,#fff8ef,#ffe5c7)', bd:'#f2c793', label:'대문', alt:'대문 그림'},
   middle:{img:'hj_middle', bg:'linear-gradient(160deg,#f8f5ff,#e2d9ff)', bd:'#c3b0ff', label:'가운데', alt:'가운데 그림'},
-  people:{img:'hj_people', bg:'linear-gradient(160deg,#f2fbf5,#d5f2df)', bd:'#aee0c0', label:'사람들', alt:'사람들 그림'}
+  people:{img:'hj_people', bg:'linear-gradient(160deg,#f2fbf5,#d5f2df)', bd:'#aee0c0', label:'사람들', alt:'사람들 그림'},
+  mon_umbrella:{img:'umbrella', bg:'linear-gradient(160deg,#eef7ff,#cfe8ff)', bd:'#a9d4ff', label:'우산', alt:'우산 그림'},
+  mon_balloon:{img:'balloon', bg:'linear-gradient(160deg,#fff4f8,#ffd8e8)', bd:'#ffb9d4', label:'풍선', alt:'풍선 그림'},
+  mon_flowerpot:{img:'flower_pot', bg:'linear-gradient(160deg,#f2fbf4,#d4f1dc)', bd:'#aee0be', label:'화분', alt:'화분 그림'},
+  mon_beach:{img:'beach', bg:'linear-gradient(160deg,#eaf7ff,#c9ebff)', bd:'#9fd8ff', label:'해변', alt:'바다 옆 해변 그림'},
+  mon_stone:{img:'stone_rock', bg:'linear-gradient(160deg,#f7f8fb,#e2e6ef)', bd:'#c4cbd9', label:'석탑', alt:'돌로 쌓은 석탑 그림'},
+  mon_earth:{img:'earth', bg:'linear-gradient(160deg,#eef8ff,#cfe7ff)', bd:'#a9d0ff', label:'지구', alt:'지구 그림'},
+  mon_animal:{img:'elephant', bg:'linear-gradient(160deg,#f6f9ff,#dde8ff)', bd:'#b9ccf5', label:'동물', alt:'동물 그림'},
+  mon_music:{img:'music_note', bg:'linear-gradient(160deg,#fff7fb,#ffe0f0)', bd:'#ffb8dc', label:'음악', alt:'음악 그림'},
+  mon_swan:{img:'bird', bg:'linear-gradient(160deg,#f4fbff,#d8f0ff)', bd:'#aedcff', label:'백조', alt:'하얀 백조 그림'},
+  mon_courage:{img:'hi_brave_girl', bg:'linear-gradient(160deg,#fff8ec,#ffe6bd)', bd:'#f5cf92', label:'용기', alt:'용기 내는 모습 그림'},
+  mon_classroom:{img:'hj_school', bg:'linear-gradient(160deg,#f1f9ff,#d3eaff)', bd:'#a9d4ff', label:'교실', alt:'교실 그림'},
+  mon_schoolgate:{img:'hj_gate', bg:'linear-gradient(160deg,#fff8ef,#ffe5c7)', bd:'#f2c793', label:'교문', alt:'학교 교문 그림'},
+  mon_student:{img:'hj_school', bg:'linear-gradient(160deg,#f1f9ff,#d3eaff)', bd:'#a9d4ff', label:'학생', alt:'학교에 간 학생 그림'},
+  mon_teacher:{img:'hj_school', bg:'linear-gradient(160deg,#f1f9ff,#d3eaff)', bd:'#a9d4ff', label:'선생님', alt:'가르치는 선생님 그림'},
+  mon_vacation:{img:'hj_school', bg:'linear-gradient(160deg,#f1f9ff,#d3eaff)', bd:'#a9d4ff', label:'방학', alt:'방학 그림'},
+  mon_first:{img:'trophy', bg:'linear-gradient(160deg,#fffbea,#ffecb0)', bd:'#f7d06a', label:'일등', alt:'일등 트로피 그림'},
+  mon_hundred:{img:'trophy', bg:'linear-gradient(160deg,#fffbea,#ffecb0)', bd:'#f7d06a', label:'백점', alt:'백점 트로피 그림'},
+  mon_thousand:{img:'coin', bg:'linear-gradient(160deg,#fffbea,#ffe6a8)', bd:'#f0c96a', label:'천 원', alt:'동전 그림'},
+  mon_tenthousand:{img:'gold_ingot', bg:'linear-gradient(160deg,#fff8e1,#ffe7a3)', bd:'#eac25e', label:'만 원', alt:'금괴 그림'},
+  mon_bus:{img:'bus', bg:'linear-gradient(160deg,#eff8ff,#d4e9ff)', bd:'#a9ccf5', label:'버스에서 내리기', alt:'버스 그림'}
 };
 const HANJA3D_CAL = {
   calFire:{img:'flame', label:'화', emoji:'🔥', bg:'linear-gradient(160deg,#fff4ef,#ffd9cd)', bd:'#ffb59f', alt:'화요일 달력'},
@@ -4573,6 +4917,34 @@ function hanjaDndQuestion(it){
 function buildHanjaDndSet(round){
   const r = Math.max(1, round);
   const picks = shiftPool(HANJA_DND, r, 5, 0);
+  return picks.map(it => hanjaDndQuestion(it));
+}
+/* 🏮 월요일 기초 한자(새 풀 20문항): 날짜(주)로 5문제씩 순환, 기존 그림 자산 재활용 */
+const HANJA_MON_DND = [
+  { w:'우산', idx:0, ans:'雨', choices:['雨','雲','雪'], korean:'비 우', clue:'비 올 때 머리 위로 쓰는 것', illu:'mon_umbrella' },
+  { w:'풍선', idx:0, ans:'風', choices:['風','雨','空'], korean:'바람 풍', clue:'바람을 넣어 띄우는 둥근 공', illu:'mon_balloon' },
+  { w:'화분', idx:0, ans:'花', choices:['花','果','葉'], korean:'꽃 화', clue:'꽃을 심어 창가에 두는 그릇', illu:'mon_flowerpot' },
+  { w:'해변', idx:0, ans:'海', choices:['海','江','泉'], korean:'바다 해', clue:'바다 옆의 모래사장', illu:'mon_beach' },
+  { w:'석탑', idx:0, ans:'石', choices:['石','土','山'], korean:'돌 석', clue:'돌로 층층이 쌓은 탑', illu:'mon_stone' },
+  { w:'지구', idx:0, ans:'地', choices:['地','天','水'], korean:'땅 지', clue:'우리가 사는 동그란 별', illu:'mon_earth' },
+  { w:'동물', idx:0, ans:'動', choices:['動','力','重'], korean:'움직일 동', clue:'움직이며 사는 생물', illu:'mon_animal' },
+  { w:'음악', idx:0, ans:'音', choices:['音','聲','歌'], korean:'소리 음', clue:'노래와 악기로 듣는 소리', illu:'mon_music' },
+  { w:'백조', idx:0, ans:'白', choices:['白','黑','靑'], korean:'흰 백', clue:'하얀 큰 물새', illu:'mon_swan' },
+  { w:'용기', idx:0, ans:'勇', choices:['勇','氣','心'], korean:'날랠 용', clue:'무서워도 해 보려는 씩씩한 마음', illu:'mon_courage' },
+  { w:'교실', idx:1, ans:'室', choices:['室','校','學'], korean:'집 실', clue:'친구들과 공부하는 방', illu:'mon_classroom' },
+  { w:'교문', idx:1, ans:'門', choices:['門','問','間'], korean:'문 문', clue:'학교로 드나드는 문', illu:'mon_schoolgate' },
+  { w:'학생', idx:1, ans:'生', choices:['生','先','年'], korean:'날 생', clue:'학교에서 공부하는 아이', illu:'mon_student' },
+  { w:'선생님', idx:0, ans:'先', choices:['先','生','學'], korean:'먼저 선', clue:'우리에게 가르쳐 주는 분', illu:'mon_teacher' },
+  { w:'방학', idx:0, ans:'放', choices:['放','學','校'], korean:'놓을 방', clue:'학교를 잠시 쉬는 때', illu:'mon_vacation' },
+  { w:'일등', idx:0, ans:'一', choices:['一','二','三'], korean:'한 일', clue:'맨 처음으로 잘한 사람', illu:'mon_first' },
+  { w:'백점', idx:0, ans:'百', choices:['百','千','萬'], korean:'일백 백', clue:'시험에서 다 맞으면 받는 점수', illu:'mon_hundred' },
+  { w:'천원', idx:0, ans:'千', choices:['千','百','萬'], korean:'일천 천', clue:'1000원', illu:'mon_thousand' },
+  { w:'만원', idx:0, ans:'萬', choices:['萬','千','百'], korean:'일만 만', clue:'10000원', illu:'mon_tenthousand' },
+  { w:'하차', idx:0, ans:'下', choices:['下','上','中'], korean:'아래 하', clue:'버스나 차에서 내리는 것', illu:'mon_bus' }
+];
+function buildMonHanjaDndSet(){
+  const r = monWeekRound();
+  const picks = shiftPool(HANJA_MON_DND, r, 5, 0);
   return picks.map(it => hanjaDndQuestion(it));
 }
 /* 🔬 화요일 과학: 《즐깨감 과학탐구》 1~4권 주제(흙·자갈·모래 / 화산 / 식물 / 물에 뜨기 / 자석 / 고체·액체·기체)
@@ -5298,6 +5670,10 @@ function buildFiguresSet(round){
 }
 /* 📖 독후 워크지 데이터: 빨간펜 추천책 주제별 확인 퀴즈 + 생각 질문 (없는 책은 시리즈 맞춤 기본 워크지) */
 const WB_TOPICS = [
+  { k:['방귀 며느리'], emoji:'💨', qs:[
+      ['《방귀 며느리》에서 며느리의 얼굴이 누렇게 변한 까닭은 무엇일까요?', ['방귀를 꾹 참아서','밤을 새워 일해서','감기에 걸려서'], '방귀를 꾹 참아서', '며느리는 시댁에서 방귀를 참느라 얼굴이 누렇게 변했어요.'],
+      ['《방귀 며느리》에서 며느리는 방귀를 뀌어 무엇을 따서 시아버지께 드렸을까요?', ['대추','사과','감'], '대추', '친정으로 가는 길에 며느리가 방귀로 대추를 따서 시아버지께 드렸어요.']
+    ], prompt:'《방귀 며느리》에서 가장 웃긴 장면은 무엇이었나요? 며느리에게 하고 싶은 말도 함께 써 보세요.' },
   { k:['박죽이'], emoji:'📖', qs:[
       ['《박죽이가 잡혀갔어요!》의 제목에서 이야기의 주인공은 누구일까요?', ['박죽이','호랑이','토끼'], '박죽이', '제목에 나오는 ‘박죽이’가 이 책의 주인공이에요.'],
       ['《박죽이가 잡혀갔어요!》는 어떤 전집에 들어 있는 책일까요?', ['빨간펜 솔루토이 국어','빨간펜 솔루토이 수학','빨간펜 호야·토야의 옛날이야기'], '빨간펜 솔루토이 국어', '솔루토이 국어는 재미있는 창작 동화로 국어를 배우는 책이에요.']
