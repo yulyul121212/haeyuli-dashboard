@@ -2612,7 +2612,7 @@ const TOPICS = {
     4: { label:'시계 읽기' }, 5: { label:'수감각·우표놀이' }, 6: { label:'혼합 복습' }
   },
   english: {
-    0: { label:'이번 주 복습 · English', icon:'🧩' }, 1: { label:'파닉스 숏바울', icon:'🔤' }, 2: { label:'사이트워드', icon:'👀' },
+    0: { label:'이번 주 복습 · English', icon:'🧩' }, 1: { label:'파닉스 숏바울', icon:'🔤' }, 2: { label:'사이트워드·기초 수수께끼', icon:'👀' },
     3: { label:'파닉스 숏바울', icon:'🔤' }, 4: { label:'그림 낱말·실사 영단어', icon:'🐾' }, 5: { label:'파닉스 숏바울', icon:'🔤' }, 6: { label:'워드 플레이·기초 수수께끼', icon:'🎲' }
   },
   quiz: {
@@ -2922,10 +2922,51 @@ function buildMonKoreaSet(){
   return shuffleRnd(out, rngFrom('korea|mon|order|' + r));
 }
 
+/* ---------- 🟧 화요일 원고지 띄어쓰기: 날짜(주)로 새 풀을 매주 5문제씩 순환 (앵커 2026-12-22) ---------- */
+const TUE_ANCHOR_ORD = ordinalOf('2026-12-22');
+function tueWeekRound(){
+  const day = ordinalOf(dateKey()) - TUE_ANCHOR_ORD;
+  return Math.max(1, Math.floor(day / 7) + 1);
+}
+const K_TUE_SPACE_SRC = [
+  '나는 오늘 도서관에서 재미있는 책을 빌렸어요.',
+  '동생이 아침에 따뜻한 우유를 마셔요.',
+  '아빠가 베란다에서 화분에 물을 줘요.',
+  '우리는 운동장에서 줄넘기를 했어요.',
+  '강아지가 마당에서 신나게 뛰어놀아요.',
+  '엄마가 부엌에서 달콤한 케이크를 구웠어요.',
+  '나는 오늘 있었던 일을 그림으로 그렸어요.',
+  '친구와 함께 종이비행기를 날려 보았어요.',
+  '할머니가 따뜻한 목도리를 짜 주셨어요.',
+  '숲속에서 귀여운 다람쥐가 도토리를 먹어요.',
+  '제비가 처마 끝에 집을 지었어요.',
+  '나는 아침 일찍 일어나 스트레칭을 해요.',
+  '동생은 크레파스로 예쁜 꽃을 그렸어요.',
+  '선생님이 우리에게 재미있는 옛이야기를 해 주셨어요.',
+  '우리 아기는 이제 걸음마를 시작했어요.',
+  '나는 여름 방학에 바다에 가고 싶어요.',
+  '할아버지는 아침마다 마당을 쓰세요.',
+  '개구리가 연못에서 개굴개굴 울어요.',
+  '엄마와 나는 시장에서 맛있는 딸기를 샀어요.',
+  '우리는 버스를 타고 동물원에 갔어요.'
+];
+const K_TUE_SPACE_Q = K_TUE_SPACE_SRC.map(sentence => {
+  const words = sentence.split(' ');
+  const joined = words.join('');
+  const merged = words[0] + words[1] + ' ' + words.slice(2).join(' ');
+  return Object.assign(ch('‘' + joined + '’를 바르게 띄어 쓴 것은 무엇일까요?', sentence, [sentence, joined, merged],
+    '‘' + words.join('’ ‘') + '’처럼 낱말마다 띄어 써요.'), { grid:true });
+});
+function buildTueKoreaSet(){
+  const r = tueWeekRound();
+  const out = shiftPool(K_TUE_SPACE_Q, r, 5, 0).map(q => cloneQ(q));
+  return shuffleRnd(out, rngFrom('korea|tue|order|' + r));
+}
+
 function buildKoreaSet(wd, round){
   const r = Math.max(1, round);
   if (wd === 1) return buildMonKoreaSet();
-  if (wd === 2) return shiftPool(K_WONGOJI_Q, r, 5, 0);
+  if (wd === 2) return buildTueKoreaSet();
   if (wd === 3) return shiftPool(K_OPP_Q, r, 5, 0);
   if (wd === 4) return shiftPool(K_MEAN_Q, r, 5, 0);
   if (wd === 5) return shiftPool(K_JAMO_WORD_Q, friWeekRound(), 5, 0);
@@ -3011,7 +3052,7 @@ function buildSunQuizSet(){
 function buildQuizSet(wd, round){
   const r = Math.max(1, round);
   if (wd === 1) return buildMonHanjaDndSet();
-  if (wd === 2) return buildSciDndSet(r);
+  if (wd === 2) return buildTueSciDndSet();
   if (wd === 3) return shiftPool(Q_SCHOOL, r, 5, 0).map(q => cloneQ(q));
   if (wd === 4) return buildFiguresSet(r);
   if (wd === 5) return buildNatDndSet(r);
@@ -3144,6 +3185,58 @@ function buildSunEnglishSet(round){
   const rd = shiftPool(E_SUN_RIDDLE_Q, r, 1, 0);
   return shuffleRnd(w.concat(s, o, rd), rnd);
 }
+/* ---------- 🟧 화요일 영어: 사이트워드 빈칸 + Lv.1 기초 수수께끼 (주차 회전, 문제·보기는 영어만·한글 뜻은 힌트에만) ---------- */
+const E_TUE_SIGHT_Q = [
+  CA('What is this book ___?', 'about', ['at', 'on'], '~에 대하여 · about'),
+  CA('I buy milk ___ bread.', 'and', ['but', 'or'], '그리고 · and'),
+  CA('We ___ good friends.', 'are', ['am', 'is'], '~이다 · are'),
+  CA('I want to ___ a fireman.', 'be', ['been', 'being'], '~이 되다 · be'),
+  CA('It has ___ raining all day.', 'been', ['be', 'being'], '~해 왔다 · been'),
+  CA('The girl is sad, ___ I am happy.', 'but', ['and', 'so'], '그러나 · but'),
+  CA('My bag is ___ the desk.', 'by', ['at', 'on'], '~옆에 · by'),
+  CA('I ___ dance.', 'can', ['am', 'are'], '~할 수 있다 · can'),
+  CA('Please ___ here, dog.', 'come', ['came', 'coming'], '오다 · come'),
+  CA('___ you help me?', 'Could', ['Should', 'Would'], '~해 줄 수 있나요? · Could'),
+  CA('It is a sunny ___.', 'day', ['way', 'time'], '날 · day'),
+  CA('He goes ___ the slide.', 'down', ['up', 'on'], '아래로 · down'),
+  CA('I ___ a teddy bear.', 'find', ['found', 'feel'], '찾다 · find'),
+  CA('She came ___.', 'first', ['one', 'once'], '첫째 · first'),
+  CA('This is ___ you.', 'for', ['to', 'of'], '~을 위해 · for'),
+  CA('He came ___ inside the lamp.', 'from', ['for', 'of'], '~로부터 · from'),
+  CA('Can I ___ a candy bar?', 'get', ['give', 'go'], '얻다 · get'),
+  CA('We ___ together.', 'go', ['so', 'no'], '가다 · go'),
+  CA('She ___ a doll.', 'has', ['have', 'had'], '가지고 있다 · has'),
+  CA('I ___ a toy car.', 'have', ['has', 'had'], '가지고 있다 · have'),
+  CA('She ___ a cat.', 'had', ['has', 'have'], '가지고 있었다 · had'),
+  CA('I give ___ a flower.', 'her', ['she', 'he'], '그녀에게 · her'),
+  CA('I sit next to ___.', 'him', ['he', 'his'], '그를 · him'),
+  CA('It is ___ water gun.', 'his', ['he', 'him'], '그의 · his')
+];
+const E_TUE_RIDDLE_Q = [
+  CA('I am red with black spots and I have little wings. Who am I?', 'ladybug', ['bee', 'ant'], '무당벌레 · ladybug'),
+  CA('I am green and look like a little tree. Rabbits love to eat me. What am I?', 'broccoli', ['carrot', 'mushroom'], '브로콜리 · broccoli'),
+  CA('I am green outside and red inside with black seeds. What am I?', 'watermelon', ['apple', 'strawberry'], '수박 · watermelon'),
+  CA('I am long and soft. You eat me with chopsticks in hot soup. What am I?', 'noodles', ['bread', 'rice'], '국수 · noodles'),
+  CA('I am white and light. I pop when you heat me. People eat me at the movies. What am I?', 'popcorn', ['candy', 'cheese'], '팝콘 · popcorn'),
+  CA('I am yellow and spiky outside. I wear a green crown. What am I?', 'pineapple', ['lemon', 'corn'], '파인애플 · pineapple'),
+  CA('I fly in the sky. Big blades spin on top of me. What am I?', 'helicopter', ['plane', 'kite'], '헬리콥터 · helicopter'),
+  CA('I am white with a red cross. I take sick people to the hospital. What am I?', 'ambulance', ['firetruck', 'bus'], '구급차 · ambulance'),
+  CA('I am very tall and made of rock. People climb me to see the view. What am I?', 'mountain', ['volcano', 'island'], '산 · mountain'),
+  CA('You wear us on your hands when it is cold. We have five fingers. What are we?', 'gloves', ['socks', 'boots'], '장갑 · gloves'),
+  CA('You wear us on your feet, inside your shoes. We come in pairs. What are we?', 'socks', ['gloves', 'boots'], '양말 · socks'),
+  CA('You move your legs very fast. You do this in a race. What do you do?', 'run', ['walk', 'swim'], '달리다 · run'),
+  CA('You move on your feet, but not fast. You do this to school every morning. What do you do?', 'walk', ['run', 'dance'], '걷다 · walk'),
+  CA('You move your arms and legs in the water. What do you do?', 'swim', ['dive', 'skate'], '수영하다 · swim'),
+  CA('You close your eyes and rest in bed at night. What do you do?', 'sleep', ['cry', 'think'], '자다 · sleep'),
+  CA('You put water or juice in your mouth and swallow it. What do you do?', 'drink', ['eat', 'wash'], '마시다 · drink')
+];
+function buildTueEnglishSet(round){
+  const r = tueWeekRound();
+  const rnd = rngFrom('english|tue|d' + r + '|r' + Math.max(1, round));
+  const w = shiftPool(E_TUE_SIGHT_Q, r, 3, 0);
+  const rd = shiftPool(E_TUE_RIDDLE_Q, r, 2, 0);
+  return shuffleRnd(w.concat(rd), rnd);
+}
 function buildEnglishSet(wd, round, phStep){
   const r = Math.max(1, round);
   /* 월·수·금은 내장 파닉스 커리큘럼(숏바울 → 롱바울 → 이중자음 → 이중모음)을 진도(step) 순서대로
@@ -3151,7 +3244,7 @@ function buildEnglishSet(wd, round, phStep){
   if (wd === 5) return buildPhonicsBridgeSet(phStep || currentPhonicsStep());
   if (wd === 1) return buildMonPhonicsSet(phStep || currentPhonicsStep());
   if (wd === 3) return buildPhonicsSet(phStep || currentPhonicsStep());
-  if (wd === 2) return shiftPool(E_SIGHT, r, 5, 0);
+  if (wd === 2) return buildTueEnglishSet(round);
   if (wd === 4) return shiftPool(E_PICTURE, r, 5, 0);
   if (wd === 6) return buildSatEnglishSet(round);
   if (wd === 0) return buildSunEnglishSet(round);
@@ -3694,10 +3787,47 @@ function makeMonAddItem(rnd){
   }
   q.helper = true; return q;
 }
+/* ---------- 🟧 화요일 뺄셈: 날짜(주) 시드로 매주 새 숫자 조합 (받아내림 기초·문장제·빈칸, 0~99, helper 유지) ---------- */
+function makeTueSubItem(rnd){
+  const kind = rint(rnd, 0, 6);
+  let q;
+  if (kind === 0){
+    const a = rint(rnd, 5, 10), b = rint(rnd, 1, a - 1);
+    q = nq(a + ' - ' + b + ' = ?', a - b, koNum(a) + ' 빼기 ' + koNum(b) + '는 얼마일까요?', '수모형을 놓고 하나씩 빼 보세요!');
+  } else if (kind === 1){
+    const a = rint(rnd, 11, 18), b = rint(rnd, a - 9, 9);
+    q = nq(a + ' - ' + b + ' = ?', a - b, koNum(a) + ' 빼기 ' + koNum(b) + '는 얼마일까요?', '10모형 하나를 1모형 열 개로 바꾸어 빼 보세요!');
+  } else if (kind === 2){
+    const t = rint(rnd, 2, 9), o = rint(rnd, 3, 9), b = rint(rnd, 1, o);
+    const a = t * 10 + o;
+    q = nq(a + ' - ' + b + ' = ?', a - b, koNum(a) + ' 빼기 ' + koNum(b) + '는 얼마일까요?', '10모형은 그대로 두고 1모형끼리 빼 보세요.');
+  } else if (kind === 3){
+    const t = rint(rnd, 3, 9), o = rint(rnd, 1, 9), bt = rint(rnd, 1, t - 1), bo = rint(rnd, 0, o);
+    const a = t * 10 + o, b = bt * 10 + bo;
+    q = nq(a + ' - ' + b + ' = ?', a - b, koNum(a) + ' 빼기 ' + koNum(b) + '는 얼마일까요?', '10모형끼리, 1모형끼리 자리별로 빼 보세요.');
+  } else if (kind === 4){
+    const a = rint(rnd, 11, 18), b = rint(rnd, 2, Math.min(9, a - 1));
+    if (rnd() < 0.5){
+      q = nq('사탕이 ' + a + '개 있어요. ' + b + '개를 친구에게 주면 몇 개가 남을까요?', a - b,
+        koNum(a) + '개에서 ' + koNum(b) + '개를 주면 몇 개가 남을까요?', '수모형을 놓고 빼 가며 세어 보세요!');
+    } else {
+      q = nq('풍선이 ' + a + '개 있어요. ' + b + '개가 터지면 몇 개가 남을까요?', a - b,
+        koNum(a) + '개에서 ' + koNum(b) + '개가 터지면 몇 개가 남을까요?', '수모형을 놓고 빼 가며 세어 보세요!');
+    }
+  } else if (kind === 5){
+    const a = rint(rnd, 8, 18), d = rint(rnd, 1, a - 1);
+    q = nq('‘' + a + ' - ___ = ' + d + '’ 빈칸에 알맞은 수는 무엇일까요?', a - d, koNum(a) + ' 빼기 얼마면 ' + koNum(d) + '일까요?', '수모형을 놓고 몇 개를 빼야 하는지 세어 보세요!');
+  } else {
+    const t = rint(rnd, 4, 9), o = rint(rnd, 1, 9), bt = rint(rnd, 1, t - 1);
+    const a = t * 10 + o, b = bt * 10;
+    q = nq(a + ' - ' + b + ' = ?', a - b, koNum(a) + ' 빼기 ' + koNum(b) + '는 얼마일까요?', '10모형을 몇 개 빼는지 세어 보세요.');
+  }
+  q.helper = true; return q;
+}
 function buildMathSet(wd, round){
   const r = Math.max(1, round);
   if (wd === 1){ const rnd = rngFrom('math|add|mon|d' + monWeekRound() + '|r' + r); return fillUnique(() => makeMonAddItem(rnd), 5, rnd); }
-  if (wd === 2){ const rnd = rngFrom('math|sub|' + r); return fillUnique(() => makeSubItem(rnd), 5, rnd); }
+  if (wd === 2){ const rnd = rngFrom('math|sub|tue|d' + tueWeekRound() + '|r' + r); return fillUnique(() => makeTueSubItem(rnd), 5, rnd); }
   if (wd === 3){ const rnd = rngFrom('math|bignum|' + r); return fillUnique(() => makeBigNumItem(rnd), 5, rnd); }
   if (wd === 4){ const rnd = rngFrom('math|clock|' + r); return fillUnique(() => makeClockItem(rnd), 5, rnd, q => q.ans + '|' + q.art); }
   if (wd === 5){ const rnd = rngFrom('math|sense|d' + friWeekRound() + '|r' + r); return fillUnique(() => makeSenseItem(rnd, true), 5, rnd); }
@@ -3762,11 +3892,14 @@ function bookThemePools(wd){
 }
 /* 월요일은 최근 며칠 추천책과 겹치지 않게 건너뛰고 새 책을 고른다 (12-20 박죽이 · 12-19 우렁이 색시 · 12-18 물고기꼬리) */
 const MON_BOOK_SKIP = ['박죽이', '우렁이 색시', '물고기꼬리'];
+/* 화요일은 최근 추천책·저녁 책 알림과 겹치지 않게 건너뛰고 과학·탐구 책을 고른다
+   (12-21 방귀 며느리 · 12-20 박죽이 · 12-19 우렁이 색시 · 12-18 물고기꼬리 · 12-10 하얀 겨울의 산과 들 · 12-15 무당벌레 반짝이 · 12-19 설탕 생쥐) */
+const TUE_BOOK_SKIP = ['하얀 겨울의 산과 들', '무당벌레 반짝이', '설탕 생쥐', '박죽이', '우렁이 색시', '물고기꼬리', '방귀 며느리'];
 function bookForDay(dateStr, wd){
   /* 완료 체크한 책만 다음 권으로: 날짜와 상관없이 아직 '다 읽었어요' 체크하지 않은 첫 책을 이어서 추천 */
   const list = bookPoolForWd(wd);
   const read = (typeof S !== 'undefined' && S && S.read) ? S.read : {};
-  const skip = (wd === 1) ? MON_BOOK_SKIP : [];
+  const skip = (wd === 1) ? MON_BOOK_SKIP : (wd === 2 ? TUE_BOOK_SKIP : []);
   for (let i = 0; i < list.length; i++){
     const b = list[i];
     if (read[b[0] + '|' + b[2]]) continue;
@@ -5388,6 +5521,215 @@ function s3dScene(key){
   });
 })();
 
+/* ═══════════ 🟧 화요일 과학 확장: 《즐깨감 과학탐구》1~4권 주제(동물·식물·우리 몸·물·자석·흙·화산·빛·우주)
+   새 주제 25개를 날짜(주)로 5문제씩 순환. 기존 assets/study3d 3D 자산 재활용 + 기존 _emojiScene 도우미. */
+Object.assign(SC3D_MAP, {
+  catScene:['cat','warm'], appleScene:['apple','warm'], paperScene:['paper_sheet','cool'], glassScene:['glass_cup','sky'],
+  umbrellaScene:['umbrella','sky'], rainbowScene:['rainbow','sky'], starScene:['star','purple']
+});
+['catScene','appleScene','paperScene','glassScene','umbrellaScene','rainbowScene','starScene'].forEach(k => {
+  SCI_SCENES[k] = function(){ return s3dScene(k); };
+});
+SCI_SCENES.tueCarrot = () => _emojiScene('🥕', '#fff4ec', '당근 그림');
+SCI_SCENES.tueLettuce = () => _emojiScene('🥬', '#f2fbf4', '상추 그림');
+SCI_SCENES.tueLotus = () => _emojiScene('🪷', '#fff4f8', '연꽃 그림');
+SCI_SCENES.tueCactus = () => _emojiScene('🌵', '#f0fbf4', '선인장 그림');
+SCI_SCENES.tuePine = () => _emojiScene('🌲', '#eef8ec', '소나무 그림');
+SCI_SCENES.tueSoap = () => _emojiScene('🧼', '#eef8ff', '비누 그림', '💦');
+SCI_SCENES.tueToothbrush = () => _emojiScene('🪥', '#f2f9ff', '칫솔 그림');
+SCI_SCENES.tueVeggie = () => _emojiScene('🥦', '#f2fbf4', '채소 그림');
+SCI_SCENES.tueBaby = () => _emojiScene('👶', '#fff4f8', '아기 그림');
+SCI_SCENES.tueChild = () => _emojiScene('🧒', '#eef8ff', '어린이 그림');
+SCI_SCENES.tueAdult = () => _emojiScene('🧑', '#fffbe8', '어른 그림');
+SCI_SCENES.tueTongue = () => _emojiScene('👅', '#fff1f4', '혀 그림');
+SCI_SCENES.tueHand = () => _emojiScene('✋', '#fff8ec', '손 그림');
+SCI_SCENES.tueFoot = () => _emojiScene('🦶', '#f6f9ff', '발 그림');
+SCI_SCENES.tueSalt = () => _emojiScene('🧂', '#f6f9ff', '소금 그림');
+SCI_SCENES.tueSugar = () => _emojiScene('🍬', '#fff4f8', '설탕 그림');
+SCI_SCENES.tueCup = () => _emojiScene('🥤', '#eef8ff', '컵 그림');
+SCI_SCENES.tueTap = () => _emojiScene('🚰', '#eaf7ff', '수도꼭지 그림');
+SCI_SCENES.tueShower = () => _emojiScene('🚿', '#eaf7ff', '샤워기 그림');
+SCI_SCENES.tueCompass = () => _emojiScene('🧭', '#fff8ec', '나침반 그림');
+SCI_SCENES.tueFridge = () => _emojiScene('🧲', '#eef8ff', '냉장고에 붙은 자석 그림', '❄️');
+SCI_SCENES.tueWorm = () => _emojiScene('🪱', '#f7f2ec', '지렁이 그림');
+SCI_SCENES.tueSnail = () => _emojiScene('🐌', '#f2fbf4', '달팽이 그림');
+SCI_SCENES.tuePotato = () => _emojiScene('🥔', '#fff4e6', '감자 그림');
+SCI_SCENES.tueSweetPotato = () => _emojiScene('🍠', '#fff1e8', '고구마 그림');
+SCI_SCENES.tueRocket = () => _emojiScene('🚀', '#eef4ff', '로켓 그림');
+SCI_SCENES.tueSuit = () => _emojiScene('👩‍🚀', '#f3f0ff', '우주복을 입은 우주비행사 그림');
+SCI_SCENES.tueTelescope = () => _emojiScene('🔭', '#eef4ff', '망원경 그림');
+SCI_SCENES.tueCrescent = () => _emojiScene('🌙', '#f3f0ff', '초승달 그림');
+SCI_SCENES.tueHalfMoon = () => _emojiScene('🌓', '#f3f0ff', '반달 그림');
+SCI_SCENES.tueFullMoon = () => _emojiScene('🌕', '#fffbe8', '보름달 그림');
+SCI_SCENES.tueDandelion = () => _emojiScene('🌼', '#fffbe8', '민들레 그림', '🌬️');
+SCI_SCENES.tueAcorn = () => _emojiScene('🌰', '#f7f2ec', '도토리 그림');
+SCI_SCENES.tueTurtle = () => _emojiScene('🐢', '#f2fbf4', '거북 그림');
+SCI_SCENES.tueHedgehog = () => _emojiScene('🦔', '#fff4ec', '고슴도치 그림');
+SCI_SCENES.tueBreath = () => _emojiScene('💨', '#eef8ff', '숨을 쉬는 그림');
+SCI_SCENES.tueSweat = () => _emojiScene('💧', '#eef8ff', '땀방울 그림');
+const SCI_TUE_DND = [
+  { key:'tue-animal-camouflage', title:'주변 색과 닮은 동물을 찾아 붙여 보세요', hint:'동물은 몸 색이 주변과 비슷하면 눈에 잘 띄지 않아요. 흰 토끼는 눈밭, 초록 애벌레는 잎, 낙타는 모래사막에서 잘 숨을 수 있어요.',
+    cells:[
+      { key:'snow', label:'흰 토끼', icon:'🐇', scene:'rabbitSnow', caption:'하얀 눈밭에 숨었어요' },
+      { key:'green', label:'초록 애벌레', icon:'🐛', scene:'caterpillar', caption:'초록 잎 위에 숨었어요' },
+      { key:'sand', label:'낙타', icon:'🐪', scene:'camel', caption:'모래와 비슷한 색이에요' }
+    ] },
+  { key:'tue-animal-tail', title:'동물의 꼬리가 하는 일을 찾아 붙여 보세요', hint:'고양이는 꼬리로 균형을 잡고, 다람쥐는 꼬리로 몸을 지탱하며, 말은 꼬리로 파리를 쫓아요.',
+    cells:[
+      { key:'cat', label:'고양이 꼬리', icon:'🐈', scene:'catScene', caption:'몸의 균형을 잡아요' },
+      { key:'squirrel', label:'다람쥐 꼬리', icon:'🐿️', scene:'squirrel', caption:'나무에서 떨어지지 않게 해요' },
+      { key:'horse', label:'말 꼬리', icon:'🐴', scene:'legHorse', caption:'파리를 쫓아요' }
+    ] },
+  { key:'tue-animal-helpers', title:'사람을 도와주는 동물을 찾아 붙여 보세요', hint:'소는 농사를 돕고 우유를 주고, 개는 집을 지키며, 말은 옛날부터 사람과 짐을 실어 날랐어요.',
+    cells:[
+      { key:'cow', label:'소', icon:'🐄', scene:'cowScene', caption:'밭을 갈고 우유를 줘요' },
+      { key:'dog', label:'개', icon:'🐕', scene:'puppy', caption:'집을 지켜 줘요' },
+      { key:'horse', label:'말', icon:'🐴', scene:'legHorse', caption:'짐을 실어 날라요' }
+    ] },
+  { key:'tue-plant-eat-parts', title:'식물에서 먹는 부분에 이름을 붙여 보세요', hint:'당근은 땅속의 뿌리, 상추는 잎, 사과는 꽃이 지고 난 뒤 열린 열매를 먹는 거예요.',
+    cells:[
+      { key:'root', label:'뿌리', icon:'🥕', scene:'tueCarrot', caption:'당근은 뿌리를 먹어요' },
+      { key:'leaf', label:'잎', icon:'🥬', scene:'tueLettuce', caption:'상추는 잎을 먹어요' },
+      { key:'fruit', label:'열매', icon:'🍎', scene:'appleScene', caption:'사과는 열매를 먹어요' }
+    ] },
+  { key:'tue-plant-habitats', title:'식물이 사는 곳을 찾아 붙여 보세요', hint:'연꽃은 물 위에서, 선인장은 물이 적은 사막에서, 소나무는 높은 산에서 잘 자라요.',
+    cells:[
+      { key:'pond', label:'연못', icon:'🪷', scene:'tueLotus', caption:'연꽃이 물 위에 피어요' },
+      { key:'desert', label:'사막', icon:'🌵', scene:'tueCactus', caption:'선인장이 모래 속에 살아요' },
+      { key:'mountain', label:'높은 산', icon:'🌲', scene:'tuePine', caption:'소나무가 바위틈에 자라요' }
+    ] },
+  { key:'tue-plant-leaves', title:'식물마다 다른 잎 모양을 찾아 붙여 보세요', hint:'은행잎은 부채 모양, 소나무 잎은 바늘 모양, 나팔꽃 같은 식물의 잎은 넓고 납작해요.',
+    cells:[
+      { key:'ginkgo', label:'은행잎', icon:'🍂', scene:'autumnScene', caption:'부채처럼 생겼어요' },
+      { key:'pine', label:'소나무 잎', icon:'🌲', scene:'tuePine', caption:'바늘처럼 가늘어요' },
+      { key:'wide', label:'넓은 잎', icon:'🍃', scene:'leaf', caption:'넓고 납작해요' }
+    ] },
+  { key:'tue-wood-uses', title:'나무로 만드는 물건을 찾아 붙여 보세요', hint:'종이와 책, 나무 블록은 모두 나무로 만들어요. 나무는 우리 생활 곳곳에 쓰여요.',
+    cells:[
+      { key:'paper', label:'종이', icon:'📄', scene:'paperScene', caption:'나무를 갈아서 만들어요' },
+      { key:'book', label:'책', icon:'📖', scene:'bookScene', caption:'종이로 만들어요' },
+      { key:'blocks', label:'나무 블록', icon:'🧱', scene:'blocks', caption:'나무를 깎아서 만들어요' }
+    ] },
+  { key:'tue-body-health', title:'건강하게 지내려면 무엇을 해야 할까요?', hint:'손을 비누로 씻고, 이를 하루 두 번 닦고, 채소와 고기를 골고루 먹으면 건강하게 지낼 수 있어요.',
+    cells:[
+      { key:'soap', label:'비누로 손 씻기', icon:'🧼', scene:'tueSoap', caption:'세균을 씻어 내요' },
+      { key:'toothbrush', label:'양치하기', icon:'🪥', scene:'tueToothbrush', caption:'이를 반짝반짝 닦아요' },
+      { key:'veggie', label:'골고루 먹기', icon:'🥦', scene:'tueVeggie', caption:'몸에 힘을 줘요' }
+    ] },
+  { key:'tue-body-grow', title:'우리 몸이 자라는 순서대로 붙여 보세요', hint:'아기로 태어나 어린이로 자라고, 어른이 되면 몸이 다 자란 거예요.',
+    cells:[
+      { key:'baby', label:'아기', icon:'👶', scene:'tueBaby', caption:'1번째 — 아주 작아요' },
+      { key:'child', label:'어린이', icon:'🧒', scene:'tueChild', caption:'2번째 — 이제 많이 자랐어요' },
+      { key:'adult', label:'어른', icon:'🧑', scene:'tueAdult', caption:'3번째 — 다 자랐어요' }
+    ] },
+  { key:'tue-body-touch', title:'혀·손·발로 무엇을 느낄까요?', hint:'혀는 맛을 느끼고, 손과 발은 만졌을 때의 느낌을 느껴요.',
+    cells:[
+      { key:'tongue', label:'혀', icon:'👅', scene:'tueTongue', caption:'단맛과 짠맛을 느껴요' },
+      { key:'hand', label:'손', icon:'✋', scene:'tueHand', caption:'차가운지 따뜻한지 느껴요' },
+      { key:'foot', label:'발', icon:'🦶', scene:'tueFoot', caption:'밟았을 때의 느낌을 알아요' }
+    ] },
+  { key:'tue-water-dissolve', title:'물에 넣으면 녹는 것과 녹지 않는 것을 붙여 보세요', hint:'소금과 설탕은 물에 녹지만, 모래는 물에 녹지 않아 가라앉아요.',
+    cells:[
+      { key:'salt', label:'소금', icon:'🧂', scene:'tueSalt', caption:'물에 사르르 녹아요' },
+      { key:'sugar', label:'설탕', icon:'🍬', scene:'tueSugar', caption:'물에 사르르 녹아요' },
+      { key:'sand', label:'모래', icon:'⏳', scene:'sandGrains', caption:'물에 녹지 않아요' }
+    ] },
+  { key:'tue-water-rainy', title:'비 오는 날 볼 수 있는 것을 붙여 보세요', hint:'비가 오면 우산을 쓰고, 비가 그친 뒤 해가 나면 하늘에 무지개가 떠요.',
+    cells:[
+      { key:'rain', label:'비', icon:'🌧️', scene:'rainScene', caption:'후두둑 내려요' },
+      { key:'umbrella', label:'우산', icon:'☂️', scene:'umbrellaScene', caption:'머리 위로 펼쳐요' },
+      { key:'rainbow', label:'무지개', icon:'🌈', scene:'rainbowScene', caption:'비가 그친 뒤 하늘에 떠요' }
+    ] },
+  { key:'tue-water-save', title:'물을 아껴 쓰는 방법을 찾아 붙여 보세요', hint:'컵에 물을 받아 양치하고, 수도꼭지를 잘 잠그고, 샤워 시간을 짧게 하면 물을 아낄 수 있어요.',
+    cells:[
+      { key:'cup', label:'컵에 물 받아 양치해요', icon:'🥤', scene:'tueCup', caption:'흐르는 물을 끄고 컵으로 해요' },
+      { key:'tap', label:'쓸 때만 수도꼭지를 틀어요', icon:'🚰', scene:'tueTap', caption:'안 쓸 때는 꼭 잠가요' },
+      { key:'shower', label:'샤워 시간을 짧게 해요', icon:'🚿', scene:'tueShower', caption:'물을 조금만 써요' }
+    ] },
+  { key:'tue-magnet-uses', title:'자석을 이용한 물건을 찾아 붙여 보세요', hint:'나침반은 자석 바늘로 북쪽을 알려 주고, 냉장고 자석은 쇠로 된 문에 착 붙어요.',
+    cells:[
+      { key:'compass', label:'나침반', icon:'🧭', scene:'tueCompass', caption:'자석 바늘이 북쪽을 가리켜요' },
+      { key:'fridge', label:'냉장고 자석', icon:'🧲', scene:'tueFridge', caption:'냉장고 문에 착 붙어요' }
+    ] },
+  { key:'tue-soil-creatures', title:'흙 속에 사는 동물을 찾아 붙여 보세요', hint:'지렁이는 흙을 부드럽게 하고, 개미와 달팽이는 흙 속이나 축축한 곳에 살아요.',
+    cells:[
+      { key:'worm', label:'지렁이', icon:'🪱', scene:'tueWorm', caption:'흙을 부드럽게 해 줘요' },
+      { key:'ant', label:'개미', icon:'🐜', scene:'headAnt', caption:'흙속에 집을 지어요' },
+      { key:'snail', label:'달팽이', icon:'🐌', scene:'tueSnail', caption:'축축한 흙을 좋아해요' }
+    ] },
+  { key:'tue-soil-roots', title:'흙속에서 자라는 채소를 찾아 붙여 보세요', hint:'감자, 고구마, 당근은 모두 땅속에서 자라는 뿌리 채소예요.',
+    cells:[
+      { key:'potato', label:'감자', icon:'🥔', scene:'tuePotato', caption:'흙속에서 동글동글' },
+      { key:'sweetpotato', label:'고구마', icon:'🍠', scene:'tueSweetPotato', caption:'흙속에서 길쭉길쭉' },
+      { key:'carrot', label:'당근', icon:'🥕', scene:'tueCarrot', caption:'흙속에서 주황색으로' }
+    ] },
+  { key:'tue-leaf-soil', title:'낙엽이 흙이 되는 모습을 순서대로 붙여 보세요', hint:'가을에 떨어진 낙엽은 오랜 시간 썩어서 영양 많은 흙이 되고, 그 흙에서 새싹이 자라요.',
+    cells:[
+      { key:'leaves', label:'낙엽', icon:'🍂', scene:'autumnScene', caption:'가을에 나뭇잎이 떨어져요' },
+      { key:'soil', label:'흙', icon:'🟤', scene:'soilMound', caption:'낙엽이 썩어 흙이 돼요' },
+      { key:'sprout', label:'새싹', icon:'🌱', scene:'soilPlant', caption:'좋은 흙에서 새싹이 나요' }
+    ] },
+  { key:'tue-light-pass', title:'빛이 지나갈 수 있는 것과 막는 것을 붙여 보세요', hint:'유리처럼 투명한 것은 빛이 잘 지나가고, 종이와 나무는 빛을 막아서 뒤가 보이지 않아요.',
+    cells:[
+      { key:'glass', label:'유리컵', icon:'🥛', scene:'glassScene', caption:'빛이 잘 지나가요' },
+      { key:'paper', label:'종이', icon:'📄', scene:'paperScene', caption:'빛을 막아요' },
+      { key:'wood', label:'나무', icon:'🪵', scene:'floatWood', caption:'빛을 막아요' }
+    ] },
+  { key:'tue-light-moon', title:'스스로 빛을 내는 것과 빛을 받아 빛나는 것을 붙여 보세요', hint:'해는 스스로 빛을 내지만, 달은 해빛을 받아 밤에 빛나 보여요.',
+    cells:[
+      { key:'sun', label:'스스로 빛을 내요', icon:'☀️', scene:'sunFace', caption:'낮을 환하게 비춰요' },
+      { key:'moon', label:'빛을 받아 빛나요', icon:'🌙', scene:'moonScene', caption:'밤에 은은하게 빛나요' }
+    ] },
+  { key:'tue-space-trip', title:'우주를 탐험할 때 필요한 것을 찾아 붙여 보세요', hint:'우주로 가려면 로켓이 필요하고, 몸을 지키는 우주복과 별을 보는 망원경도 필요해요.',
+    cells:[
+      { key:'rocket', label:'로켓', icon:'🚀', scene:'tueRocket', caption:'우주로 날아가요' },
+      { key:'suit', label:'우주복', icon:'👩‍🚀', scene:'tueSuit', caption:'몸을 안전하게 지켜 줘요' },
+      { key:'telescope', label:'망원경', icon:'🔭', scene:'tueTelescope', caption:'별과 달을 크게 보여 줘요' }
+    ] },
+  { key:'tue-moon-phases', title:'달의 모양을 순서대로 붙여 보세요', hint:'달은 초승달 → 반달 → 보름달 순서로 점점 동그랗게 변해요.',
+    cells:[
+      { key:'crescent', label:'초승달', icon:'🌙', scene:'tueCrescent', caption:'1번째 — 가느다란 달' },
+      { key:'half', label:'반달', icon:'🌓', scene:'tueHalfMoon', caption:'2번째 — 반쯤 보여요' },
+      { key:'full', label:'보름달', icon:'🌕', scene:'tueFullMoon', caption:'3번째 — 동그랗게 다 보여요' }
+    ] },
+  { key:'tue-soil-air', title:'흙 속에 들어 있는 것을 찾아 붙여 보세요', hint:'흙 속에는 공기와 물, 작은 돌이 함께 들어 있어 식물이 자랄 수 있어요.',
+    cells:[
+      { key:'air', label:'공기', icon:'💨', scene:'wind', caption:'흙 사이 빈 곳에 있어요' },
+      { key:'water', label:'물', icon:'💧', scene:'waterDrop', caption:'흙을 촉촉하게 해요' },
+      { key:'stone', label:'작은 돌', icon:'🪨', scene:'pebbles', caption:'흙 속에 섞여 있어요' }
+    ] },
+  { key:'tue-seed-travel', title:'씨앗이 여행하는 방법을 찾아 붙여 보세요', hint:'민들레 씨는 바람을 타고, 단풍나무 씨는 날개로 날고, 도토리는 다람쥐 같은 동물이 옮겨요.',
+    cells:[
+      { key:'dandelion', label:'바람을 타고 날아가요', icon:'🌼', scene:'tueDandelion', caption:'민들레 홀씨가 훨훨' },
+      { key:'maple', label:'날개로 빙글빙글 날아가요', icon:'🍁', scene:'autumnScene', caption:'단풍나무 씨가 빙글' },
+      { key:'acorn', label:'동물이 옮겨 줘요', icon:'🌰', scene:'tueAcorn', caption:'다람쥐가 묻어 둬요' }
+    ] },
+  { key:'tue-animal-defense', title:'위험할 때 몸을 지키는 동물을 찾아 붙여 보세요', hint:'거북과 달팽이는 껍질 속에 숨고, 고슴도치는 등에 돋은 가시로 몸을 지켜요.',
+    cells:[
+      { key:'turtle', label:'거북', icon:'🐢', scene:'tueTurtle', caption:'단단한 껍질 속에 숨어요' },
+      { key:'snail', label:'달팽이', icon:'🐌', scene:'tueSnail', caption:'껍질 속으로 들어가요' },
+      { key:'hedgehog', label:'고슴도치', icon:'🦔', scene:'tueHedgehog', caption:'등의 가시를 세워요' }
+    ] },
+  { key:'tue-body-exercise', title:'운동을 하면 우리 몸에 생기는 일을 찾아 붙여 보세요', hint:'운동을 하면 심장이 빨리 뛰고, 숨이 가빠지고, 땀이 나요.',
+    cells:[
+      { key:'heart', label:'심장이 빨리 뛰어요', icon:'❤️', scene:'heartScene', caption:'쿵쿵쿵 빨라져요' },
+      { key:'breath', label:'숨이 가빠져요', icon:'💨', scene:'tueBreath', caption:'헉헉 숨을 쉬어요' },
+      { key:'sweat', label:'땀이 나요', icon:'💧', scene:'tueSweat', caption:'이마에 송글송글' }
+    ] }
+];
+/* 화요일 주제에서 쓰는 장면 키가 SCI_SCENES에도 있도록 보강 (금요일 NAT_SCENES·SC3D_MAP 전용 키 포함) */
+(function(){
+  const used = {};
+  SCI_TUE_DND.forEach(it => it.cells.forEach(c => { used[c.scene] = 1; }));
+  Object.keys(used).forEach(k => {
+    if (!SCI_SCENES[k] && SC3D_MAP[k]) SCI_SCENES[k] = function(){ return s3dScene(k); };
+  });
+})();
+function buildTueSciDndSet(){
+  const r = tueWeekRound();
+  return shiftPool(SCI_TUE_DND, r, 5, 0).map((it, i) => buildSciDndQuestion(it, r, i));
+}
+
 const NAT_DND = [
   { key:'plant-parts', title:'식물의 각 부분에 이름을 붙여 보세요', hint:'땅속에서 물을 빨아들이는 뿌리, 식물을 곧게 세우는 줄기, 햇빛을 받는 잎, 예쁘게 핀 꽃이 있어요.',
     cells:[ { key:'root', label:'뿌리', icon:'🌱', scene:'root', caption:'땅속에서 물을 빨아요' }, { key:'stem', label:'줄기', icon:'🌿', scene:'stem', caption:'식물을 곧게 세워요' }, { key:'leaf', label:'잎', icon:'🍃', scene:'leaf', caption:'햇빛을 받아요' }, { key:'flower', label:'꽃', icon:'🌸', scene:'springF', caption:'예쁘게 피었어요' } ] },
@@ -5670,6 +6012,10 @@ function buildFiguresSet(round){
 }
 /* 📖 독후 워크지 데이터: 빨간펜 추천책 주제별 확인 퀴즈 + 생각 질문 (없는 책은 시리즈 맞춤 기본 워크지) */
 const WB_TOPICS = [
+  { k:['파릇파릇','봄의 산과 들'], emoji:'🌸', qs:[
+      ['《파릇파릇 봄의 산과 들》은 어느 계절의 산과 들을 담은 책일까요?', ['봄','여름','겨울'], '봄', '제목에 ‘봄’이 들어 있어요. 봄의 산과 들을 담은 책이에요.'],
+      ['봄이 되면 산과 들에서 볼 수 있는 모습은 무엇일까요?', ['꽃이 피고 새싹이 돋아나요','나뭇잎이 모두 떨어져요','눈이 소복소복 쌓여요'], '꽃이 피고 새싹이 돋아나요', '봄에는 따뜻해져서 새싹이 돋고 예쁜 꽃이 피어요.']
+    ], prompt:'《파릇파릇 봄의 산과 들》에서 본 꽃이나 동물 중 가장 기억에 남는 것을 쓰고, 봄이 되어 좋은 점도 함께 써 보세요.' },
   { k:['방귀 며느리'], emoji:'💨', qs:[
       ['《방귀 며느리》에서 며느리의 얼굴이 누렇게 변한 까닭은 무엇일까요?', ['방귀를 꾹 참아서','밤을 새워 일해서','감기에 걸려서'], '방귀를 꾹 참아서', '며느리는 시댁에서 방귀를 참느라 얼굴이 누렇게 변했어요.'],
       ['《방귀 며느리》에서 며느리는 방귀를 뀌어 무엇을 따서 시아버지께 드렸을까요?', ['대추','사과','감'], '대추', '친정으로 가는 길에 며느리가 방귀로 대추를 따서 시아버지께 드렸어요.']
