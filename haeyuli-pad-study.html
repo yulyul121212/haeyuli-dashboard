@@ -2613,7 +2613,7 @@ const TOPICS = {
   },
   english: {
     0: { label:'이번 주 복습 · English', icon:'🧩' }, 1: { label:'파닉스 숏바울', icon:'🔤' }, 2: { label:'사이트워드·기초 수수께끼', icon:'👀' },
-    3: { label:'파닉스 숏바울', icon:'🔤' }, 4: { label:'그림 낱말·실사 영단어', icon:'🐾' }, 5: { label:'파닉스 숏바울', icon:'🔤' }, 6: { label:'워드 플레이·기초 수수께끼', icon:'🎲' }
+    3: { label:'파닉스 숏바울', icon:'🔤' }, 4: { label:'실사 영단어·기초 수수께끼', icon:'🐾' }, 5: { label:'파닉스 숏바울', icon:'🔤' }, 6: { label:'워드 플레이·기초 수수께끼', icon:'🎲' }
   },
   quiz: {
     0: { label:'이번 주 복습 · 통합' }, 1: { label:'기초 한자' }, 2: { label:'과학' }, 3: { label:'학교생활·예절' },
@@ -3014,12 +3014,56 @@ function buildWedKoreaSet(){
   return shuffleRnd(out, rngFrom('korea|wed|order|' + r));
 }
 
+/* ---------- 🟦 목요일 낱말 뜻·어휘싹: 날짜(주)로 새 풀을 매주 5문제씩 순환 (앵커 2026-12-24) ---------- */
+const THU_ANCHOR_ORD = ordinalOf('2026-12-24');
+function thuWeekRound(){
+  const day = ordinalOf(dateKey()) - THU_ANCHOR_ORD;
+  return Math.max(1, Math.floor(day / 7) + 1);
+}
+const K_THU_MEAN_Q = [
+  CA('‘보물’은 무슨 뜻일까요?', '아주 값지고 소중한 것', ['흔하고 아무 데나 있는 것', '무겁기만 한 돌멩이'], '보물 = 아주 아끼고 소중히 여기는 것'),
+  CA('‘꿈’은 잠잘 때 무엇일까요?', '잠자면서 머릿속에 보이는 이야기', ['밥을 먹을 때 나는 소리', '창문 밖에 보이는 풍경'], '꿈은 잠자면서 겪는 신기한 이야기예요.'),
+  CA('‘그림자’는 무엇일까요?', '해나 빛이 물건에 닿아 생기는 어두운 모양', ['그림 속에 사는 친구', '유리창에 비친 꽃'], '빛이 막히면 물건 뒤에 어두운 그림자가 생겨요.'),
+  CA('‘가족’은 무엇일까요?', '아빠·엄마·아이처럼 함께 살며 사랑하는 사람들', ['같은 반 친구들만', '텔레비전에 나오는 사람들'], '가족은 함께 살며 서로 돌봐 주는 사람들이에요.'),
+  CA('‘이웃’은 무슨 뜻일까요?', '가까이 살며 자주 만나는 사람들', ['먼 나라에 사는 사람들', '책 속에 나오는 사람들'], '이웃은 우리 집 가까이에 사는 사람들이에요.'),
+  CA('‘지도’는 무엇을 보여 줄까요?', '길과 마을이 어디에 있는지 그린 그림', ['오늘의 날씨', '노래 가사'], '지도에는 길, 산, 강, 마을이 그려져 있어요.'),
+  CA('‘별명’은 무엇일까요?', '이름 대신 친근하게 부르는 다른 이름', ['이름보다 긴 편지', '비밀 번호'], '별명은 친구들이 다정하게 불러 주는 또 다른 이름이에요.'),
+  CA('‘깜짝’은 어떤 모습일까요?', '갑자기 놀라 눈이 동그래지는 모습', ['천천히 잠드는 모습', '조용히 웃는 모습'], '깜짝 = 갑자기 놀랐을 때의 모습'),
+  CA('‘어둠’은 무엇일까요?', '빛이 없어 캄캄한 것', ['해가 밝게 비치는 것', '꽃이 활짝 피는 것'], '빛이 없으면 어둠이 찾아와요.'),
+  CA('‘깜빡’은 무슨 뜻일까요?', '잠깐 잊어버리거나 눈을 한 번 감았다 뜨는 모습', ['하루 종일 자는 모습', '크게 소리치는 모습'], '깜빡 = 아주 잠깐!'),
+  CA('‘살금살금’은 어떤 모습일까요?', '남이 모르게 조용히 발소리를 내며 걷는 모습', ['큰 소리로 뛰어가는 모습', '쿵쿵거리며 뛰는 모습'], '살금살금 = 조용조용 발을 내딛는 모습'),
+  CA('‘갑자기’는 언제일까요?', '미리 알리지 않고 한순간에', ['오랜 시간 천천히', '매일 같은 때에'], '갑자기 = 미처 생각할 틈 없이 한순간에'),
+  CA('‘싱글벙글’은 어떤 모습일까요?', '기분이 좋아 얼굴에 웃음이 가득한 모습', ['화가 나서 찡그린 모습', '졸려서 눈이 감기는 모습'], '싱글벙글 = 웃음이 활짝 피는 모습'),
+  CA('‘엉금엉금’은 어떤 모습일까요?', '거북이처럼 천천히 기어가는 모습', ['빠르게 달리는 모습', '하늘을 나는 모습'], '엉금엉금 = 느릿느릿 기어가는 모습'),
+  CA('‘폴짝폴짝’은 어떤 모습일까요?', '기쁘게 자꾸 뛰는 모습', ['조용히 앉아 있는 모습', '잠을 자는 모습'], '폴짝폴짝 = 신나서 자꾸 뛰는 모습'),
+  CA('‘지저분하다’는 어떤 모습일까요?', '어질러져서 더러운 모습', ['가지런히 정리된 모습', '반짝반짝 빛나는 모습'], '지저분하다 = 어지럽고 더러운 모습'),
+  CA('‘뒤죽박죽’은 어떤 모습일까요?', '아무렇게나 어지럽게 섞여 있는 모습', ['차곡차곡 정리된 모습', '반듯하게 줄을 선 모습'], '뒤죽박죽 = 순서 없이 어지러운 모습'),
+  CA('‘차곡차곡’은 어떤 모습일까요?', '순서대로 가지런히 쌓아 놓은 모습', ['마구 흩어 놓은 모습', '높이 쌓아 넘어뜨린 모습'], '차곡차곡 = 가지런히 차례대로 쌓는 모습'),
+  CA('‘넉넉하다’는 어떤 모습일까요?', '쓰고도 남을 만큼 충분한 모습', ['하나도 없이 텅 빈 모습', '꼭 맞게 모자란 모습'], '넉넉하다 = 남을 만큼 충분히 많은 것'),
+  CA('‘아슬아슬’은 어떤 모습일까요?', '떨어질 듯 위태로운 모습', ['아주 편안하고 안전한 모습', '느긋하게 쉬는 모습'], '아슬아슬 = 떨어질 듯 조마조마한 모습'),
+  CA('‘오싹오싹’은 어떤 느낌일까요?', '무서워서 몸이 떨리는 느낌', ['더워서 땀이 나는 느낌', '배불러서 나른한 느낌'], '오싹오싹 = 무서워서 등골이 시린 느낌'),
+  CA('‘살랑살랑’은 어떤 모습일까요?', '바람이 부드럽게 가볍게 부는 모습', ['비가 세차게 쏟아지는 모습', '천둥이 크게 치는 모습'], '살랑살랑 = 봄바람이 부드럽게 부는 모습'),
+  CA('‘울퉁불퉁’은 어떤 모습일까요?', '높낮이가 고르지 않고 들쭉날쭉한 모습', ['아주 평평하고 매끈한 모습', '반듯하게 곧은 모습'], '울퉁불퉁 = 표면이 고르지 않은 모습'),
+  CA('‘옹기종기’는 어떤 모습일까요?', '작은 것들이 다정하게 모여 있는 모습', ['하나씩 흩어져 있는 모습', '크게 소리치는 모습'], '옹기종기 = 작고 귀여운 것들이 모여 있는 모습'),
+  CA('‘꼬박꼬박’은 어떤 모습일까요?', '한 번도 빠지지 않고 늘 하는 모습', ['가끔 잊어버리는 모습', '전혀 하지 않는 모습'], '꼬박꼬박 = 빠짐없이 늘'),
+  CA('‘설레다’는 어떤 마음일까요?', '기대돼서 가슴이 두근거리는 마음', ['아무 생각도 안 나는 마음', '화가 나서 씩씩거리는 마음'], '설레다 = 기대감에 가슴이 두근두근'),
+  CA('‘서운하다’는 어떤 마음일까요?', '섭섭하고 아쉬워서 시무룩한 마음', ['아주 신나서 어깨가 들썩이는 마음', '배가 불러 편안한 마음'], '서운하다 = 섭섭하고 아쉬운 마음'),
+  CA('‘뿌듯하다’는 어떤 마음일까요?', '잘해내서 가슴이 빵빵하게 기쁜 마음', ['슬퍼서 눈물이 나는 마음', '무서워서 숨는 마음'], '뿌듯하다 = 해내서 가슴이 불룩하게 기쁜 마음'),
+  CA('‘부끄럽다’는 어떤 느낌일까요?', '창피해서 얼굴이 빨개지는 느낌', ['자랑스러워서 어깨가 펴지는 느낌', '졸려서 하품이 나오는 느낌'], '부끄럽다 = 쑥스럽고 창피해서 얼굴이 달아오르는 것'),
+  CA('‘새근새근’은 무슨 소리일까요?', '잠든 아기가 조용히 숨 쉬는 소리', ['시냇물이 크게 흐르는 소리', '천둥이 우르릉 치는 소리'], '새근새근 = 잠든 아기의 조용한 숨소리')
+];
+function buildThuKoreaSet(){
+  const r = thuWeekRound();
+  const out = shiftPool(K_THU_MEAN_Q, r, 5, 0).map(q => cloneQ(q));
+  return shuffleRnd(out, rngFrom('korea|thu|order|' + r));
+}
+
 function buildKoreaSet(wd, round){
   const r = Math.max(1, round);
   if (wd === 1) return buildMonKoreaSet();
   if (wd === 2) return buildTueKoreaSet();
   if (wd === 3) return buildWedKoreaSet();
-  if (wd === 4) return shiftPool(K_MEAN_Q, r, 5, 0);
+  if (wd === 4) return buildThuKoreaSet();
   if (wd === 5) return shiftPool(K_JAMO_WORD_Q, friWeekRound(), 5, 0);
   if (wd === 6) return buildSatKoreaSet();
   if (wd === 0) return buildSunKoreaSet();
@@ -3105,7 +3149,7 @@ function buildQuizSet(wd, round){
   if (wd === 1) return buildMonHanjaDndSet();
   if (wd === 2) return buildTueSciDndSet();
   if (wd === 3) return buildWedSchoolSet();
-  if (wd === 4) return buildFiguresSet(r);
+  if (wd === 4) return buildThuFiguresSet();
   if (wd === 5) return buildNatDndSet(r);
   if (wd === 6) return buildSatQuizSet();
   if (wd === 0) return buildSunQuizSet();
@@ -3288,6 +3332,69 @@ function buildTueEnglishSet(round){
   const rd = shiftPool(E_TUE_RIDDLE_Q, r, 2, 0);
   return shuffleRnd(w.concat(rd), rnd);
 }
+/* ---------- 🟦 목요일 영어: 실사 영단어(word-slides 250단어 중 3D 그림 낱말) + Lv.1 기초 수수께끼 (주차 회전, 문제·보기는 영어만·한글 뜻은 힌트에만) ---------- */
+const E_THU_WORD_Q = [
+  CA('Which word is this?', 'lion', ['camel', 'squirrel'], '사자 · lion', sat3d('lion'), 'Which word is this?'),
+  CA('Which word is this?', 'whale', ['octopus', 'caterpillar'], '고래 · whale', sat3d('whale'), 'Which word is this?'),
+  CA('Which word is this?', 'octopus', ['whale', 'bee'], '문어 · octopus', sat3d('octopus'), 'Which word is this?'),
+  CA('Which word is this?', 'camel', ['lion', 'squirrel'], '낙타 · camel', sat3d('camel'), 'Which word is this?'),
+  CA('Which word is this?', 'squirrel', ['lion', 'camel'], '다람쥐 · squirrel', sat3d('squirrel'), 'Which word is this?'),
+  CA('Which word is this?', 'bee', ['firefly', 'caterpillar'], '벌 · bee', sat3d('bee_flower'), 'Which word is this?'),
+  CA('Which word is this?', 'caterpillar', ['bee', 'firefly'], '애벌레 · caterpillar', sat3d('caterpillar'), 'Which word is this?'),
+  CA('Which word is this?', 'firefly', ['bee', 'caterpillar'], '반딧불이 · firefly', sat3d('firefly'), 'Which word is this?'),
+  CA('Which word is this?', 'bread', ['balloon', 'kettle'], '빵 · bread', sat3d('bread'), 'Which word is this?'),
+  CA('Which word is this?', 'water', ['bread', 'leaf'], '물 · water', sat3d('water_drop'), 'Which word is this?'),
+  CA('Which word is this?', 'balloon', ['ball', 'kettle'], '풍선 · balloon', sat3d('balloon'), 'Which word is this?'),
+  CA('Which word is this?', 'eraser', ['toy', 'ball'], '지우개 · eraser', sat3d('eraser'), 'Which word is this?'),
+  CA('Which word is this?', 'toy', ['ball', 'eraser'], '장난감 · toy', sat3d('toy_blocks'), 'Which word is this?'),
+  CA('Which word is this?', 'ball', ['toy', 'balloon'], '공 · ball', sat3d('ball_soccer'), 'Which word is this?'),
+  CA('Which word is this?', 'kettle', ['balloon', 'bread'], '주전자 · kettle', sat3d('kettle'), 'Which word is this?'),
+  CA('Which word is this?', 'ice', ['rain', 'cloud'], '얼음 · ice', sat3d('ice_cubes'), 'Which word is this?'),
+  CA('Which word is this?', 'rain', ['cloud', 'wind'], '비 · rain', sat3d('rain_cloud'), 'Which word is this?'),
+  CA('Which word is this?', 'snowman', ['rain', 'cloud'], '눈사람 · snowman', sat3d('snowman'), 'Which word is this?'),
+  CA('Which word is this?', 'wind', ['rain', 'leaf'], '바람 · wind', sat3d('wind'), 'Which word is this?'),
+  CA('Which word is this?', 'leaf', ['wind', 'cloud'], '나뭇잎 · leaf', sat3d('leaf'), 'Which word is this?'),
+  CA('Which word is this?', 'cloud', ['rain', 'wind'], '구름 · cloud', sat3d('cloud'), 'Which word is this?'),
+  CA('Which word is this?', 'eye', ['nose', 'ear'], '눈 · eye', sat3d('eye'), 'Which word is this?'),
+  CA('Which word is this?', 'nose', ['eye', 'ear'], '코 · nose', sat3d('nose'), 'Which word is this?'),
+  CA('Which word is this?', 'heart', ['eye', 'nose'], '하트·심장 · heart', sat3d('heart'), 'Which word is this?'),
+  CA('Which word is this?', 'ear', ['eye', 'nose'], '귀 · ear', sat3d('ear'), 'Which word is this?')
+];
+const E_THU_RIDDLE_Q = [
+  CA('I have four short legs and a hard green shell. I can hide my head inside. What am I?', 'turtle', ['frog', 'rabbit'], '거북이 · turtle'),
+  CA('I am smart and I love to jump and play in the sea. I look like a smiling fish. What am I?', 'dolphin', ['shark', 'whale'], '돌고래 · dolphin'),
+  CA('I walk sideways on the sand and I have two big claws. What am I?', 'crab', ['octopus', 'turtle'], '게 · crab'),
+  CA('I am tiny but very strong. I carry food bigger than me in a long line. Who am I?', 'ant', ['bee', 'spider'], '개미 · ant'),
+  CA('I have four thin wings and a long thin tail. I fly near the pond in summer. What am I?', 'dragonfly', ['butterfly', 'bee'], '잠자리 · dragonfly'),
+  CA('I am small and red with tiny seeds on my outside. I am sweet and go well on cake. What am I?', 'strawberry', ['apple', 'watermelon'], '딸기 · strawberry'),
+  CA('I am round and flat. I have cheese and tomato on top, and you eat me in slices. What am I?', 'pizza', ['bread', 'cake'], '피자 · pizza'),
+  CA('I am big, round and orange. At Halloween people make a face on me. What am I?', 'pumpkin', ['tomato', 'carrot'], '호박 · pumpkin'),
+  CA('You climb up my ladder and zoom down. Children love me at the playground. What am I?', 'slide', ['swing', 'seesaw'], '미끄럼틀 · slide'),
+  CA('I hang from a tree or a frame by two chains. You sit on me and go back and forth. What am I?', 'swing', ['slide', 'seesaw'], '그네 · swing'),
+  CA('Two friends sit at my two ends. When one goes up, the other goes down. What am I?', 'seesaw', ['slide', 'swing'], '시소 · seesaw'),
+  CA('I have a long tail and a string. I fly high in the sky when the wind blows. What am I?', 'kite', ['balloon', 'plane'], '연 · kite'),
+  CA('I am round and shiny with colors. You blow me with soap and I pop! What am I?', 'bubble', ['balloon', 'ball'], '비눗방울 · bubble'),
+  CA('You look at me and see your own face. I hang on the wall in the bathroom. What am I?', 'mirror', ['window', 'lamp'], '거울 · mirror'),
+  CA('I am soft and fluffy. You put your head on me when you sleep. What am I?', 'pillow', ['blanket', 'sofa'], '베개 · pillow'),
+  CA('I have black and white keys. You press me with your fingers to make music. What am I?', 'piano', ['drum', 'guitar'], '피아노 · piano'),
+  CA('You put me in your mouth every morning and night. I keep your teeth clean. What am I?', 'toothbrush', ['toothpaste', 'soap'], '칫솔 · toothbrush'),
+  CA('I make lots of soft bubbles when you wash your hands with me. What am I?', 'soap', ['tissue', 'toothpaste'], '비누 · soap'),
+  CA('I am a quiet place full of books. You come here to read and borrow books. What place am I?', 'library', ['zoo', 'bakery'], '도서관 · library'),
+  CA('You can see lions, monkeys and tall giraffes here. What place am I?', 'zoo', ['library', 'museum'], '동물원 · zoo'),
+  CA('I have a fiery tail and I fly up into space with people inside. What am I?', 'rocket', ['plane', 'kite'], '로켓 · rocket'),
+  CA('I wear a white suit and a big round helmet. I travel to space. Who am I?', 'astronaut', ['pilot', 'doctor'], '우주 비행사 · astronaut'),
+  CA('I work in a hospital. I help sick people get better. Who am I?', 'doctor', ['teacher', 'farmer'], '의사 · doctor'),
+  CA('I drive a big red truck and put out fires with water. Who am I?', 'firefighter', ['police officer', 'farmer'], '소방관 · firefighter'),
+  CA('I am the coldest season. Snow falls and you wear a warm coat. What season am I?', 'winter', ['summer', 'spring'], '겨울 · winter'),
+  CA('I am the color of the clear sky and the deep sea. What color am I?', 'blue', ['red', 'green'], '파란색 · blue')
+];
+function buildThuEnglishSet(round){
+  const r = thuWeekRound();
+  const rnd = rngFrom('english|thu|d' + r + '|r' + Math.max(1, round));
+  const w = shiftPool(E_THU_WORD_Q, r, 3, 0);
+  const rd = shiftPool(E_THU_RIDDLE_Q, r, 2, 0);
+  return shuffleRnd(w.concat(rd), rnd);
+}
 function buildEnglishSet(wd, round, phStep){
   const r = Math.max(1, round);
   /* 월·수·금은 내장 파닉스 커리큘럼(숏바울 → 롱바울 → 이중자음 → 이중모음)을 진도(step) 순서대로
@@ -3296,7 +3403,7 @@ function buildEnglishSet(wd, round, phStep){
   if (wd === 1) return buildMonPhonicsSet(phStep || currentPhonicsStep());
   if (wd === 3) return buildWedPhonicsSet(phStep || currentPhonicsStep());
   if (wd === 2) return buildTueEnglishSet(round);
-  if (wd === 4) return shiftPool(E_PICTURE, r, 5, 0);
+  if (wd === 4) return buildThuEnglishSet(round);
   if (wd === 6) return buildSatEnglishSet(round);
   if (wd === 0) return buildSunEnglishSet(round);
   const pools = [E_SIGHT, E_PHONICS, E_SENTENCE, E_PICTURE, E_OPPOSITE];
@@ -3978,12 +4085,96 @@ function makeWedBigNumItem(rnd){
   }
   q.helper = false; return q;
 }
+/* ---------- 🟦 목요일 시계 읽기: 정시·반·5분/10분 단위·몇 분/한 시간 전·후·활동 시각 (주차·회차 시드, 기존 시계 UI clockArt 유지) ---------- */
+function thuTimeStr(h, m){ return m ? (h + '시 ' + m + '분') : (h + '시'); }
+const THU_CLOCK_SCENES = [
+  { q:'아침 7시에 일어나서 1시간 뒤에 유치원에 가요. 시계는 지금 7시예요. 유치원에 가는 시각은 몇 시일까요?', h:7, m:0, ans:'8시', w:['7시', '6시'], hint:'7시에서 1시간 뒤는 8시예요.' },
+  { q:'아침 7시에 일어나요. 30분 뒤에 아침을 먹어요. 시계는 지금 7시예요. 아침을 먹는 시각은 몇 시 몇 분일까요?', h:7, m:0, ans:'7시 30분', w:['7시 3분', '8시 30분'], hint:'긴바늘이 6을 가리키면 30분이에요.' },
+  { q:'저녁 9시에 잠자리에 들어요. 1시간 전에 양치를 해요. 시계는 지금 9시예요. 양치하는 시각은 몇 시일까요?', h:9, m:0, ans:'8시', w:['10시', '9시 30분'], hint:'9시에서 1시간 전은 8시예요.' },
+  { q:'낮 12시에 점심을 먹어요. 30분 전에 손을 씻어요. 시계는 지금 12시예요. 손 씻는 시각은 몇 시 몇 분일까요?', h:12, m:0, ans:'11시 30분', w:['12시 30분', '11시'], hint:'12시에서 30분 전은 11시 30분이에요.' },
+  { q:'오후 4시에 간식을 먹어요. 10분 뒤에 놀이터에 가요. 시계는 지금 4시예요. 놀이터에 가는 시각은 몇 시 몇 분일까요?', h:4, m:0, ans:'4시 10분', w:['4시 1분', '5시 10분'], hint:'10분은 긴바늘이 숫자 2를 가리켜요.' },
+  { q:'아침 8시 30분에 유치원에 가요. 10분 전에 집을 나서요. 시계는 지금 8시 30분이에요. 집을 나서는 시각은 몇 시 몇 분일까요?', h:8, m:30, ans:'8시 20분', w:['8시 40분', '9시 20분'], hint:'8시 30분에서 10분 전은 8시 20분이에요.' },
+  { q:'저녁 6시에 저녁을 먹어요. 1시간 뒤에 목욕을 해요. 시계는 지금 6시예요. 목욕하는 시각은 몇 시일까요?', h:6, m:0, ans:'7시', w:['5시', '6시 30분'], hint:'6시에서 1시간 뒤는 7시예요.' }
+];
+function makeThuClockItem(rnd){
+  const v = rint(rnd, 0, 6);
+  let h, m, qText, ans, w1, w2, hint, say;
+  if (v === 0){
+    h = rint(rnd, 1, 12); m = 0;
+    ans = thuTimeStr(h, 0);
+    w1 = thuTimeStr((h % 12) + 1, 0);
+    w2 = thuTimeStr(((h + 10) % 12) + 1, 0);
+    qText = '시계가 가리키는 정각은 몇 시일까요?';
+    hint = '짧은바늘이 가리키는 숫자를 읽어요.';
+    say = '시계를 보고 몇 시인지 맞혀 보세요.';
+  } else if (v === 1){
+    h = rint(rnd, 1, 12); m = 30;
+    ans = thuTimeStr(h, 30);
+    w1 = thuTimeStr((h % 12) + 1, 30);
+    w2 = thuTimeStr(h, 0);
+    qText = '시계가 가리키는 시각은 몇 시 몇 분일까요?';
+    hint = '긴바늘이 6을 가리키면 30분이에요.';
+    say = '시계를 보고 몇 시 몇 분인지 맞혀 보세요.';
+  } else if (v === 2){
+    const MINS = [5, 10, 15, 20, 40, 45, 50, 55];
+    h = rint(rnd, 1, 12); m = MINS[rint(rnd, 0, MINS.length - 1)];
+    const m2 = (m === 55) ? 50 : (m === 40 ? 45 : m + 5);
+    ans = thuTimeStr(h, m);
+    w1 = thuTimeStr(h, m2);
+    w2 = thuTimeStr((h % 12) + 1, m);
+    qText = '시계를 보고 시각을 바르게 읽은 것은 무엇일까요?';
+    hint = '짧은바늘은 시, 긴바늘은 분을 알려 줘요. 숫자 하나가 5분이에요.';
+    say = '긴바늘이 가리키는 숫자에 5를 곱하면 몇 분인지 알 수 있어요.';
+  } else if (v === 3){
+    h = rint(rnd, 1, 12); m = [0, 10, 15, 20, 30, 40, 45, 50][rint(rnd, 0, 7)];
+    const delta = rnd() < 0.5 ? 10 : 30;
+    let total = ((h % 12) * 60) + m + delta;
+    let nh = Math.floor(total / 60); if (nh === 0) nh = 12; if (nh > 12) nh -= 12;
+    const nm = total % 60;
+    ans = thuTimeStr(nh, nm);
+    w1 = thuTimeStr(h, m);
+    w2 = thuTimeStr(nh === 1 ? 12 : nh - 1, nm);
+    qText = '시계는 지금 ' + thuTimeStr(h, m) + '을 가리켜요. ' + delta + '분 뒤는 몇 시 몇 분일까요?';
+    hint = delta === 30 ? '30분 뒤면 긴바늘이 반 바퀴 돌아 숫자 6을 가리켜요.' : '10분 뒤면 긴바늘이 숫자 2칸만큼 움직여요.';
+    say = thuTimeStr(h, m) + '에서 ' + delta + '분 뒤의 시각을 맞혀 보세요.';
+  } else if (v === 4){
+    const delta = rnd() < 0.5 ? 10 : 30;
+    m = delta === 30 ? [30, 40, 45, 50, 55][rint(rnd, 0, 4)] : [10, 15, 20, 30, 40, 50][rint(rnd, 0, 5)];
+    h = rint(rnd, 1, 12);
+    let total = ((h % 12) * 60) + m - delta; if (total < 0) total += 720;
+    let nh = Math.floor(total / 60); if (nh === 0) nh = 12;
+    const nm = total % 60;
+    ans = thuTimeStr(nh, nm);
+    w1 = thuTimeStr(h, m);
+    w2 = thuTimeStr(nh === 12 ? 1 : nh + 1, nm);
+    qText = '시계는 지금 ' + thuTimeStr(h, m) + '을 가리켜요. ' + delta + '분 전은 몇 시 몇 분일까요?';
+    hint = delta === 30 ? '30분 전이면 긴바늘이 반 바퀴 거꾸로 돌아 숫자 6을 가리켜요.' : '10분 전이면 긴바늘이 숫자 2칸만큼 거꾸로 움직여요.';
+    say = thuTimeStr(h, m) + '에서 ' + delta + '분 전의 시각을 맞혀 보세요.';
+  } else if (v === 5){
+    h = rint(rnd, 1, 12); m = 0;
+    const back = rnd() < 0.5;
+    const nh = back ? (((h + 10) % 12) + 1) : ((h % 12) + 1);
+    const oh = back ? ((h % 12) + 1) : (((h + 10) % 12) + 1);
+    ans = thuTimeStr(nh, 0);
+    w1 = thuTimeStr(oh, 0);
+    w2 = thuTimeStr(h, 0);
+    qText = '시계는 지금 ' + h + '시를 가리켜요. 1시간 ' + (back ? '전은' : '뒤는') + ' 몇 시일까요?';
+    hint = back ? '1시간 전은 시곗바늘이 한 바퀴 거꾸로 돌아가요.' : '1시간 뒤는 시곗바늘이 한 바퀴 돌아가요.';
+    say = h + '시에서 1시간 ' + (back ? '전' : '뒤') + '의 시각을 맞혀 보세요.';
+  } else {
+    const sc = THU_CLOCK_SCENES[rint(rnd, 0, THU_CLOCK_SCENES.length - 1)];
+    h = sc.h; m = sc.m; qText = sc.q; ans = sc.ans; w1 = sc.w[0]; w2 = sc.w[1]; hint = sc.hint;
+    say = '시계를 보고 ' + ans + '인지 세어 보세요.';
+  }
+  const q = ch(qText, ans, [ans, w1, w2], hint, clockArt(h, m), say);
+  q.helper = false; return q;
+}
 function buildMathSet(wd, round){
   const r = Math.max(1, round);
   if (wd === 1){ const rnd = rngFrom('math|add|mon|d' + monWeekRound() + '|r' + r); return fillUnique(() => makeMonAddItem(rnd), 5, rnd); }
   if (wd === 2){ const rnd = rngFrom('math|sub|tue|d' + tueWeekRound() + '|r' + r); return fillUnique(() => makeTueSubItem(rnd), 5, rnd); }
   if (wd === 3){ const rnd = rngFrom('math|big|wed|d' + wedWeekRound() + '|r' + r); return fillUnique(() => makeWedBigNumItem(rnd), 5, rnd); }
-  if (wd === 4){ const rnd = rngFrom('math|clock|' + r); return fillUnique(() => makeClockItem(rnd), 5, rnd, q => q.ans + '|' + q.art); }
+  if (wd === 4){ const rnd = rngFrom('math|clock|thu|d' + thuWeekRound() + '|r' + r); return fillUnique(() => makeThuClockItem(rnd), 5, rnd, q => q.ans + '|' + q.art); }
   if (wd === 5){ const rnd = rngFrom('math|sense|d' + friWeekRound() + '|r' + r); return fillUnique(() => makeSenseItem(rnd, true), 5, rnd); }
   if (wd === 6) return buildSatMathSet(round);
   if (wd === 0) return buildSunMathSet(round);
@@ -4049,6 +4240,13 @@ const MON_BOOK_SKIP = ['박죽이', '우렁이 색시', '물고기꼬리'];
 /* 화요일은 최근 추천책·저녁 책 알림과 겹치지 않게 건너뛰고 과학·탐구 책을 고른다
    (12-21 방귀 며느리 · 12-20 박죽이 · 12-19 우렁이 색시 · 12-18 물고기꼬리 · 12-10 하얀 겨울의 산과 들 · 12-15 무당벌레 반짝이 · 12-19 설탕 생쥐) */
 const TUE_BOOK_SKIP = ['하얀 겨울의 산과 들', '무당벌레 반짝이', '설탕 생쥐', '박죽이', '우렁이 색시', '물고기꼬리', '방귀 며느리'];
+/* 목요일은 12-17 첫 추천(다빈치)·최근 학습지 추천책(12-18~23)·저녁 책 알림(12-09~23)과 겹치지 않는 새 책을 고른다
+   → 솔루토이 위인 12권 《소박한 이웃을 그린 화가 박수근》 */
+const THU_BOOK_SKIP = ['다빈치', '생텍쥐페리', '파브르', '에디슨', '고흐', '피카소', '모차르트', '가우디', '다윈', '한용운', '베토벤',
+  '삼 년 고개', '하얀 겨울의 산과 들', '산타 할아버지를 기다리며', '한글날에 만난 무영이', '한 걸음 한 걸음',
+  '무당벌레 반짝이', '달이 별이의 우리나라 여행', '신기한 물건 가게', '꾀보 칸칠', '설탕 생쥐', '다람쥐 공주님의 신랑감 찾기',
+  '구리구리 톡톡 복숭아 저금통', '옛날에도 과자를 먹었을까', '세상을 바꾼 중국의 네 가지 발명',
+  '물고기꼬리', '우렁이 색시', '박죽이', '방귀 며느리', '파릇파릇', '시골로 간 뚱보'];
 /* 수요일은 최근 학습지 추천책(12-18~22)과 저녁 책 알림(12-09~22)을 건너뛰고 꼬잉꼬잉 이솝극장과 철학동화·세계 옛이야기에서 고른다 */
 const WED_BOOK_SKIP = ['삼 년 고개', '하얀 겨울의 산과 들', '파브르', '산타 할아버지를 기다리며', '한글날에 만난 무영이', '한 걸음 한 걸음',
   '무당벌레 반짝이', '달이 별이의 우리나라 여행', '신기한 물건 가게', '꾀보 칸칠', '설탕 생쥐', '다람쥐 공주님의 신랑감 찾기',
@@ -4057,7 +4255,7 @@ function bookForDay(dateStr, wd){
   /* 완료 체크한 책만 다음 권으로: 날짜와 상관없이 아직 '다 읽었어요' 체크하지 않은 첫 책을 이어서 추천 */
   const list = bookPoolForWd(wd);
   const read = (typeof S !== 'undefined' && S && S.read) ? S.read : {};
-  const skip = (wd === 1) ? MON_BOOK_SKIP : (wd === 2 ? TUE_BOOK_SKIP : (wd === 3 ? WED_BOOK_SKIP : []));
+  const skip = (wd === 1) ? MON_BOOK_SKIP : (wd === 2 ? TUE_BOOK_SKIP : (wd === 3 ? WED_BOOK_SKIP : (wd === 4 ? THU_BOOK_SKIP : [])));
   for (let i = 0; i < list.length; i++){
     const b = list[i];
     if (read[b[0] + '|' + b[2]]) continue;
@@ -6437,8 +6635,47 @@ function buildFiguresSet(round){
   const r = Math.max(1, round);
   return shiftPool(Q_FIGURES, r, 5, 0).map(q => cloneQ(q));
 }
+
+/* 🕵️ 목요일 역사·위인 새 풀: 솔루토이 한국사·어린이 조선왕조실록 실제 책 속 인물/주제로
+   기존 목(Q_FIGURES)·토(SAT_HIST_Q)·일(SUN_HIST_Q)과 겹치지 않는 '나는 누구일까요? / 옛날엔 어땠을까?' 말풍선 퀴즈 (틀리면 책 안내 말풍선) */
+const THU_FIGURES_Q = [
+  HF('나는 아버지 이성계를 도와 조선을 세우고, 왕이 되어 나라의 힘을 키운 임금이에요. 나는 누구일까요?', '태종', ['정종', '성종'], '조선의 기틀을 다진 태종!', '👑', J, 4, '태종', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날에도 청바지를 입었을까요?', '아니요, 옛날에는 한복을 입었어요', ['네, 청바지를 즐겨 입었어요', '네, 수영복만 입었어요'], '옛날에는 한복을 입었어요!', '👕', H, 10, '청바지를 입었을까?', '🕰️'),
+  HF('나는 어린 나이에 왕이 되었지만, 삼촌에게 왕의 자리를 빼앗긴 슬픈 임금이에요. 나는 누구일까요?', '단종', ['세조', '예종'], '불운의 어린 왕 단종!', '👑', J, 7, '단종', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날 아이들도 게임을 했을까요?', '네, 윷놀이와 제기차기를 했어요', ['아니요, 놀이가 없었어요', '컴퓨터 게임만 했어요'], '옛날 아이들은 윷놀이·제기차기를 했어요!', '🎲', H, 23, '게임을 했을까?', '🕰️'),
+  HF('나는 《경국대전》을 완성해 유교로 나라를 다스린 조선의 임금이에요. 나는 누구일까요?', '성종', ['태종', '중종'], '유교로 나라를 완성한 성종!', '📜', J, 10, '성종', '🕵️‍♂️'),
+  HF('나는 놀이를 좋아하고 나쁜 정치를 해서 ‘폭군’이라고 불린 조선의 임금이에요. 나는 누구일까요?', '연산군', ['성종', '광해군'], '폭군의 등장, 연산군!', '👑', J, 11, '연산군', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날에도 귀를 뚫고 귀걸이를 했을까요?', '네, 귀걸이를 달았어요', ['아니요, 귀를 뚫지 않았어요', '귀에 꽃만 달았어요'], '옛날에도 귀를 뚫고 귀걸이를 했어요!', '💎', H, 12, '귀를 뚫었을까?', '🕰️'),
+  HF('나는 조카인 어린 왕의 자리를 빼앗고 왕이 된 임금이에요. 나는 누구일까요?', '세조', ['단종', '정종'], '조카를 몰아낸 세조!', '👑', J, 8, '세조', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날에도 사람들은 그림을 그렸을까요?', '네, 소망을 담은 민화를 그렸어요', ['아니요, 그림을 그리지 않았어요', '사진만 남겼어요'], '옛날에도 민화 같은 그림을 그렸어요!', '🎨', H, 15, '그림을 그렸을까?', '🕰️'),
+  HF('임진왜란이 일어났을 때 조선을 다스리던 임금이에요. 나는 누구일까요?', '선조', ['중종', '인조'], '신하들의 다툼 속 선조!', '📜', J, 14, '선조', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날 아이들도 찰흙 놀이를 했을까요?', '네, 흙으로 인형과 그릇을 만들었어요', ['아니요, 흙을 만지지 않았어요', '플라스틱 장난감만 있었어요'], '옛날에도 흙으로 놀이를 했어요!', '🏺', H, 16, '찰흙 놀이를 했을까?', '🕰️'),
+  HF('나는 전쟁이 끝난 뒤 왕이 되어 나라를 다시 일으키려고 노력했어요. 나는 누구일까요?', '광해군', ['인조', '선조'], '전쟁 후 왕이 된 광해군!', '👑', J, 16, '광해군', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날에도 오늘처럼 큰 마트에서 물건을 샀을까요?', '아니요, 장터에서 물건을 사고팔았어요', ['네, 큰 마트에서 카드로 샀어요', '인터넷으로만 샀어요'], '옛날에는 장터에서 물건을 사고팔았어요!', '🛒', H, 17, '마트에 갔을까?', '🕰️'),
+  HF('나는 병자호란 때 청나라에 항복하고 왕자들을 볼모로 보내야 했어요. 나는 누구일까요?', '인조', ['효종', '광해군'], '인조, 청나라에 무릎 꿇다!', '👑', J, 17, '인조', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날에도 결혼식을 했을까요?', '네, 혼례라는 결혼식을 올렸어요', ['아니요, 결혼식이 없었어요', '드라마에서만 봤어요'], '옛날에는 혼례를 올렸어요!', '💍', H, 24, '결혼식을 했을까?', '🕰️'),
+  HF('나는 청나라에 대한 복수를 꿈꾸며 나라를 튼튼하게 만들려고 한 임금이에요. 나는 누구일까요?', '효종', ['인조', '현종'], '복수를 꿈꾼 효종!', '👑', J, 18, '효종', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날 사람들도 약속을 잘 지켰을까요?', '네, 약속을 소중히 여겼어요', ['아니요, 약속을 하지 않았어요', '약속은 요즘에만 있어요'], '옛날에도 약속은 소중했어요!', '🤝', H, 25, '약속을 잘 지켰을까?', '🕰️'),
+  HF('나는 신하들의 편을 갈라 다투게 해서 신하들이 나를 두려워했어요. 나는 누구일까요?', '숙종', ['경종', '영조'], '신하들을 떨게 한 숙종!', '👑', J, 20, '숙종', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날에도 부자로 사는 사람이 있었을까요?', '네, 장사를 잘해 부자가 되기도 했어요', ['아니요, 모두 똑같이 가난했어요', '부자는 아무도 없었어요'], '옛날에도 부자가 있었어요!', '🪙', H, 26, '부자로 살았을까?', '🕰️'),
+  HF('나는 영조의 아들이에요. 아버지에게 미움을 받아 뒤주에 갇히는 슬픈 일을 겪었어요. 나는 누구일까요?', '사도세자', ['정조', '단종'], '영조의 아들 사도 세자!', '👑', J, 23, '사도 세자', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날 사람들은 귀신 이야기를 믿었을까요?', '네, 도깨비 같은 이야기를 즐겨 했어요', ['아니요, 이야기가 없었어요', '영화만 보고 믿었어요'], '옛날에는 도깨비·귀신 이야기가 많았어요!', '👻', H, 27, '귀신을 믿었을까?', '🕰️'),
+  HF('나는 농사꾼으로 살다가 어느 날 왕이 된 조선의 임금이에요. 나는 누구일까요?', '철종', ['순조', '고종'], '농사꾼에서 왕이 된 철종!', '👑', J, 27, '철종', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날에도 멀리 떨어진 곳에 소식을 전했을까요?', '네, 봉수와 파발로 소식을 전했어요', ['아니요, 소식을 전할 방법이 없었어요', '휴대전화로 전했어요'], '옛날에는 봉수와 파발로 소식을 전했어요!', '📞', H, 29, '전화를 했을까?', '🕰️'),
+  HF('나는 나라를 지키려고 애쓰다가 대한 제국을 선포한 조선의 임금이에요. 나는 누구일까요?', '고종', ['순종', '철종'], '대한 제국을 선포한 고종!', '👑', J, 29, '고종', '🕵️‍♂️'),
+  HF('옛날엔 어땠을까? 🕰️ 옛날에도 세탁기로 빨래를 했을까요?', '아니요, 냇가에서 방망이로 빨래를 했어요', ['네, 세탁기로 빨았어요', '세탁소에서만 빨았어요'], '옛날에는 냇가에서 빨래를 했어요!', '🧺', H, 30, '세탁기를 썼을까?', '🕰️')
+];
+function buildThuFiguresSet(){
+  const r = thuWeekRound();
+  const out = shiftPool(THU_FIGURES_Q, r, 5, 0).map(q => cloneQ(q));
+  return shuffleRnd(out, rngFrom('quiz|thu|order|' + r));
+}
 /* 📖 독후 워크지 데이터: 빨간펜 추천책 주제별 확인 퀴즈 + 생각 질문 (없는 책은 시리즈 맞춤 기본 워크지) */
 const WB_TOPICS = [
+  { k:['박수근'], emoji:'🎨', qs:[
+      ['《소박한 이웃을 그린 화가 박수근》에서 박수근이 그림에 많이 그린 사람들은 누구일까요?', ['시장 사람들과 빨래터 아낙네 같은 소박한 이웃','우주를 여행하는 우주인','컴퓨터 게임을 하는 로봇'], '시장 사람들과 빨래터 아낙네 같은 소박한 이웃', '박수근은 시장 사람들, 빨래터 아낙네처럼 소박한 이웃을 그렸어요.'],
+      ['박수근의 그림은 어떤 느낌으로 그려졌을까요?', ['나무껍질이나 바위처럼 거칠고 두툼한 질감','사진처럼 매끈하고 반들반들한 느낌','검은 펜으로만 또박또박 쓴 글씨'], '나무껍질이나 바위처럼 거칠고 두툼한 질감', '박수근은 나무껍질이나 바위처럼 거친 질감으로 그림을 그렸어요.']
+    ], prompt:'《소박한 이웃을 그린 화가 박수근》을 읽고, 박수근이 그린 그림 중 가장 궁금한 것을 쓰고, 내가 좋아하는 이웃이나 가족의 모습을 어떻게 그림으로 그려 보고 싶은지도 써 보세요.' },
   { k:['시골로 간 뚱보'], emoji:'🦊', qs:[
       ['《시골로 간 뚱보 아저씨》에서 뚱보 아저씨는 어디로 갔을까요?', ['시골','바다','우주'], '시골', '제목처럼 뚱보 아저씨는 시골로 갔어요.'],
       ['뚱보 아저씨가 가장 좋아하는 것은 무엇일까요?', ['소파에 누워 텔레비전 보기','운동장에서 달리기','매일 아침 등산하기'], '소파에 누워 텔레비전 보기', '뚱보 아저씨는 소파에 누워 텔레비전을 보며 꼼지락거리는 것을 좋아했어요.']
