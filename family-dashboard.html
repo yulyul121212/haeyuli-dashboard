@@ -1381,6 +1381,7 @@ html,body{background:#F6F7F9 !important;}
       <button class="tab" data-tab="after" aria-selected="false">🏠 하원 후</button>
       <button class="tab" data-tab="puppy" aria-selected="false">🐾 강아지</button>
       <button class="tab" data-tab="homework" aria-selected="false">📝 숙제</button>
+      <button class="tab" data-tab="reading" aria-selected="false">📚 책장읽기</button>
       <a class="tab tab-pad" id="tabPadStudy" href="./haeyuli-pad-study.html" title="3D 아바타 학습패드 열기">📚 패드학습 하러가기</a>
       <button class="tab" data-tab="dad" aria-selected="false">👮 아빠 출근표</button>
       <button class="tab" data-tab="money" aria-selected="false">🐷 용돈주기</button>
@@ -1906,6 +1907,9 @@ html,body{background:#F6F7F9 !important;}
 
   <!-- ================= 📝 숙제 (스터디 보드 오늘의 숙제 · 칭찬 스티커) ================= -->
   <section class="pane" id="pane-homework" aria-label="해율이 오늘의 숙제"></section>
+
+  <!-- ================= 📚 책장읽기 (🎙️ 책 읽기 녹음 · 📖 책 읽고 도장 받는 란 · 📚 오늘의 문제집 책장) ================= -->
+  <section class="pane" id="pane-reading" aria-label="해율이 책장 읽기"></section>
 
 
   <!-- ================= 설정 ================= -->
@@ -6359,9 +6363,9 @@ html,body{background:#F6F7F9 !important;}
     }
     if (name === "puppy") { renderPuppy(); renderStars(false); try { chocoKick(); } catch(e){} puppySay(puppyName() + "랑 놀자! 🐾", 2200); }
     if (name === "dad") renderCalendar();
-    if (name === "homework") { try { if (window.HWPLAN) HWPLAN.render(); } catch(e){} }
+    if (name === "homework" || name === "reading") { try { if (window.HWPLAN) HWPLAN.render(); } catch(e){} }
     if (name === "attend") { try { if (window.HWPLAN) HWPLAN.renderAttend(); } catch(e){} }
-    if ((name === "homework" || name === "attend")) { try { if (window.YULI && YULI.hwSync) YULI.hwSync(); } catch(e){} }
+    if ((name === "homework" || name === "reading" || name === "attend")) { try { if (window.YULI && YULI.hwSync) YULI.hwSync(); } catch(e){} }
     if (name === "money") renderWallet();
     if (name === "settings") renderStars(false);
     if (name === "home") { renderHome(); }
@@ -8381,45 +8385,45 @@ window.YULI_BGM = (function(){
 #homeToday .htt.stamp b{color:#374151;}
 /* 숙제 탭 — 문제집 전면 책장 */
 /* ===== 2026-12-16 숙제 화면 개편 — 콤팩트 책장 · 넓은 책 도장 달력 · 큼직한 오늘의 숙제 ===== */
-#pane-homework .hw-col{gap:.8vh;}
-#pane-homework .shw-shelf{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:.45vh .5vh;}
-#pane-homework .shw-book{padding:.4vh .4vh .55vh;border-radius:1.1vh;gap:.2vh;}
-#pane-homework .shw-cvbox{width:auto;height:7.2vh;aspect-ratio:3/4;margin:0 auto;border-radius:.75vh;}
-#pane-homework .shw-cvph b{font-size:1.5vh;}
-#pane-homework .shw-cvph i{font-size:.6vh;}
-#pane-homework .shw-book-nm{font-size:1.15vh;min-height:0;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:center;line-height:1.3;}
-#pane-homework .shw-book-pg{font-size:1.05vh;text-align:center;line-height:1.2;}
-#pane-homework .shw-book .shw-ckrow{gap:.2vh;justify-content:center;}
-#pane-homework .shw-btn{font-size:1.35vh;min-height:3.4vh;padding:.3vh .6vh;}
-#pane-homework .shw-book .shw-btn.sm{font-size:1.02vh;min-height:2.5vh;padding:.15vh .32vh;border-radius:.7vh;gap:.1vh;}
-#pane-homework .shw-stamped{font-size:.95vh;padding:.05vh .3vh;gap:.1vh;}
-#pane-homework .shw-ph{width:3.1vh;height:3.1vh;border-radius:.65vh;}
-#pane-homework .shw-ph.more span{font-size:.8vh;}
-#pane-homework .shw-ph span{font-size:.5vh;}
-#pane-homework .hw-listbox{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
-#pane-homework #hwShelfBox{flex:0 0 auto;overflow:visible;}   /* 책장은 내용만큼만 — 남는 높이는 오늘의 숙제가 전부 쓴다 */
-#pane-homework .hw-listbox::-webkit-scrollbar{display:none;}
-#pane-homework .shw-slot{padding:.5vh .6vh .6vh;gap:.4vh;border-radius:1.4vh;}
-#pane-homework .shw-slot-h b{font-size:1.65vh;}
-#pane-homework .shw-slot-p{font-size:1.15vh;}
-#pane-homework .hw-row{padding:.5vh .6vh;border-radius:1.1vh;gap:.55vh;}
-#pane-homework .hw-ck{width:3.3vh;height:3.3vh;font-size:1.65vh;}
-#pane-homework .hw-tx{font-size:1.55vh;}
-#pane-homework .hw-subj{font-size:1.05vh;padding:.2vh .55vh;}
-#pane-homework .hw-tag2{font-size:.98vh;}
-#pane-homework .hw-mvbtn{width:3vh;height:3vh;font-size:1.2vh;}
-#pane-homework .shw-row-tx{font-size:1.5vh;}
-#pane-homework .shw-hint{font-size:1.25vh;}
-#pane-homework .shw-bub b{font-size:1.75vh;}
-#pane-homework .shw-bub-h{font-size:1.2vh;}
-#pane-homework .shw-voice{font-size:1.6vh;min-height:4.4vh;}
-#pane-homework .shw-mile i{width:2.2vh;height:2.2vh;}
-#pane-homework .hw-stkcard .shw-ckrow{width:100%;}
-#pane-homework .bkm-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:.5vh;width:100%;margin:.5vh 0 .35vh;justify-content:stretch;}
-#pane-homework .bkm-grid i{height:3.1vh;font-size:1.3vh;border-radius:.8vh;}
+:is(#pane-homework,#pane-reading) .hw-col{gap:.8vh;}
+:is(#pane-homework,#pane-reading) .shw-shelf{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:.45vh .5vh;}
+:is(#pane-homework,#pane-reading) .shw-book{padding:.4vh .4vh .55vh;border-radius:1.1vh;gap:.2vh;}
+:is(#pane-homework,#pane-reading) .shw-cvbox{width:auto;height:7.2vh;aspect-ratio:3/4;margin:0 auto;border-radius:.75vh;}
+:is(#pane-homework,#pane-reading) .shw-cvph b{font-size:1.5vh;}
+:is(#pane-homework,#pane-reading) .shw-cvph i{font-size:.6vh;}
+:is(#pane-homework,#pane-reading) .shw-book-nm{font-size:1.15vh;min-height:0;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:center;line-height:1.3;}
+:is(#pane-homework,#pane-reading) .shw-book-pg{font-size:1.05vh;text-align:center;line-height:1.2;}
+:is(#pane-homework,#pane-reading) .shw-book .shw-ckrow{gap:.2vh;justify-content:center;}
+:is(#pane-homework,#pane-reading) .shw-btn{font-size:1.35vh;min-height:3.4vh;padding:.3vh .6vh;}
+:is(#pane-homework,#pane-reading) .shw-book .shw-btn.sm{font-size:1.02vh;min-height:2.5vh;padding:.15vh .32vh;border-radius:.7vh;gap:.1vh;}
+:is(#pane-homework,#pane-reading) .shw-stamped{font-size:.95vh;padding:.05vh .3vh;gap:.1vh;}
+:is(#pane-homework,#pane-reading) .shw-ph{width:3.1vh;height:3.1vh;border-radius:.65vh;}
+:is(#pane-homework,#pane-reading) .shw-ph.more span{font-size:.8vh;}
+:is(#pane-homework,#pane-reading) .shw-ph span{font-size:.5vh;}
+:is(#pane-homework,#pane-reading) .hw-listbox{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+:is(#pane-homework,#pane-reading) #hwShelfBox{flex:0 0 auto;overflow:visible;}   /* 책장은 내용만큼만 — 남는 높이는 오늘의 숙제가 전부 쓴다 */
+:is(#pane-homework,#pane-reading) .hw-listbox::-webkit-scrollbar{display:none;}
+:is(#pane-homework,#pane-reading) .shw-slot{padding:.5vh .6vh .6vh;gap:.4vh;border-radius:1.4vh;}
+:is(#pane-homework,#pane-reading) .shw-slot-h b{font-size:1.65vh;}
+:is(#pane-homework,#pane-reading) .shw-slot-p{font-size:1.15vh;}
+:is(#pane-homework,#pane-reading) .hw-row{padding:.5vh .6vh;border-radius:1.1vh;gap:.55vh;}
+:is(#pane-homework,#pane-reading) .hw-ck{width:3.3vh;height:3.3vh;font-size:1.65vh;}
+:is(#pane-homework,#pane-reading) .hw-tx{font-size:1.55vh;}
+:is(#pane-homework,#pane-reading) .hw-subj{font-size:1.05vh;padding:.2vh .55vh;}
+:is(#pane-homework,#pane-reading) .hw-tag2{font-size:.98vh;}
+:is(#pane-homework,#pane-reading) .hw-mvbtn{width:3vh;height:3vh;font-size:1.2vh;}
+:is(#pane-homework,#pane-reading) .shw-row-tx{font-size:1.5vh;}
+:is(#pane-homework,#pane-reading) .shw-hint{font-size:1.25vh;}
+:is(#pane-homework,#pane-reading) .shw-bub b{font-size:1.75vh;}
+:is(#pane-homework,#pane-reading) .shw-bub-h{font-size:1.2vh;}
+:is(#pane-homework,#pane-reading) .shw-voice{font-size:1.6vh;min-height:4.4vh;}
+:is(#pane-homework,#pane-reading) .shw-mile i{width:2.2vh;height:2.2vh;}
+:is(#pane-homework,#pane-reading) .hw-stkcard .shw-ckrow{width:100%;}
+:is(#pane-homework,#pane-reading) .bkm-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:.5vh;width:100%;margin:.5vh 0 .35vh;justify-content:stretch;}
+:is(#pane-homework,#pane-reading) .bkm-grid i{height:3.1vh;font-size:1.3vh;border-radius:.8vh;}
 @media (max-width:900px){
-  #pane-homework .shw-cvbox{height:9vh;}
-  #pane-homework .bkm-grid i{height:3.8vh;font-size:1.5vh;}
+  :is(#pane-homework,#pane-reading) .shw-cvbox{height:9vh;}
+  :is(#pane-homework,#pane-reading) .bkm-grid i{height:3.8vh;font-size:1.5vh;}
 }
 
 /* 🎉 오늘 숙제 전부 완료 — 축하해!!! 팝업 (2026-12-16) */
@@ -8443,7 +8447,7 @@ window.YULI_BGM = (function(){
 #hwCheer .hc-conf i{position:absolute;top:-8%;font-style:normal;line-height:1;animation:hcFall linear infinite;}
 @keyframes hcFall{0%{transform:translateY(-10vh) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(540deg);opacity:.85;}}
 @media (max-height:760px){
-  #pane-homework .shw-cvbox{height:6.6vh;}
+  :is(#pane-homework,#pane-reading) .shw-cvbox{height:6.6vh;}
   #hwCheer .hc-card{padding:2.2vh 2.4vh 1.8vh;}
   #hwCheer .hc-em{font-size:6.4vh;}
   #hwCheer .hc-title{font-size:4.4vh;}
@@ -8504,8 +8508,8 @@ body{background:#F6F7F9;}
    왼쪽: 다크 LCD 디지털 시계 + 무지개 원형 타이머 / 오른쪽: 화이트 체크보드 + 노란 슬라이드 스위치
    ※ 기존 숙제(문제집·패드·영어대화·책·녹음·도장·다마고치·감정)는 프레임 아래 카드로 그대로 유지
    ===================================================================== */
-#pane-homework.active{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-right:.2vh;}
-#pane-homework.active::-webkit-scrollbar{display:none;}
+:is(#pane-homework,#pane-reading).active{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-right:.2vh;}
+:is(#pane-homework,#pane-reading).active::-webkit-scrollbar{display:none;}
 .hwb-page{display:flex;flex-direction:column;gap:1.1vh;min-width:0;width:100%;}
 
 /* ---------- 화이트 데스크 가젯 프레임 (2열) ---------- */
@@ -8514,12 +8518,14 @@ body{background:#F6F7F9;}
   gap:1.3vh;padding:1.3vh;min-width:0;border-radius:3vh;
   background:linear-gradient(180deg,#FFFFFF 0%,#FCFCFA 55%,#F0F1F3 100%);
   box-shadow:0 1.6vh 3.6vh rgba(55,65,81,.17),inset 0 -.45vh .7vh rgba(156,163,175,.22),inset 0 .3vh 0 #FFFFFF,0 0 0 .18vh rgba(209,213,219,.55);
-  height:calc(100dvh - 16.4vh);min-height:480px;
+  /* 2026-12-24 — 항목이 많아도 잘리지 않게: 프레임은 내용만큼 늘고 바깥(#pane-homework)이 스크롤한다 */
+  height:auto;min-height:480px;align-items:start;
 }
 
 /* ---------- 왼쪽: 다크 LCD 시계 + 무지개 타이머 ---------- */
 .hwb-lcd{
-  position:relative;display:flex;flex-direction:column;gap:.5vh;min-width:0;min-height:0;padding:1.05vh 1.15vh 1.1vh;
+  position:sticky;top:0;align-self:start;height:calc(100dvh - 16.4vh);min-height:480px;
+  display:flex;flex-direction:column;gap:.5vh;min-width:0;padding:1.05vh 1.15vh 1.1vh;
   border-radius:2.3vh;color:#F8FAFC;overflow:hidden;
   background:radial-gradient(130% 95% at 50% 0%,#1B2537 0%,#0C1322 52%,#05070C 100%);
   box-shadow:inset 0 0 0 .38vh #05070C,0 0 0 .32vh #394354,inset 0 1vh 3vh rgba(0,0,0,.62);
@@ -8595,7 +8601,8 @@ body{background:#F6F7F9;}
 .hwb-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFD84A,#F5B700);transition:width .35s ease;}
 .hwb-pads{flex:0 0 auto;}
 .hwb-pads .hw-padst{margin:0;}
-.hwb-secs{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+/* 2026-12-24 — 좁게 잘라 내부 스크롤하던 것을 없앴다: 오전·오후 모든 항목이 그대로 보이도록 자연스럽게 늘어난다 */
+.hwb-secs{flex:0 0 auto;min-height:0;overflow:visible;
   display:flex;flex-direction:column;gap:.55vh;padding-right:.12vh;}
 .hwb-secs::-webkit-scrollbar{display:none;}
 .hwb-sec{flex:0 0 auto;display:flex;flex-direction:column;gap:.18vh;padding:.35vh .4vh .4vh;border-radius:1.7vh;background:#FFFFFF;
@@ -8670,9 +8677,23 @@ body{background:#F6F7F9;}
 .hwb-cards > .hw-card{min-width:0;flex:0 0 auto;}
 .hwb-cards > .hw-moodbox{grid-column:1 / -1;}
 
+/* 2026-12-24 · 📚 책장읽기 탭 — 책 관련 3가지(녹음·도장·문제집 책장)를 한 흐름으로 */
+#pane-reading.active{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;padding-right:.2vh;}
+#pane-reading.active::-webkit-scrollbar{display:none;}
+.rdb-page{display:flex;flex-direction:column;gap:1.1vh;min-width:0;width:100%;}
+.rdb-page > .hw-card,.rdb-page > .hwb-rec{width:100%;min-width:0;flex:0 0 auto;}
+#pane-reading .hw-listbox{overflow:visible;}
+
+/* 2026-12-24 · wb: 문제집 행 머리 — 아이콘 대신 실제 등록 표지 썸네일 */
+.hwb-ico.hwb-cv{display:inline-flex;align-items:center;justify-content:center;width:clamp(28px,3.4vh,34px);height:clamp(36px,4.5vh,44px);
+  border-radius:.55vh;overflow:hidden;background:#F1F3F5;box-shadow:inset 0 0 0 .12vh #E5E7EB;}
+.hwb-ico.hwb-cv img{width:100%;height:100%;object-fit:cover;display:block;}
+.hwb-ico.hwb-cv .hwb-cvph{font-size:calc(1.5vh*var(--tx));line-height:1;}
+
 /* ---------- 좁은 화면: 위(시계+타이머) → 아래(오전/오후 체크보드) 세로 스택 ---------- */
 @media (max-width:900px){
-  .hwb-frame{grid-template-columns:minmax(0,1fr);height:auto;min-height:0;gap:.9vh;padding:1.1vh;border-radius:2.5vh;}
+  .hwb-frame{grid-template-columns:minmax(0,1fr);height:auto;min-height:0;gap:.9vh;padding:1.1vh;border-radius:2.5vh;align-items:stretch;}
+  .hwb-lcd{position:relative;top:auto;height:auto;min-height:0;}
   .hwb-lcd{padding:1.1vh 1.2vh 1.2vh;border-radius:2vh;}
   .hwb-ringwrap{flex:0 0 auto;height:min(35vh,330px);}
   .hwb-board{min-height:0;border-radius:2vh;padding:1vh 1.05vh .9vh;}
@@ -11516,6 +11537,18 @@ function hwbRowHTML(it, st, n){
   var em = (SHW && SHW.subEm) ? SHW.subEm(it.s) : "📘";
   var badge = "";
   if (isWb && SHW && SHW.stampBadge) badge = SHW.stampBadge(id, st.date) || "";
+  /* 2026-12-24 — wb: 문제집 행은 아이콘 대신 부모 페이지에서 등록한 실제 표지 썸네일을 보여 준다.
+     표지가 없을 때만 기존 과목 아이콘을 그대로 쓴다 */
+  var ico = "";
+  if (isWb && SHW){
+    var wb = SHW.wbById(wid);
+    if (wb){
+      var cv = SHW.coverSrc(wb);
+      if (cv) ico = '<span class="hwb-ico hwb-cv" aria-hidden="true"><img src="' + esc(cv) + '" alt=""></span>';
+      else if (wb.cover) ico = '<span class="hwb-ico hwb-cv" data-hwbcv="' + esc(wid) + '" aria-hidden="true"><span class="hwb-cvph">' + em + '</span></span>';
+    }
+  }
+  if (!ico) ico = '<span class="hwb-ico" aria-hidden="true">' + em + '</span>';
   var parts = String(it.t == null ? "" : it.t).split("·");
   var nm = (parts[0] || "").trim() || String(it.t || "숙제");
   var meta = parts.length > 1 ? parts.slice(1).join("·").trim() : "";
@@ -11531,7 +11564,7 @@ function hwbRowHTML(it, st, n){
   }
   return '<div class="hwb-row' + (on ? " done" : "") + (mv ? " moved" : "") + '" data-hwbrow="' + esc(id) + '">' +
       '<span class="hwb-num" aria-hidden="true">' + n + '</span>' +
-      '<span class="hwb-ico" aria-hidden="true">' + em + '</span>' +
+      ico +
       '<div class="hwb-rtx">' +
         '<div class="hwb-rl"><b class="hwb-rt">' + esc(nm) + '</b>' +
           (it.s ? '<span class="hwb-sub">' + esc(it.s) + '</span>' : "") +
@@ -11592,22 +11625,42 @@ function hwbRecCardHTML(){
     '</div>';
 }
 function render(){
-  var box = $("pane-homework");
-  if (!box) return;
+  var box = $("pane-homework"), rbox = $("pane-reading");
+  if (!box && !rbox) return;
+  /* 2026-12-24 — 가족 동기화(cloudApplied)가 몇 초마다 render()를 불러도
+     아이가 내려 본 위치가 맨 위로 튀지 않게 스크롤 위치를 저장했다가 되돌린다 */
+  var oldSecs = box ? box.querySelector(".hwb-secs") : null;
+  var keep = {
+    pane: box ? box.scrollTop : 0,
+    secs: oldSecs ? oldSecs.scrollTop : 0,
+    rd: rbox ? rbox.scrollTop : 0
+  };
   var st = status();
-  var html =
-    '<div class="hwb-page">' +
-      '<div class="hwb-frame">' + (window.HWBM ? HWBM.lcdHTML() : "") + hwbBoardHTML(st) + '</div>' +
-      hwbRecCardHTML() +
-      momSayHTML() +
-      '<div class="hwb-cards">' +
-        shelfHTML(st) +
+  if (box){
+    var html =
+      '<div class="hwb-page">' +
+        '<div class="hwb-frame">' + (window.HWBM ? HWBM.lcdHTML() : "") + hwbBoardHTML(st) + '</div>' +
+        momSayHTML() +
+        '<div class="hwb-cards">' +
+          moodHTML() +
+        '</div>' +
+      '</div>';
+    box.innerHTML = html;
+    if (keep.pane) box.scrollTop = keep.pane;
+    var ns = box.querySelector(".hwb-secs");
+    if (ns && keep.secs) ns.scrollTop = keep.secs;
+  }
+  /* 📚 책장읽기 탭 — 책 관련 3가지(녹음·도장·문제집 책장)를 한 흐름으로 */
+  if (rbox){
+    var rhtml =
+      '<div class="rdb-page">' +
+        hwbRecCardHTML() +
         bookCardHTML(st) +
-        petCardHTML(st) +
-        moodHTML() +
-      '</div>' +
-    '</div>';
-  box.innerHTML = html;
+        shelfHTML(st) +
+      '</div>';
+    rbox.innerHTML = rhtml;
+    if (keep.rd) rbox.scrollTop = keep.rd;
+  }
   shwFillPhotos();
   try { if (window.HWBM) HWBM.refresh(); } catch(e){}
 }
@@ -11637,7 +11690,7 @@ setTimeout(function(){
 /* 📷 올린 사진 채우기 */
 function shwFillPhotos(){
   if (!SHW) return;
-  var nodes = document.querySelectorAll("#pane-homework [data-shwph]");
+  var nodes = document.querySelectorAll("#pane-homework [data-shwph], #pane-reading [data-shwph]");
   for (var i = 0; i < nodes.length; i++){
     var el = nodes[i], pid = el.getAttribute("data-shwph");
     if (!pid || el.querySelector("img")) continue;
@@ -11648,7 +11701,7 @@ function shwFillPhotos(){
       });
     })(el, pid);
   }
-  var wbcards = document.querySelectorAll("#pane-homework [data-wbcard]");
+  var wbcards = document.querySelectorAll("#pane-reading [data-wbcard]");
   for (var j = 0; j < wbcards.length; j++){
     var wid = wbcards[j].getAttribute("data-wbcard");
     var w = SHW.wbById(wid), box = wbcards[j].querySelector(".shw-cvbox");
@@ -11660,6 +11713,20 @@ function shwFillPhotos(){
         box2.innerHTML = '<img class="shw-cvimg" src="' + src + '" alt="표지">' + (badge ? badge.outerHTML : "");
       });
     })(w, box);
+  }
+  /* 📝 숙제 체크보드의 wb: 문제집 행 — 표지가 아직 이 기기에 없으면 받아서 썸네일 자리에 넣는다 */
+  var cvnodes = document.querySelectorAll("#pane-homework [data-hwbcv]");
+  for (var q = 0; q < cvnodes.length; q++){
+    var cvn = cvnodes[q], cwid = cvn.getAttribute("data-hwbcv");
+    if (!cwid || cvn.querySelector("img")) continue;
+    var cw = SHW.wbById(cwid);
+    if (!cw || !cw.cover) continue;
+    (function(el3, w3){
+      SHW.coverFetch(w3, function(src){
+        if (!src || !el3) return;
+        el3.innerHTML = '<img src="' + esc(src) + '" alt="">';
+      });
+    })(cvn, cw);
   }
 }
 /* 홈 대시보드 — 오늘 네 가지 요약 띠 */
@@ -12138,10 +12205,9 @@ function bind(){
       }
     });
   }
-  var hw = $("pane-homework");
-  if (hw && !hw.__hwB){
-    hw.__hwB = 1;
-    hw.addEventListener("click", function(e){
+  var hw = $("pane-homework"), rdp = $("pane-reading");
+  /* 숙제 탭·📚 책장읽기 탭 모두 같은 클릭 처리(체크·사진·도장·녹음·감정)를 쓴다 */
+  var _hwPaneClick = function(e){
       var t = e.target;
       if (!t || !t.closest) return;
       var tg = t.closest("[data-hwtog]");
@@ -12232,8 +12298,9 @@ function bind(){
         });
         return;
       }
-    });
-  }
+  };
+  if (hw && !hw.__hwB){ hw.__hwB = 1; hw.addEventListener("click", _hwPaneClick); }
+  if (rdp && !rdp.__hwB){ rdp.__hwB = 1; rdp.addEventListener("click", _hwPaneClick); }
   var at = $("pane-attend");
   if (at && !at.__atB){
     at.__atB = 1;
@@ -12265,20 +12332,36 @@ function bind(){
 /* 스터디 보드·부모 페이지가 바뀌면(같은 주소라 localStorage 를 같이 쓴다) 화면도 따라간다 */
 function refresh(){
   bind();
-  var hw = $("pane-homework"), at = $("pane-attend");
-  if (hw && hw.classList.contains("active")) render();
+  var hw = $("pane-homework"), rd = $("pane-reading"), at = $("pane-attend");
+  if ((hw && hw.classList.contains("active")) || (rd && rd.classList.contains("active"))) render();
   if (at && at.classList.contains("active")) renderAttend();
   renderHomeToday();
 }
-/* 구름에서 받은 기록이 붙은 뒤 — 보이는 화면만 다시 그린다 */
+/* 구름에서 받은 기록이 붙은 뒤 — 보이는 화면만 다시 그린다.
+   2026-12-24 — 7초마다 돌던 가족 동기화(bSyncNow)가 값이 그대로여도 매번 render()를 불러
+   목록 스크롤이 맨 위로 튀었다. 받은 기록이 실제로 바뀐 때만 다시 그린다 */
+var _caSig = "";
+function cloudStateSig(){
+  var ks = [K.plan, K.un, K.carry, K.att, K.sd, K.wb, K.padp, K.mood, K.done, K.ddone, MOMNOTE_KEY,
+    "haeyuli.momstamp.v1", "haeyuli.momvoice.v1", "haeyuli.hwphoto.v1", "haeyuli.kidrec.v1", "haeyuli.seen.v1", "haeyuli.hwslot.v1"];
+  var out = [];
+  for (var i = 0; i < ks.length; i++){
+    try { out.push(String(localStorage.getItem(ks[i]) || "")); } catch(e){ out.push(""); }
+  }
+  return out.join("\u0001");
+}
 function cloudApplied(){
-  if (!$("pane-homework") && !$("pane-attend")) return;
+  if (!$("pane-homework") && !$("pane-reading") && !$("pane-attend")) return;
+  var sig = "";
+  try { sig = cloudStateSig(); } catch(e){}
+  if (sig && sig === _caSig) return;
+  _caSig = sig;
   refresh();
 }
 function start(){
   bind();
-  /* #homework·#attend 주소로 바로 열었을 때도 빈 화면이 아니게 처음 한 번 그린다 */
-  try { var hw0 = $("pane-homework"); if (hw0 && hw0.classList.contains("active")) render(); } catch(e){}
+  /* #homework·#reading·#attend 주소로 바로 열었을 때도 빈 화면이 아니게 처음 한 번 그린다 */
+  try { var hw0 = $("pane-homework"), rd0 = $("pane-reading"); if ((hw0 && hw0.classList.contains("active")) || (rd0 && rd0.classList.contains("active"))) render(); } catch(e){}
   try { var at0 = $("pane-attend"); if (at0 && at0.classList.contains("active")) renderAttend(); } catch(e){}
   try { renderHomeToday(); } catch(e){}
   if (SHW) setTimeout(function(){ try { SHW.preloadNewest(); } catch(e){} }, 2600);
@@ -12296,8 +12379,8 @@ function start(){
   /* 다른 기기의 체크를 20초마다 맞춘다 (숙제·출석 화면을 보고 있을 때만) */
   setInterval(function(){
     if (document.hidden) return;
-    var hw = $("pane-homework"), at = $("pane-attend");
-    if (!(hw && hw.classList.contains("active")) && !(at && at.classList.contains("active"))) return;
+    var hw = $("pane-homework"), rd = $("pane-reading"), at = $("pane-attend");
+    if (!(hw && hw.classList.contains("active")) && !(rd && rd.classList.contains("active")) && !(at && at.classList.contains("active"))) return;
     try { if (window.YULI && YULI.hwSync) YULI.hwSync(); } catch(e){}
   }, 20000);
 }
@@ -13400,108 +13483,108 @@ html[data-uiscale="xlarge"]{ --tx:1.40; --tf:1.32; }
 
 /* ============================ 📝 숙제 ============================ */
 /* --- 오늘 네 가지 배너 --- */
-#pane-homework .hw-bh b{font-size:max(calc(14px*var(--tf)),calc(1.85vh*var(--tx)));}
-#pane-homework .hw-date{font-size:max(calc(11.5px*var(--tf)),calc(1.25vh*var(--tx)));}
-#pane-homework .hw-num{font-size:max(calc(11.5px*var(--tf)),calc(1.3vh*var(--tx)));}
-#pane-homework .hw-num b{font-size:max(calc(16px*var(--tf)),calc(2vh*var(--tx)));}
-#pane-homework .hw-hint{font-size:max(calc(11px*var(--tf)),calc(1.25vh*var(--tx)));}
-#pane-homework .hw-doneall{font-size:max(calc(11.5px*var(--tf)),calc(1.25vh*var(--tx)));}
-#pane-homework .hw-pethd b{font-size:max(calc(13px*var(--tf)),calc(1.6vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-bh b{font-size:max(calc(14px*var(--tf)),calc(1.85vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-date{font-size:max(calc(11.5px*var(--tf)),calc(1.25vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-num{font-size:max(calc(11.5px*var(--tf)),calc(1.3vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-num b{font-size:max(calc(16px*var(--tf)),calc(2vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-hint{font-size:max(calc(11px*var(--tf)),calc(1.25vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-doneall{font-size:max(calc(11.5px*var(--tf)),calc(1.25vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-pethd b{font-size:max(calc(13px*var(--tf)),calc(1.6vh*var(--tx)));}
 
 /* --- 📘 오늘의 문제집 책장 --- */
-#pane-homework .shw-shelf{grid-template-columns:repeat(auto-fill,minmax(calc(78px + 40px*(var(--tf) - 1)),1fr));}
-#pane-homework .shw-cvbox{height:calc(7.2vh*(.6 + .4*var(--tx)));}
-#pane-homework .shw-cvph b{font-size:calc(1.5vh*var(--tx));}
-#pane-homework .shw-cvph i{font-size:calc(.6vh*var(--tx)*1.5);display:-webkit-box;-webkit-line-clamp:2;
+:is(#pane-homework,#pane-reading) .shw-shelf{grid-template-columns:repeat(auto-fill,minmax(calc(78px + 40px*(var(--tf) - 1)),1fr));}
+:is(#pane-homework,#pane-reading) .shw-cvbox{height:calc(7.2vh*(.6 + .4*var(--tx)));}
+:is(#pane-homework,#pane-reading) .shw-cvph b{font-size:calc(1.5vh*var(--tx));}
+:is(#pane-homework,#pane-reading) .shw-cvph i{font-size:calc(.6vh*var(--tx)*1.5);display:-webkit-box;-webkit-line-clamp:2;
   -webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;}
-#pane-homework .shw-book-nm{font-size:max(calc(11.5px*var(--tf)),calc(1.15vh*var(--tx)));
+:is(#pane-homework,#pane-reading) .shw-book-nm{font-size:max(calc(11.5px*var(--tf)),calc(1.15vh*var(--tx)));
   white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;}
-#pane-homework .shw-book-pg{font-size:max(calc(10.5px*var(--tf)),calc(1.05vh*var(--tx)));}
-#pane-homework .shw-stamped{font-size:max(calc(10.5px*var(--tf)),calc(.95vh*var(--tx)));padding:.12vh .45vh;}
-#pane-homework .shw-ph{width:max(calc(24px*var(--tf)),calc(3.1vh*var(--tx)));height:max(calc(24px*var(--tf)),calc(3.1vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .shw-book-pg{font-size:max(calc(10.5px*var(--tf)),calc(1.05vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .shw-stamped{font-size:max(calc(10.5px*var(--tf)),calc(.95vh*var(--tx)));padding:.12vh .45vh;}
+:is(#pane-homework,#pane-reading) .shw-ph{width:max(calc(24px*var(--tf)),calc(3.1vh*var(--tx)));height:max(calc(24px*var(--tf)),calc(3.1vh*var(--tx)));}
 /* 📷 사진 · ✓ 끝 — 책장 카드의 작은 버튼 */
-#pane-homework .shw-book .shw-btn.sm{
+:is(#pane-homework,#pane-reading) .shw-book .shw-btn.sm{
   font-size:max(calc(12px*var(--tf)),calc(1.02vh*var(--tx)*1.15));
   min-height:var(--tap);
   padding:.3vh .55vh;
   border-radius:.9vh;
   gap:.2vh;
 }
-#pane-homework .shw-book .shw-ckrow{gap:.35vh;}
-#pane-homework .shw-book .shw-ckrow + .shw-ckrow{margin-top:.1vh;}
+:is(#pane-homework,#pane-reading) .shw-book .shw-ckrow{gap:.35vh;}
+:is(#pane-homework,#pane-reading) .shw-book .shw-ckrow + .shw-ckrow{margin-top:.1vh;}
 /* 한 권 읽었어요 · 2권 읽었어요 · 🔊 칭찬 */
-#pane-homework .shw-btn{
+:is(#pane-homework,#pane-reading) .shw-btn{
   font-size:max(calc(13px*var(--tf)),calc(1.35vh*var(--tx)));
   min-height:var(--tap);
   padding:.4vh .85vh;
 }
-#pane-homework .hw-stkcard .shw-ckrow .shw-btn{flex:1 1 auto;}
+:is(#pane-homework,#pane-reading) .hw-stkcard .shw-ckrow .shw-btn{flex:1 1 auto;}
 /* 폰: 책장을 두 칸씩 — 이름이 잘리지 않고 버튼도 손가락에 맞게 커진다 */
 @media (max-width:640px){
-  #pane-homework .shw-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6vh;}
+  :is(#pane-homework,#pane-reading) .shw-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6vh;}
 }
 
 /* --- ☀️🌙 오늘의 숙제 (체크 원 + 항목 글씨) --- */
-#pane-homework .hw-row{padding:.55vh .65vh;gap:.6vh;min-height:calc(var(--tap) + .6vh);}
-#pane-homework .hw-ck{width:calc(3.3vh*var(--tx));height:calc(3.3vh*var(--tx));
+:is(#pane-homework,#pane-reading) .hw-row{padding:.55vh .65vh;gap:.6vh;min-height:calc(var(--tap) + .6vh);}
+:is(#pane-homework,#pane-reading) .hw-ck{width:calc(3.3vh*var(--tx));height:calc(3.3vh*var(--tx));
   min-width:var(--tap);min-height:var(--tap);font-size:max(calc(13px*var(--tf)),calc(1.65vh*var(--tx)));}
-#pane-homework .hw-tx{font-size:max(calc(13.5px*var(--tf)),calc(1.55vh*var(--tx)));}
-#pane-homework .hw-subj{font-size:max(calc(10.5px*var(--tf)),calc(1.05vh*var(--tx)));padding:.24vh .6vh;}
-#pane-homework .hw-tag2{font-size:max(calc(10px*var(--tf)),calc(.98vh*var(--tx)));}
-#pane-homework .hw-mvbtn{width:max(calc(28px*var(--tf)),calc(3vh*var(--tx)));height:max(calc(28px*var(--tf)),calc(3vh*var(--tx)));
+:is(#pane-homework,#pane-reading) .hw-tx{font-size:max(calc(13.5px*var(--tf)),calc(1.55vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-subj{font-size:max(calc(10.5px*var(--tf)),calc(1.05vh*var(--tx)));padding:.24vh .6vh;}
+:is(#pane-homework,#pane-reading) .hw-tag2{font-size:max(calc(10px*var(--tf)),calc(.98vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-mvbtn{width:max(calc(28px*var(--tf)),calc(3vh*var(--tx)));height:max(calc(28px*var(--tf)),calc(3vh*var(--tx)));
   font-size:max(calc(11.5px*var(--tf)),calc(1.2vh*var(--tx)));}
-#pane-homework .shw-slot-h b{font-size:max(calc(13.5px*var(--tf)),calc(1.65vh*var(--tx)));}
-#pane-homework .shw-slot-p{font-size:max(calc(11.5px*var(--tf)),calc(1.15vh*var(--tx)));}
-#pane-homework .shw-hint{font-size:max(calc(11px*var(--tf)),calc(1.25vh*var(--tx)));}
-#pane-homework .shw-empty{font-size:max(calc(12px*var(--tf)),calc(1.3vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .shw-slot-h b{font-size:max(calc(13.5px*var(--tf)),calc(1.65vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .shw-slot-p{font-size:max(calc(11.5px*var(--tf)),calc(1.15vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .shw-hint{font-size:max(calc(11px*var(--tf)),calc(1.25vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .shw-empty{font-size:max(calc(12px*var(--tf)),calc(1.3vh*var(--tx)));}
 
 /* --- 💬 엄마 한마디 --- */
-#pane-homework .hw-momsay .ms-em{font-size:calc(1.9vh*var(--tx));}
-#pane-homework .hw-momsay .ms-tag{font-size:max(calc(10.5px*var(--tf)),calc(1.02vh*var(--tx)));}
-#pane-homework .hw-momsay .ms-tx{font-size:max(calc(12.5px*var(--tf)),calc(1.42vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-momsay .ms-em{font-size:calc(1.9vh*var(--tx));}
+:is(#pane-homework,#pane-reading) .hw-momsay .ms-tag{font-size:max(calc(10.5px*var(--tf)),calc(1.02vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-momsay .ms-tx{font-size:max(calc(12.5px*var(--tf)),calc(1.42vh*var(--tx)));}
 
 /* --- 📖 책 읽고 도장 받는 란 --- */
-#pane-homework .bkm-grid{gap:max(3px,.45vh);}
-#pane-homework .bkm-grid i{height:calc(3.1vh*var(--tx));font-size:max(calc(11.5px*var(--tf)),calc(1.3vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .bkm-grid{gap:max(3px,.45vh);}
+:is(#pane-homework,#pane-reading) .bkm-grid i{height:calc(3.1vh*var(--tx));font-size:max(calc(11.5px*var(--tf)),calc(1.3vh*var(--tx)));}
 @media (max-width:900px){
-  #pane-homework .bkm-grid i{height:calc(3.8vh*var(--tx));font-size:max(calc(12.5px*var(--tf)),calc(1.5vh*var(--tx)));}
+  :is(#pane-homework,#pane-reading) .bkm-grid i{height:calc(3.8vh*var(--tx));font-size:max(calc(12.5px*var(--tf)),calc(1.5vh*var(--tx)));}
 }
 
 /* --- 🎙️ 책 읽기 녹음 --- */
-#pane-homework .krec-top b{font-size:max(calc(14px*var(--tf)),calc(1.7vh*var(--tx)));}
-#pane-homework .krec-time{font-size:max(calc(13px*var(--tf)),calc(1.6vh*var(--tx)));}
-#pane-homework .krec-big{font-size:max(calc(16px*var(--tf)),calc(2.1vh*var(--tx)));min-height:calc(var(--tap)*1.45);}
-#pane-homework .krec-mid{font-size:max(calc(14px*var(--tf)),calc(1.7vh*var(--tx)));min-height:calc(var(--tap)*1.1);}
-#pane-homework .krec-hint{font-size:max(calc(12px*var(--tf)),calc(1.45vh*var(--tx)));}
-#pane-homework .krec-audio{height:max(calc(32px*var(--tf)),calc(5.2vh*var(--tx)));}
-#pane-homework .krec-play{width:max(calc(38px*var(--tf)),calc(4.6vh*var(--tx)));height:max(calc(38px*var(--tf)),calc(4.6vh*var(--tx)));
+:is(#pane-homework,#pane-reading) .krec-top b{font-size:max(calc(14px*var(--tf)),calc(1.7vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .krec-time{font-size:max(calc(13px*var(--tf)),calc(1.6vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .krec-big{font-size:max(calc(16px*var(--tf)),calc(2.1vh*var(--tx)));min-height:calc(var(--tap)*1.45);}
+:is(#pane-homework,#pane-reading) .krec-mid{font-size:max(calc(14px*var(--tf)),calc(1.7vh*var(--tx)));min-height:calc(var(--tap)*1.1);}
+:is(#pane-homework,#pane-reading) .krec-hint{font-size:max(calc(12px*var(--tf)),calc(1.45vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .krec-audio{height:max(calc(32px*var(--tf)),calc(5.2vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .krec-play{width:max(calc(38px*var(--tf)),calc(4.6vh*var(--tx)));height:max(calc(38px*var(--tf)),calc(4.6vh*var(--tx)));
   font-size:max(calc(13px*var(--tf)),calc(1.7vh*var(--tx)));}
-#pane-homework .krec-meta b{font-size:max(calc(12.5px*var(--tf)),calc(1.5vh*var(--tx)));}
-#pane-homework .krec-cm{font-size:max(calc(12px*var(--tf)),calc(1.45vh*var(--tx)));}
-#pane-homework .krec-wait{font-size:max(calc(11.5px*var(--tf)),calc(1.35vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .krec-meta b{font-size:max(calc(12.5px*var(--tf)),calc(1.5vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .krec-cm{font-size:max(calc(12px*var(--tf)),calc(1.45vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .krec-wait{font-size:max(calc(11.5px*var(--tf)),calc(1.35vh*var(--tx)));}
 /* 🙋 들었어요! */
-#pane-homework .heard-btn{font-size:max(calc(15px*var(--tf)),calc(1.9vh*var(--tx)));
+:is(#pane-homework,#pane-reading) .heard-btn{font-size:max(calc(15px*var(--tf)),calc(1.9vh*var(--tx)));
   min-height:calc(var(--tap)*1.3);padding:0 2.6vh;}
 
 /* --- 🐾 다마고치 --- */
-#pane-homework .hw-say b{font-size:max(calc(12.5px*var(--tf)),calc(1.25vh*var(--tx)));}
-#pane-homework .hw-say span{font-size:max(calc(12px*var(--tf)),calc(1.16vh*var(--tx)));}
-#pane-homework .hw-pill{font-size:max(calc(11px*var(--tf)),calc(1.02vh*var(--tx)));}
-#pane-homework .hw-petpic{width:calc(11.5vh*(.75 + .25*var(--tx)));height:calc(11.5vh*(.75 + .25*var(--tx)));}
-#pane-homework .hw-mlb{font-size:max(calc(9.5px*var(--tf)),calc(1vh*var(--tx)));}
-#pane-homework .hw-meter b{font-size:max(calc(9.5px*var(--tf)),calc(1vh*var(--tx)));}
-#pane-homework .hw-mbar{height:max(calc(8px*var(--tf)),calc(.95vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-say b{font-size:max(calc(12.5px*var(--tf)),calc(1.25vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-say span{font-size:max(calc(12px*var(--tf)),calc(1.16vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-pill{font-size:max(calc(11px*var(--tf)),calc(1.02vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-petpic{width:calc(11.5vh*(.75 + .25*var(--tx)));height:calc(11.5vh*(.75 + .25*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-mlb{font-size:max(calc(9.5px*var(--tf)),calc(1vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-meter b{font-size:max(calc(9.5px*var(--tf)),calc(1vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-mbar{height:max(calc(8px*var(--tf)),calc(.95vh*var(--tx)));}
 /* 🌤️ 오늘의 감정 — 아이가 누르는 버튼 */
-#pane-homework .hw-mood{min-height:var(--tap2);border-radius:1.2vh;}
-#pane-homework .hw-mood .hw-mem{font-size:calc(2.1vh*var(--tx));}
-#pane-homework .hw-mood .hw-mnm{font-size:max(calc(10.5px*var(--tf)),calc(.95vh*var(--tx)));}
+:is(#pane-homework,#pane-reading) .hw-mood{min-height:var(--tap2);border-radius:1.2vh;}
+:is(#pane-homework,#pane-reading) .hw-mood .hw-mem{font-size:calc(2.1vh*var(--tx));}
+:is(#pane-homework,#pane-reading) .hw-mood .hw-mnm{font-size:max(calc(10.5px*var(--tf)),calc(.95vh*var(--tx)));}
 
 /* --- 넓은 화면: 내용이 길어지면 칸 안에서 스크롤(잘리지 않게) --- */
 @media (min-width:901px){
-  #pane-homework .hw-col{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;}
-  #pane-homework .hw-col::-webkit-scrollbar{display:none;}
-  #pane-homework .hw-col > .hw-card{flex:0 0 auto;}
-  #pane-homework .hw-col > .hw-listbox{flex:1 1 auto;min-height:calc(var(--tap)*3.2);}
+  :is(#pane-homework,#pane-reading) .hw-col{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;}
+  :is(#pane-homework,#pane-reading) .hw-col::-webkit-scrollbar{display:none;}
+  :is(#pane-homework,#pane-reading) .hw-col > .hw-card{flex:0 0 auto;}
+  :is(#pane-homework,#pane-reading) .hw-col > .hw-listbox{flex:1 1 auto;min-height:calc(var(--tap)*3.2);}
 }
 
 /* ============================ ⚙️ 설정 ============================ */
