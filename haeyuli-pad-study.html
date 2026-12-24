@@ -658,6 +658,9 @@ h1,h2,h3,h4,p,ul{margin:0}
 .vc-ico{font-size:19px;line-height:1.1}
 .vc-name{font-size:12px;font-weight:900;color:#1f2937;white-space:nowrap}
 .vc-sub{font-size:9.5px;font-weight:700;color:#8b95a8;line-height:1.25;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 스터디보드 영상 패널의 외부 웹보드 링크 카드 (같은 video-card 스타일, 두 칸 너비로 아래 줄에 나란히) */
+.video-card.link-card{grid-column:span 2}
+.video-card.link-card .vc-name{white-space:normal;line-height:1.15}
 /* 옷방 모달 */
 .ward-card{width:min(680px,100%)!important;text-align:left}
 .ward-top{display:flex;gap:14px;align-items:center;margin:4px 0 8px}
@@ -7919,6 +7922,10 @@ const V_CATS = [
   { id:'history', icon:'📜', name:'역사·전래', sub:'EBS 역사가 술술 · 전래동화' },
   { id:'english', icon:'🔤', name:'영어 영상', sub:'Numberblocks · Alphablocks 등' }
 ];
+const V_LINKS = [
+  { id:'pip-posy', icon:'🐰', name:'Pip and Posy 영어 극장', sub:'공식 24편 · 5초 플래시카드 168장 · 3지선다 퀴즈 · 마이크 말하기 · 자동 복습 덱', href:'https://jooyoung8989.github.io/wfe-bookshelf/pip-and-posy/' },
+  { id:'magic-hanja', icon:'🧙', name:'마법천자문 한자 극장', sub:'시즌1 본편 26화 · 한자 132장 · 5초 카드 · 퀴즈 · 말하기 · 복습 덱', href:'https://jooyoung8989.github.io/wfe-bookshelf/magic-hanja/' }
+];
 function renderVideoCards(){
   const box = $('#videoCards'); if (!box) return;
   const ph = phonicsInfoFor(currentPhonicsStep());
@@ -7926,7 +7933,9 @@ function renderVideoCards(){
   const cards = V_CATS.map(c => '<button type="button" class="video-card" data-vcat="' + c.id + '">' +
     '<span class="vc-ico">' + c.icon + '</span><span class="vc-name">' + c.name + '</span><span class="vc-sub">' + c.sub + ' · ' + (PAD_VIDEOS[c.id] || []).length + '편</span></button>').join('') +
     '<button type="button" class="video-card ph-card" data-vcat="phonics">' +
-    '<span class="vc-ico">🎬</span><span class="vc-name">오늘의 파닉스</span><span class="vc-sub">' + ph.week + '주차 ' + escHtml(ph.weekLabel) + ' · ' + phVids.length + '편</span></button>';
+    '<span class="vc-ico">🎬</span><span class="vc-name">오늘의 파닉스</span><span class="vc-sub">' + ph.week + '주차 ' + escHtml(ph.weekLabel) + ' · ' + phVids.length + '편</span></button>' +
+    V_LINKS.map(l => '<a class="video-card link-card" data-vlink="' + l.id + '" href="' + l.href + '" target="_blank" rel="noopener">' +
+      '<span class="vc-ico">' + l.icon + '</span><span class="vc-name">' + l.name + '</span><span class="vc-sub">' + l.sub + '</span></a>').join('');
   box.innerHTML = cards;
   const total = V_CATS.reduce((a, c) => a + (PAD_VIDEOS[c.id] || []).length, 0);
   const vc = $('#videoCount'); if (vc) vc.textContent = total + '편';
@@ -9465,7 +9474,7 @@ $('#shopModal').addEventListener('click', e => {
   if (e.target.closest('#btnShopUndo')){ shopUndo(); return; }
 });
 $('#videoCards').addEventListener('click', e => {
-  const b = e.target.closest('.video-card'); if (!b) return;
+  const b = e.target.closest('.video-card'); if (!b || b.classList.contains('link-card')) return;
   openVideoCategory(b.dataset.vcat);
 });
 $('#videoModal').addEventListener('click', e => {
