@@ -2757,6 +2757,29 @@ function jamoWordQFrom(pair){
 }
 const K_JAMO_WORD_Q = K_JAMO_WORD_SRC.map(jamoWordQFrom).filter(Boolean);
 
+/* 금요일 새 풀(2026-12-25): 자음·모음 카드를 합쳐 새 낱말의 첫 글자를 만든다 (30개)
+   기존 K_JAMO_SRC(30)·K_JAMO_WORD_SRC(30)·토·일 자모 풀과 글자·낱말 겹침 0 */
+const K_FRI_JAMO_SRC = [
+  ['새','새우'], ['너','너구리'], ['떡','떡볶이'], ['땅','땅콩'], ['선','선물'],
+  ['매','매미'], ['목','목욕'], ['방','방울'], ['벌','벌집'], ['밤','밤나무'],
+  ['뿌','뿌리'], ['생','생일'], ['세','세탁기'], ['숲','숲속'], ['스','스키'],
+  ['약','약국'], ['얼','얼음'], ['왕','왕관'], ['요','요리'], ['운','운동화'],
+  ['은','은하수'], ['잠','잠자리'], ['장','장미'], ['저','저울'], ['줄','줄넘기'],
+  ['진','진주'], ['참','참외'], ['채','채소'], ['콩','콩나물'], ['태','태양']
+];
+const K_FRI_JAMO_Q = K_FRI_JAMO_SRC.map(jamoWordQFrom).filter(Boolean);
+const FRI_KOREA_ANCHOR_ORD = ordinalOf('2026-12-25');
+function friKoreaRound(){
+  const day = ordinalOf(dateKey()) - FRI_KOREA_ANCHOR_ORD;
+  return Math.max(1, Math.floor(day / 7) + 1);
+}
+function buildFriKoreaSet(){
+  const r = friKoreaRound();
+  const out = shiftPool(K_FRI_JAMO_Q, r, 5, 0).map(q => cloneQ(q));
+  out.forEach(q => { if (q.jamo) q.jamo = { parts:q.jamo.parts.slice(), tiles:q.jamo.tiles.slice(), slots:q.jamo.slots }; });
+  return out;
+}
+
 /* 금요일 전용: 날짜(주)로 5문제씩 돌려 매주 새 문제가 나오게 한다 */
 const FRI_ANCHOR_ORD = ordinalOf('2026-12-18');
 function friWeekRound(){
@@ -3132,7 +3155,7 @@ function buildKoreaSet(wd, round){
   if (wd === 2) return buildTueKoreaSet();
   if (wd === 3) return buildWedKoreaSet();
   if (wd === 4) return buildThuKoreaSet();
-  if (wd === 5) return shiftPool(K_JAMO_WORD_Q, friWeekRound(), 5, 0);
+  if (wd === 5) return buildFriKoreaSet();
   if (wd === 6) return buildSatKoreaSet();
   if (wd === 0) return buildSunKoreaSet();
   const pools = [K_FINAL_Q, K_WONGOJI_Q, K_OPP_Q, K_MEAN_Q, K_SENT_Q];
@@ -3250,28 +3273,88 @@ function phBridgeQ(session, wi, seed){
   let qText, hint;
   if (session.soundLabel){
     qText = 'Which word has the **' + session.soundLabel + '** sound?';
-    hint = pick[0] + ' · ' + pick[2] + ' (' + (session.soundHint || session.soundLabel) + ')';
+    hint = '보기 낱말을 천천히 소리 내어 읽고 ‘' + (session.soundHint || session.soundLabel) + '’ 소리가 들리는 낱말을 골라요. 첫소리와 가운데 소리를 살펴봐요.';
   } else {
     qText = isSuffix ? ('Which word ends with **' + fam[0] + '**?') : ('Which word has **' + fam[0] + '**?');
-    hint = pick[0] + ' · ' + pick[2] + ' (' + fam[0] + ')';
+    hint = isSuffix ? ('보기 낱말의 끝부분 소리를 비교해 ‘' + fam[0] + '’와 같은 소리로 끝나는 낱말을 골라요.')
+      : ('보기 낱말 가운데 ‘' + fam[0] + '’ 소리가 들어 있는 낱말을 골라요. 소리 내어 읽어 보세요.');
   }
   const q = CA(qText, pick[0], wrongs, hint);
   q.say = qText.replace(/\*\*/g, '');
   return q;
 }
-function buildPhonicsBridgeSet(step){
+/* 금요일 날짜(주차) 새 문항: 같은 주차의 복습·맛보기 낱말로 소리 합치기·글자 수·첫소리·끝소리·라임 조건을 묻는 새 표현(기존 풀과 겹침 0) */
+function phFriAllWords(){
+  const out = [];
+  PH_WEEKS.forEach(wk => wk.sessions.forEach(se => (se.families || []).forEach(f => f[1].forEach(w => { if (out.indexOf(w[0]) < 0) out.push(w[0]); }))));
+  return out;
+}
+function phFriBridgeQ(session, wi, seed, ti){
+  const fams = (session && session.families) || [];
+  if (!fams.length) return null;
+  const rnd = rngFrom('ph-fri-bridge|' + seed);
+  const fam = fams[rint(rnd, 0, fams.length - 1)];
+  const words = fam[1].map(x => x[0]);
+  const word = words[rint(rnd, 0, words.length - 1)];
+  const rime = fam[0].charAt(0) === '-' ? fam[0].slice(1) : '';
+  const n = word.length, first = word.charAt(0), last = word.charAt(n - 1);
+  const onset = (rime && word.length > rime.length && word.slice(word.length - rime.length) === rime) ? word.slice(0, word.length - rime.length) : word.charAt(0);
+  const others = words.filter(x => x !== word);
+  const rhyme = others.length ? others[rint(rnd, 0, others.length - 1)] : word;
+  const type = ((ti % 4) + 4) % 4;
+  let qText, fits;
+  if (type === 0 && rime && onset && word.slice(0, word.length - rime.length) === onset){
+    qText = 'Sound it out: **' + onset + '** + **' + rime + '**. Which word is it?';
+    fits = w => (w === word);
+  } else if (type === 1){
+    qText = 'Which word has **' + n + '** letters and ends with **' + last + '**?';
+    fits = w => (w.length === n && w.charAt(w.length - 1) === last);
+  } else if (type === 2){
+    qText = 'Which word starts with **' + first + '** and has **' + n + '** letters?';
+    fits = w => (w.length === n && w.charAt(0) === first);
+  } else if (type === 3 && rhyme !== word && rime){
+    qText = 'Which word rhymes with **' + rhyme + '** and has **' + n + '** letters?';
+    fits = w => (w.length === n && w.slice(Math.max(0, w.length - rime.length)) === rime);
+  } else {
+    qText = 'Which word has **' + n + '** letters and starts with **' + first + '**?';
+    fits = w => (w.length === n && w.charAt(0) === first);
+  }
+  const pool = phFriAllWords();
+  const wrongs = [];
+  const pickWrong = sameLen => {
+    for (let k = 0; k < 400 && wrongs.length < 2; k++){
+      const w = pool[(hashStr(seed + '|fw' + sameLen + '|' + k) + k * 5) % pool.length];
+      if (w === word || wrongs.indexOf(w) >= 0) continue;
+      if (sameLen && Math.abs(w.length - n) > 1) continue;
+      if (fits(w)) continue;
+      wrongs.push(w);
+    }
+  };
+  pickWrong(true);
+  if (wrongs.length < 2) pickWrong(false);
+  if (wrongs.length < 2) return null;
+  const hint = '보기 낱말을 소리 내어 읽고 문제에 나온 소리와 글자 조건을 하나씩 확인해 보세요.';
+  const q = CA(qText, word, wrongs, hint);
+  q.say = qText.replace(/\*\*/g, '');
+  return q;
+}
+function buildPhonicsBridgeSet(step, fw){
   const info = phonicsInfoFor(step);
   const wi = info.week - 1;
   const cur = PH_WEEKS[wi];
   const ni = (wi + 1) % PH_WEEKS.length;
   const nx = PH_WEEKS[ni];
+  /* fw(금요일 날짜 주차)를 주면 같은 진도(step)라도 주마다 새 문항이 된다. 다른 요일의 회피 목록 계산(fw 없음)은 그대로 */
+  const wkSeed = fw ? ('|w' + fw) : '';
   const out = [];
   cur.sessions.slice(0, 3).forEach((s, i) => {
-    const q = phBridgeQ(s, wi, 'review|' + wi + '|' + i + '|' + info.cycle);
+    const q = fw ? phFriBridgeQ(s, wi, 'review|' + wi + '|' + i + '|' + info.cycle + wkSeed, fw + i)
+                : phBridgeQ(s, wi, 'review|' + wi + '|' + i + '|' + info.cycle);
     if (q) out.push(q);
   });
   nx.sessions.slice(0, 2).forEach((s, i) => {
-    const q = phBridgeQ(s, ni, 'preview|' + ni + '|' + i + '|' + info.cycle);
+    const q = fw ? phFriBridgeQ(s, ni, 'preview|' + ni + '|' + i + '|' + info.cycle + wkSeed, fw + i + 3)
+                : phBridgeQ(s, ni, 'preview|' + ni + '|' + i + '|' + info.cycle);
     if (q) out.push(q);
   });
   const base = buildPhonicsSet(step);
@@ -3467,7 +3550,7 @@ function buildEnglishSet(wd, round, phStep){
   const r = Math.max(1, round);
   /* 월·수·금은 내장 파닉스 커리큘럼(숏바울 → 롱바울 → 이중자음 → 이중모음)을 진도(step) 순서대로
      (금요일은 복습 + 다음 주 맛보기 연결 세트) */
-  if (wd === 5) return buildPhonicsBridgeSet(phStep || currentPhonicsStep());
+  if (wd === 5) return buildPhonicsBridgeSet(phStep || currentPhonicsStep(), friWeekRound());
   if (wd === 1) return buildMonPhonicsSet(phStep || currentPhonicsStep());
   if (wd === 3) return buildWedPhonicsSet(phStep || currentPhonicsStep());
   if (wd === 2) return buildTueEnglishSet(round);
@@ -3691,6 +3774,55 @@ function makeSenseItem(rnd, wide){
     const t = rint(rnd, 1, 9), o = rint(rnd, 1, 9);
     q = nq('10이 ' + t + '개, 1이 ' + o + '개인 수는 무엇일까요?', t * 10 + o,
       '십이 ' + koNum(t) + '개, 일이 ' + koNum(o) + '개인 수는 무엇일까요?', '10이 ' + t + '개면 ' + (t * 10) + '이에요. 1을 더해 보세요.');
+  }
+  q.helper = true; return q;
+}
+/* 금요일 전용 수감각·우표놀이(2026-12-25): 8종 모두 정답 0~99·helper true — ten-blocks 수모형·우표놀이 호환 */
+function makeFriSenseItem(rnd){
+  const v = rint(rnd, 0, 7);
+  let q;
+  if (v === 0){
+    const t = rint(rnd, 2, 8), o = rint(rnd, 1, 9);
+    q = nq('우표놀이: 10원 우표 ' + t + '장과 1원 우표 ' + o + '장을 붙였어요. 모두 몇 원일까요?', t * 10 + o,
+      '우표놀이! 십 원 우표가 ' + koNum(t) + '장, 일 원 우표가 ' + koNum(o) + '장 있어요. 모두 몇 원일까요?',
+      '10원 우표부터 10, 20, 30 세고 1원 우표를 더해요.');
+  } else if (v === 1){
+    const t = rint(rnd, 2, 8), o = rint(rnd, 1, 9);
+    const n = t * 10 + o;
+    q = nq('우표놀이: 10원 우표 ' + t + '장을 붙였더니 모두 ' + n + '원이 되었어요. 1원 우표는 몇 장 붙였을까요?', o,
+      '우표놀이! 십 원 우표 ' + koNum(t) + '장을 붙였더니 모두 ' + koNum(n) + '원이 되었어요. 일 원 우표는 몇 장 붙였을까요?',
+      '10원 우표 ' + t + '장은 ' + (t * 10) + '원이에요. ' + n + '원에서 모자란 만큼이 1원 우표예요.');
+  } else if (v === 2){
+    const t = rint(rnd, 2, 8), o = rint(rnd, 1, 9);
+    q = nq('수모형을 10개씩 ' + t + '줄, 낱개 ' + o + '개 놓았어요. 모두 몇 개일까요?', t * 10 + o,
+      '수모형을 열 개씩 ' + koNum(t) + '줄, 낱개 ' + koNum(o) + '개 놓았어요. 모두 몇 개일까요?',
+      '10모형이 ' + t + '개면 ' + (t * 10) + '이에요. 낱개를 더해 보세요.');
+  } else if (v === 3){
+    const t = rint(rnd, 2, 8), o = rint(rnd, 1, 9);
+    const n = t * 10 + o;
+    q = nq('구슬 ' + n + '개를 10개씩 묶으면 10개 묶음은 모두 몇 묶음일까요?', t,
+      '구슬 ' + koNum(n) + '개를 열 개씩 묶으면 십 개 묶음이 몇 묶음일까요?',
+      '10개씩 세어 보세요. ' + n + '에서 10을 몇 번 뺄 수 있을까요?');
+  } else if (v === 4){
+    const a = rint(rnd, 2, 9);
+    q = nq('‘' + a + '’에 몇을 더하면 10이 될까요?', 10 - a,
+      koNum(a) + '에 얼마를 더하면 열이 될까요?', '10모형 하나에 1모형을 몇 개 더 놓으면 10이 될까요?');
+  } else if (v === 5){
+    const n = rint(rnd, 12, 89);
+    q = nq('‘' + n + '’에서 10모형 하나를 빼면 얼마가 될까요?', n - 10,
+      koNum(n) + '에서 십 모형 하나를 빼면 얼마가 될까요?', '10모형 하나를 빼면 10만큼 작아져요.');
+  } else if (v === 6){
+    const s = rint(rnd, 1, 6) * 10;
+    q = nq('10씩 커지는 수: ' + s + ' → ' + (s + 10) + ' → ' + (s + 20) + ' → 다음 수는 무엇일까요?', s + 30,
+      '열씩 커지는 수예요. ' + koNum(s) + ', ' + koNum(s + 10) + ', ' + koNum(s + 20) + ', 다음 수는 무엇일까요?',
+      '10씩 커지니까 ' + (s + 20) + '에서 10만큼 더 가요.');
+  } else {
+    let a = rint(rnd, 1, 9), b = rint(rnd, 1, 9);
+    if (a === b) b = (b % 9) + 1;
+    const big = Math.max(a, b) * 10 + Math.min(a, b);
+    q = nq('수 카드 ‘' + a + '’, ‘' + b + '’ 두 장을 한 번씩 써서 만들 수 있는 가장 큰 두 자리 수는 무엇일까요?', big,
+      '수 카드 ' + koNum(a) + '와 ' + koNum(b) + '를 한 번씩 써서 만들 수 있는 가장 큰 두 자리 수는 무엇일까요?',
+      '큰 숫자를 십의 자리에, 작은 숫자를 일의 자리에 놓아 보세요.');
   }
   q.helper = true; return q;
 }
@@ -4243,7 +4375,7 @@ function buildMathSet(wd, round){
   if (wd === 2){ const rnd = rngFrom('math|sub|tue|d' + tueWeekRound() + '|r' + r); return fillUnique(() => makeTueSubItem(rnd), 5, rnd); }
   if (wd === 3){ const rnd = rngFrom('math|big|wed|d' + wedWeekRound() + '|r' + r); return fillUnique(() => makeWedBigNumItem(rnd), 5, rnd); }
   if (wd === 4){ const rnd = rngFrom('math|clock|thu|d' + thuWeekRound() + '|r' + r); return fillUnique(() => makeThuClockItem(rnd), 5, rnd, q => q.ans + '|' + q.art); }
-  if (wd === 5){ const rnd = rngFrom('math|sense|d' + friWeekRound() + '|r' + r); return fillUnique(() => makeSenseItem(rnd, true), 5, rnd); }
+  if (wd === 5){ const rnd = rngFrom('math|frisens|d' + friKoreaRound() + '|r' + r); return fillUnique(() => makeFriSenseItem(rnd), 5, rnd); }
   if (wd === 6) return buildSatMathSet(round);
   if (wd === 0) return buildSunMathSet(round);
   const rnd = rngFrom('math|mix|' + wd + '|' + r);
@@ -4523,6 +4655,11 @@ const THU_BOOK_SKIP = ['다빈치', '생텍쥐페리', '파브르', '에디슨',
   '무당벌레 반짝이', '달이 별이의 우리나라 여행', '신기한 물건 가게', '꾀보 칸칠', '설탕 생쥐', '다람쥐 공주님의 신랑감 찾기',
   '구리구리 톡톡 복숭아 저금통', '옛날에도 과자를 먹었을까', '세상을 바꾼 중국의 네 가지 발명',
   '물고기꼬리', '우렁이 색시', '박죽이', '방귀 며느리', '파릇파릇', '시골로 간 뚱보'];
+/* 금요일은 최근 학습지 추천책(12-18~24)과 저녁 책 알림(12-09~24)을 건너뛰고 솔루토이 수학 2권 《한솔이와 두솔이의 용돈 모으기》를 고른다 */
+const FRI_BOOK_SKIP = ['삼 년 고개', '하얀 겨울의 산과 들', '파브르', '산타 할아버지를 기다리며', '한글날에 만난 무영이', '한 걸음 한 걸음',
+  '무당벌레 반짝이', '달이 별이의 우리나라 여행', '신기한 물건 가게', '꾀보 칸칠', '설탕 생쥐', '다람쥐 공주님의 신랑감 찾기',
+  '구리구리 톡톡 복숭아 저금통', '옛날에도 과자를 먹었을까', '세상을 바꾼 중국의 네 가지 발명', '세종, 백성을 위해',
+  '물고기꼬리', '우렁이 색시', '박죽이', '방귀 며느리', '파릇파릇', '시골로 간 뚱보', '박수근'];
 /* 수요일은 최근 학습지 추천책(12-18~22)과 저녁 책 알림(12-09~22)을 건너뛰고 꼬잉꼬잉 이솝극장과 철학동화·세계 옛이야기에서 고른다 */
 const WED_BOOK_SKIP = ['삼 년 고개', '하얀 겨울의 산과 들', '파브르', '산타 할아버지를 기다리며', '한글날에 만난 무영이', '한 걸음 한 걸음',
   '무당벌레 반짝이', '달이 별이의 우리나라 여행', '신기한 물건 가게', '꾀보 칸칠', '설탕 생쥐', '다람쥐 공주님의 신랑감 찾기',
@@ -4531,7 +4668,7 @@ function bookForDay(dateStr, wd){
   /* 완료 체크한 책만 다음 권으로: 날짜와 상관없이 아직 '다 읽었어요' 체크하지 않은 첫 책을 이어서 추천 */
   const list = bookPoolForWd(wd);
   const read = (typeof S !== 'undefined' && S && S.read) ? S.read : {};
-  const skip = (wd === 1) ? MON_BOOK_SKIP : (wd === 2 ? TUE_BOOK_SKIP : (wd === 3 ? WED_BOOK_SKIP : (wd === 4 ? THU_BOOK_SKIP : [])));
+  const skip = (wd === 1) ? MON_BOOK_SKIP : (wd === 2 ? TUE_BOOK_SKIP : (wd === 3 ? WED_BOOK_SKIP : (wd === 4 ? THU_BOOK_SKIP : (wd === 5 ? FRI_BOOK_SKIP : []))));
   for (let i = 0; i < list.length; i++){
     const b = list[i];
     if (read[b[0] + '|' + b[2]]) continue;
@@ -6327,7 +6464,23 @@ const NAT_SCENES = {
   pandaBamboo: () => _natEmoji('🐼', '#f2fbf4', '대나무를 좋아하는 판다', '<text x="140" y="86" font-size="26">🎋</text>'),
   squirrelAcorn: () => _natEmoji('🐿️', '#f2fbf4', '도토리를 좋아하는 다람쥐', '<text x="140" y="86" font-size="26">🌰</text>'),
   wingsYes: () => _natEmoji('🦋', '#eaf4ff', '날개가 있는 동물', '<text x="142" y="84" font-size="24">🐦</text>'),
-  wingsNo: () => _natEmoji('🐘', '#fff8ec', '날개가 없는 동물', '<text x="142" y="84" font-size="24">🐰</text>')
+  wingsNo: () => _natEmoji('🐘', '#fff8ec', '날개가 없는 동물', '<text x="142" y="84" font-size="24">🐰</text>'),
+  /* 새 자연·동물 관찰 카드 (이모지 장면 — 새 이미지 없음) */
+  animalFeetDuck: () => _natEmoji('🦆', '#eaf7ff', '물갈퀴 발이 있는 오리', '<text x="132" y="90" font-size="24">💦</text>'),
+  animalFeetBear: () => _natEmoji('🐻', '#fff6e6', '발이 큰 곰', '<text x="138" y="88" font-size="22">🦶</text>'),
+  animalFeetBird: () => _natEmoji('🐦', '#eaf4ff', '나뭇가지에 앉은 새', '<text x="140" y="88" font-size="24">🌳</text>'),
+  animalEarsRabbit: () => _natEmoji('🐰', '#f2fbf4', '귀가 긴 토끼', '<text x="140" y="88" font-size="22">🥕</text>'),
+  animalEarsElephant: () => _natEmoji('🐘', '#fff8ec', '귀가 큰 코끼리'),
+  animalEarsCat: () => _natEmoji('🐱', '#fff8ec', '귀가 뾰족한 고양이'),
+  animalNest: () => _natEmoji('🪺', '#fff8ec', '나뭇가지로 만든 둥지', '<text x="90" y="34" text-anchor="middle" font-size="20">🥚🥚</text>'),
+  animalHive: () => _natEmoji('🍯', '#fffbe8', '벌집', '<text x="136" y="84" font-size="26">🐝</text>'),
+  animalWeb: () => _sciSvg(_sciBg('#eef4ff') + '<g stroke="#7d8aa8" stroke-width="3" fill="none"><circle cx="90" cy="56" r="34"/><circle cx="90" cy="56" r="22"/><circle cx="90" cy="56" r="10"/><line x1="90" y1="12" x2="90" y2="100"/><line x1="46" y1="56" x2="134" y2="56"/><line x1="58" y1="24" x2="122" y2="88"/><line x1="122" y1="24" x2="58" y2="88"/></g><text x="126" y="90" font-size="22">🕷️</text>', '거미줄'),
+  animalEyesOwl: () => _sciSvg(_sciBg('#2b3a67') + '<circle cx="146" cy="26" r="14" fill="#ffe066"/><text x="90" y="84" text-anchor="middle" font-size="50">🦉</text>', '밤에도 잘 보는 부엉이의 눈'),
+  animalEyesEagle: () => _natEmoji('🦅', '#eaf4ff', '멀리까지 보는 독수리의 눈', '<ellipse cx="38" cy="30" rx="18" ry="8" fill="#fff"/>'),
+  animalEyesCat: () => _natEmoji('🐱', '#fff8ec', '어두운 곳에서도 잘 보는 고양이의 눈'),
+  animalHornsDeer: () => _natEmoji('🦌', '#f2fbf4', '가지처럼 뻗은 사슴의 뿔'),
+  animalHornsGoat: () => _natEmoji('🐐', '#fff8ec', '뒤로 굽은 염소의 뿔'),
+  animalHornsRhino: () => _natEmoji('🦏', '#fff6e6', '코 위에 뿔이 있는 코뿔소')
 };
 function natScene(key){ if (NAT_SCENES[key]) return NAT_SCENES[key](); return (typeof SC3D_MAP !== 'undefined' && SC3D_MAP[key]) ? s3dScene(key) : ''; }
 /* ═══════════ 3D 과학·자연 관찰 그림판 카드 ═══════════ */
@@ -6609,6 +6762,16 @@ const NAT_DND = [
     cells:[ { key:'calf', label:'송아지', icon:'🐄', scene:'cowScene', caption:'소의 새끼예요' }, { key:'puppy', label:'강아지', icon:'🐶', scene:'puppy', caption:'개의 새끼예요' }, { key:'chick', label:'병아리', icon:'🐣', scene:'chick', caption:'닭의 새끼예요' } ] },
   { key:'insect-garden', title:'꽃밭에서 만나는 곤충에 이름을 붙여 보세요', hint:'나비는 꽃 사이를 날고, 꿀벌은 꽃가루를 옮기고, 개미는 땅 위를 기어 다녀요.',
     cells:[ { key:'butterfly', label:'나비', icon:'🦋', scene:'butterfly', caption:'꽃 사이를 날아요' }, { key:'bee', label:'꿀벌', icon:'🐝', scene:'beeFlower', caption:'꽃가루를 옮겨요' }, { key:'ant', label:'개미', icon:'🐜', scene:'headAnt', caption:'땅 위를 기어 다녀요' } ] },
+  { key:'animal-feet', title:'동물의 발을 보고 누구인지 붙여 보세요', hint:'오리는 발가락 사이에 물갈퀴가 있어 헤엄을 잘 치고, 곰은 발이 아주 크고 발톱이 날카로워요. 새는 가느다란 발가락으로 나뭇가지를 꽉 잡아요.',
+    cells:[ { key:'duck', label:'오리', icon:'🦆', scene:'animalFeetDuck', caption:'발가락 사이에 물갈퀴가 있어요' }, { key:'bear', label:'곰', icon:'🐻', scene:'animalFeetBear', caption:'발이 아주 크고 발톱이 날카로워요' }, { key:'bird', label:'새', icon:'🐦', scene:'animalFeetBird', caption:'가느다란 발가락으로 나뭇가지를 잡아요' } ] },
+  { key:'animal-ears', title:'동물의 귀를 보고 누구인지 붙여 보세요', hint:'토끼는 귀가 길어요. 코끼리는 귀가 아주 크고 넓어서 부채처럼 펄럭여요. 고양이는 귀가 뾰족하고 쫑긋해요.',
+    cells:[ { key:'rabbit', label:'토끼', icon:'🐰', scene:'animalEarsRabbit', caption:'귀가 아주 길어요' }, { key:'elephant', label:'코끼리', icon:'🐘', scene:'animalEarsElephant', caption:'귀가 크고 넓어요' }, { key:'cat', label:'고양이', icon:'🐱', scene:'animalEarsCat', caption:'귀가 뾰족해요' } ] },
+  { key:'animal-builders', title:'동물이 만드는 집에 이름을 붙여 보세요', hint:'새는 나뭇가지로 둥지를 짓고, 꿀벌은 벌집을 만들고, 거미는 실로 거미줄을 짜요.',
+    cells:[ { key:'nest', label:'둥지', icon:'🪺', scene:'animalNest', caption:'새가 나뭇가지로 지어요' }, { key:'hive', label:'벌집', icon:'🍯', scene:'animalHive', caption:'꿀벌이 만들어요' }, { key:'web', label:'거미줄', icon:'🕸️', scene:'animalWeb', caption:'거미가 실로 짜요' } ] },
+  { key:'animal-eyes', title:'동물의 눈을 보고 누구인지 붙여 보세요', hint:'부엉이는 밤에 잘 보이는 크고 둥근 눈, 독수리는 멀리까지 보는 눈, 고양이는 어두운 곳에서도 잘 보이는 눈을 가졌어요.',
+    cells:[ { key:'owl', label:'부엉이', icon:'🦉', scene:'animalEyesOwl', caption:'밤에도 잘 보여요' }, { key:'eagle', label:'독수리', icon:'🦅', scene:'animalEyesEagle', caption:'높은 하늘에서 멀리 봐요' }, { key:'cat', label:'고양이', icon:'🐱', scene:'animalEyesCat', caption:'어두운 곳에서도 잘 보여요' } ] },
+  { key:'animal-horns', title:'동물의 뿔을 보고 누구인지 붙여 보세요', hint:'사슴은 가지처럼 뻗은 뿔, 염소는 뒤로 굽은 뿔, 코뿔소는 코 위에 뿔이 하나 있어요.',
+    cells:[ { key:'deer', label:'사슴', icon:'🦌', scene:'animalHornsDeer', caption:'가지처럼 뻗은 뿔' }, { key:'goat', label:'염소', icon:'🐐', scene:'animalHornsGoat', caption:'뒤로 굽은 뿔' }, { key:'rhino', label:'코뿔소', icon:'🦏', scene:'animalHornsRhino', caption:'코 위에 뿔이 하나' } ] },
   { key:'egg-vs-baby', title:'알을 낳는 동물과 새끼를 낳는 동물을 구분해 붙여 보세요', hint:'닭과 개구리는 알을 낳고, 강아지와 고양이는 새끼를 낳아요.',
     cells:[ { key:'egg', label:'알을 낳아요', icon:'🥚', scene:'eggNest', caption:'둥지에 알이 있어요' }, { key:'baby', label:'새끼를 낳아요', icon:'🐶', scene:'puppy', caption:'강아지가 태어났어요' } ] },
   { key:'egg-animals', title:'알에서 태어난 동물에 이름을 붙여 보세요', hint:'병아리는 닭이 낳은 알에서, 올챙이는 개구리 알에서, 아기 물고기는 물고기 알에서 태어나요.',
@@ -6657,7 +6820,7 @@ const NAT_DND = [
     'bee-work','legs','bird-body','seasons-nat','egg-animals',
     'move','animal-homes2','day-night-animals','animal-snack','body-cover'];
   const all = order.filter(k => k.indexOf('week:') !== 0); /* 자리표시 제거 */
-  const keyList = ['plant-parts','seed-grow','farm-animals','animal-babies','insect-garden','egg-vs-baby','butterfly-life','herb-carn','animal-homes','insect-body','frog-life','wings-or-not','what-eat','hibernation','homes3','bee-work','legs','bird-body','seasons-nat','egg-animals','move','animal-homes2','day-night-animals','animal-snack','body-cover'];
+  const keyList = ['plant-parts','seed-grow','farm-animals','animal-babies','insect-garden','animal-feet','animal-ears','animal-builders','animal-eyes','animal-horns','egg-vs-baby','butterfly-life','herb-carn','animal-homes','insect-body','frog-life','wings-or-not','what-eat','hibernation','homes3','bee-work','legs','bird-body','seasons-nat','egg-animals','move','animal-homes2','day-night-animals','animal-snack','body-cover'];
   const byKey = {}; NAT_DND.forEach(q => { byKey[q.key] = q; });
   const sorted = [];
   keyList.forEach(k => { if (byKey[k]){ sorted.push(byKey[k]); delete byKey[k]; } });
@@ -6948,6 +7111,10 @@ function buildThuFiguresSet(){
 }
 /* 📖 독후 워크지 데이터: 빨간펜 추천책 주제별 확인 퀴즈 + 생각 질문 (없는 책은 시리즈 맞춤 기본 워크지) */
 const WB_TOPICS = [
+  { k:['한솔이','용돈 모으기'], emoji:'💰', qs:[
+      ['《한솔이와 두솔이의 용돈 모으기》에서 한솔이와 두솔이가 설날 세배를 하러 간 곳은 어디일까요?', ['시골 할아버지 댁','백화점','놀이공원'], '시골 할아버지 댁', '한솔이와 두솔이는 설날 시골 할아버지 댁에 세배하러 갔어요.'],
+      ['백 원짜리 동전 10개를 바꾸면 무엇이 될까요?', ['천 원짜리 1장','만 원짜리 1장','오백 원짜리 1장'], '천 원짜리 1장', '백 원이 10개 모이면 천 원이에요.']
+    ], prompt:'《한솔이와 두솔이의 용돈 모으기》를 읽고, 용돈을 아껴 쓰려면 어떻게 해야 할지 써 보고, 내가 모으고 싶은 것과 그 까닭도 적어 보세요.' },
   { k:['박수근'], emoji:'🎨', qs:[
       ['《소박한 이웃을 그린 화가 박수근》에서 박수근이 그림에 많이 그린 사람들은 누구일까요?', ['시장 사람들과 빨래터 아낙네 같은 소박한 이웃','우주를 여행하는 우주인','컴퓨터 게임을 하는 로봇'], '시장 사람들과 빨래터 아낙네 같은 소박한 이웃', '박수근은 시장 사람들, 빨래터 아낙네처럼 소박한 이웃을 그렸어요.'],
       ['박수근의 그림은 어떤 느낌으로 그려졌을까요?', ['나무껍질이나 바위처럼 거칠고 두툼한 질감','사진처럼 매끈하고 반들반들한 느낌','검은 펜으로만 또박또박 쓴 글씨'], '나무껍질이나 바위처럼 거칠고 두툼한 질감', '박수근은 나무껍질이나 바위처럼 거친 질감으로 그림을 그렸어요.']
