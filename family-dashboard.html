@@ -4491,11 +4491,23 @@ html,body{background:#F6F7F9 !important;}
     var doc = { v:1, notes:notes, at:Math.max(Number(cur && cur.at) || 0, Number(cloud.at) || 0, 1) };
     if (JSON.stringify(doc) !== JSON.stringify(cur)) writeJSON(KEY_MOMNOTE, doc);
   }
+  /* 가족 문서(haeyuli-<코드>)를 GET 으로 읽어 합친 뒤 PUT 하는 일을 한 줄로 세우는 큐.
+     bSyncNow 와 HWPLAN.wbPush(문제집 쪽수 역전송)가 동시에 읽고 쓰며 서로의 변경을 덮어쓰지 않게 한다 */
+  var bDocQ = (window.FAMDOCQ = window.FAMDOCQ || { p: Promise.resolve() });
+  function bDocLock(fn){
+    var run = function(){ return Promise.resolve().then(fn); };
+    var next = bDocQ.p.then(run, run);
+    bDocQ.p = next.then(function(){}, function(){});
+    return next;
+  }
+  window.FAMDOCQ.lock = bDocLock;
   function bSyncNow(manual){
     var code = boardCode();
     if (!code) { if (manual) toastMsg("가족 코드를 먼저 연결해 주세요"); updateMoneyHint(); return Promise.resolve(false); }
     if (bSync.busy) return Promise.resolve(false);
     bSync.busy = true;
+    /* 문제집 쪽수 역전송(wbPush)이 진행 중이면 같은 큐에서 끝난 뒤에 읽는다 */
+    return bDocLock(function(){
     return mbGet(code).then(function(cloud){
       var cdoc = (cloud && typeof cloud === "object") ? cloud : null;
       var remote = (cdoc && cdoc.money && typeof cdoc.money === "object") ? cdoc.money : { piggy:0, bank:[], log:[] };
@@ -4509,7 +4521,7 @@ html,body{background:#F6F7F9 !important;}
       /* ⭐ 별도 같은 문서(haeyuli-<코드>)의 stars·sled 를 스터디 보드와 똑같은 규칙으로 맞춘다 */
       var stM = bMergeStars(starState, ledger, cdoc && cdoc.stars, cdoc && cdoc.sled);
       /* 📝 오늘의 숙제 체크도 같은 문서(haeyuli-<코드>)로 — 스터디 보드와 똑같은 규칙으로 합친다 */
-      var hwM = null, planChanged = false, hwCarry = null;
+      var hwM = null, planChanged = false, hwCarry = null, wbPushDoc = null;
       try {
         if (window.HWPLAN){
           hwM = HWPLAN.mergePlanLocal(cdoc && cdoc.hwplan, cdoc && cdoc.hwplanUn);
@@ -4519,6 +4531,8 @@ html,body{background:#F6F7F9 !important;}
           HWPLAN.adoptPlans(cdoc && cdoc.wb, cdoc && cdoc.padplan);
           if (HWPLAN.mergeWbCloud(cdoc && cdoc.wb)) planChanged = true;
           if (HWPLAN.mergePadpCloud(cdoc && cdoc.padplan)) planChanged = true;
+          /* 이 기기에 클라우드보다 새 at 의 문제집 쪽수(해율이가 스위치를 누른 것)가 있을 때만 합쳐 올린다 */
+          if (HWPLAN.wbCloudPushDoc) wbPushDoc = HWPLAN.wbCloudPushDoc(cdoc && cdoc.wb);
         }
       } catch(e){ hwM = null; }
       /* 👍 엄마 도장 · 📷 인증 사진 · 🔊 엄마 목소리 · ☀️🌙 시간대 — 부모 페이지·보드와 함께 */
@@ -4554,6 +4568,8 @@ html,body{background:#F6F7F9 !important;}
       var doc = {};
       if (cdoc) for (var k in cdoc) if (Object.prototype.hasOwnProperty.call(cdoc, k)) doc[k] = cdoc[k];
       doc.v = 1; doc.code = code; doc.money = merged;
+      /* ☁️ 문제집 쪽수 역전송 — 다른 필드는 cdoc 그대로 두고 wb 필드만 바꿔 올린다 (없으면 클라우드 wb 그대로) */
+      if (wbPushDoc) doc.wb = wbPushDoc;
       /* ⭐ 별 — 총합만 올리면 보드에 있던 earned·spent 가 사라지므로 함께 맞춰 올린다 */
       var cs0 = (cdoc && cdoc.stars && typeof cdoc.stars === "object") ? cdoc.stars : null;
       var stE0 = Math.max(0, Math.round(Number(cs0 && cs0.earned) || 0));
@@ -4599,6 +4615,7 @@ html,body{background:#F6F7F9 !important;}
         (!hwCarry || JSON.stringify(cdoc.carry || null) === JSON.stringify(hwCarry)) &&
         JSON.stringify(cdoc.kidrec || null) === JSON.stringify(doc.kidrec || null) &&
         JSON.stringify(cdoc.seen || null) === JSON.stringify(doc.seen || null) &&
+        !wbPushDoc &&
         attSame;
       /* 🧹 가족 문서 64KB 한도 — 55KB 를 넘으면 오래된 기록을 정리한다 */
       var trimmedDoc = null;
@@ -4619,6 +4636,7 @@ html,body{background:#F6F7F9 !important;}
       updateMoneyHint();
       if (manual) toastMsg(r ? "🔄 스터디 보드·부모 페이지의 용돈·별을 맞췄어요" : "동기화하지 못했어요 · 인터넷을 확인해 주세요");
       return r;
+    });
     });
   }
   function bPushSoon(){
@@ -6534,6 +6552,7 @@ html,body{background:#F6F7F9 !important;}
       for (var i = 0; i < log.length; i++) if (log[i] && log[i].rid === rid) return false;
       return moneyApply(500, "📅 오늘 숙제 다 함", { rid:rid });
     },
+    boardCode: boardCode,
     hwPush: function(){ try { bPushSoon(); } catch(e){} },
     hwSync: function(){ try { return bSyncNow(false); } catch(e){ return null; } },
     hwStars: function(){ return starState.total; },
@@ -10762,6 +10781,115 @@ function wbRollback(id, dateKey){
   w.at = Date.now(); wbSave(d); return true;
 }
 
+/* ---------------- ☁️ 문제집 쪽수 역전송 (가족 문서 doc.wb) ----------------
+   · 해율이가 문제집 스위치를 누르면(wbAdvance/wbRollback 이 true) 바뀐 항목(cur·adv·at)을
+     가족 문서 haeyuli-<코드> 의 wb 필드에만 올린다.
+   · 토글 직후 최신 문서를 먼저 GET 해 mergeWbCloud 규칙(id 별 최신 at)으로 합친 뒤 wb 필드만 교체해 PUT —
+     rbRead·rbLog·books·shelves·money·stars·hwplan·carry·kidrec 등 다른 필드는 손대지 않고 그대로 둔다.
+   · GET→PUT 구간은 bDocLock(FAMDOCQ)으로 bSyncNow 와 한 줄로 세워 서로의 변경을 덮어쓰지 않는다 */
+var WB_PUSH = { timer:null, busy:false, last:0, err:"", ok:0 };
+var WB_API = "https://mantledb.sh/v2/";
+function wbEmptyDoc(){ return { v:1, list:[], del:{} }; }
+/* 문제집 목록 두 개를 id 별 최신 at 기준으로 합친다 (wbMerged·mergeWbCloud 와 같은 규칙) */
+function wbMergeTwo(localWb, cloudWb){
+  var a = (localWb && typeof localWb === "object" && !Array.isArray(localWb)) ? localWb : null;
+  var b = (cloudWb && typeof cloudWb === "object" && !Array.isArray(cloudWb)) ? cloudWb : null;
+  var map = {}, order = [];
+  function put(x){
+    var w = wbNorm(x), prev = map[w.id];
+    if (!prev){ map[w.id] = w; order.push(w.id); }
+    else if (num(w.at) > num(prev.at)) map[w.id] = w;
+  }
+  if (a && Array.isArray(a.list)) a.list.forEach(put);
+  if (b && Array.isArray(b.list)) b.list.forEach(put);
+  var del = {}, k;
+  [a, b].forEach(function(src){
+    var d = obj(src && src.del);
+    for (k in d) del[k] = Math.max(num(del[k]), num(d[k]));
+  });
+  var out = [];
+  order.forEach(function(id){
+    var w = map[id];
+    if (!w) return;
+    if (del[id] && del[id] >= num(w.at)) return;      /* ✝️ 지운 문제집 */
+    out.push(w);
+  });
+  return { v:1, list:out, del:del };
+}
+/* 문제집 목록이 같은지 — 키 순서에 흔들리지 않게 정리한 서명으로 비교 */
+function wbSig(wb){
+  var l = (wb && Array.isArray(wb.list)) ? wb.list : [], d = obj(wb && wb.del);
+  var arr = l.map(function(x){
+    var w = wbNorm(x), av = obj(w.adv);
+    var ak = Object.keys(av).sort().map(function(k){
+      var e = obj(av[k]);
+      return k + ":" + num(e.from, -1) + "-" + num(e.to, -1);
+    }).join(",");
+    return [w.id, w.nm, w.sub, w.total, w.cur, w.daily, w.days.join("/"), w.hw, w.slot, w.at,
+      w.alerted, w.dismissed, ak, w.cover, w.coverAsk, w.startDate].join("|");
+  }).sort();
+  var dk = Object.keys(d).sort().map(function(k){ return k + "=" + num(d[k]); }).join(",");
+  return arr.join("\n") + "\n#del:" + dk;
+}
+/* 로컬에 클라우드보다 새 at 을 가진 문제집 항목이 있을 때만 그 병합 결과를 돌려준다 (없으면 null) */
+function wbCloudPushDoc(cloudWb){
+  var cm = wbMergeTwo(wbEmptyDoc(), cloudWb);
+  var all = wbMergeTwo(wbMerged(), cm);
+  return wbSig(all) === wbSig(cm) ? null : all;
+}
+function wbDocLock(fn){
+  try { if (window.FAMDOCQ && window.FAMDOCQ.lock) return window.FAMDOCQ.lock(fn); } catch(e){}
+  return Promise.resolve().then(fn);
+}
+function wbPushSoon(){
+  clearTimeout(WB_PUSH.timer);
+  WB_PUSH.timer = setTimeout(function(){ try { wbPushNow(); } catch(e){} }, 40);
+}
+/* 토글 직후: GET 최신 문서 → id 별 최신 at 으로 병합 → wb 필드만 교체해 PUT */
+function wbPushNow(){
+  var code = "";
+  try { code = (window.YULI && YULI.boardCode) ? String(YULI.boardCode() || "").toUpperCase() : ""; } catch(e){}
+  if (!code) return Promise.resolve(false);
+  var ns = "haeyuli-" + code.toLowerCase();
+  WB_PUSH.busy = true;
+  return wbDocLock(function(){
+    return fetch(WB_API + encodeURIComponent(ns) + "/data?t=" + Date.now(), { cache:"no-store", mode:"cors" })
+      .then(function(r){
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function(cloud){
+        var cdoc = (cloud && typeof cloud === "object" && !Array.isArray(cloud)) ? cloud : null;
+        /* 1) 방금 받은 클라우드 wb 를 이 기기에도 합친다 (부모가 동시에 고친 다른 책은 그대로 남는다) */
+        var mergedLocal = mergeWbCloud(cdoc && cdoc.wb);
+        /* 2) 이 기기 + 클라우드 wb 를 id 별 최신 at 으로 다시 합친다 */
+        var merged = wbMergeTwo(wbMerged(), cdoc && cdoc.wb);
+        if (!merged.list.length && !Object.keys(merged.del).length) return false;
+        /* 3) 클라우드 wb 와 이미 같으면 PUT 생략 */
+        if (cdoc && wbSig(merged) === wbSig(cdoc.wb)){ WB_CLOUD = cdoc.wb; return false; }
+        /* 4) 기존 문서의 다른 필드는 그대로 두고 wb 필드만 교체한다 */
+        var doc = {};
+        if (cdoc) for (var k in cdoc) if (Object.prototype.hasOwnProperty.call(cdoc, k)) doc[k] = cdoc[k];
+        if (!cdoc){ doc.v = 1; doc.code = code; doc.at = Date.now(); }
+        doc.wb = merged;
+        return fetch(WB_API + encodeURIComponent(ns) + "/data", {
+          method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(doc)
+        }).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return true; })
+          .then(function(){
+            WB_CLOUD = merged;
+            var loc = wbLoad();
+            if (wbSig(loc) !== wbSig(merged)) wbSave(merged);
+            WB_PUSH.last = Date.now(); WB_PUSH.ok++; WB_PUSH.err = "";
+            if (mergedLocal) { try { cloudApplied(); } catch(e){} }   /* 부모가 바꾼 다른 문제집도 화면에 반영 */
+            return true;
+          });
+      });
+  }).then(function(r){ WB_PUSH.busy = false; return r; }, function(e){
+    WB_PUSH.busy = false; WB_PUSH.err = String((e && e.message) || e || "오류");
+    return false;
+  });
+}
+
 /* ---------------- ➡️ 미룬 숙제 (haeyuli.hwcarry.v1) ---------------- */
 function carryLoad(){
   var v = rd(K.carry, null);
@@ -12194,18 +12322,19 @@ function toggle(id){
   if (!it) return;
   if (it.moved){ postpone(id); return; }        /* 내일로 미룬 숙제를 누르면 되돌리기 */
   var isWb = String(id).indexOf("wb:") === 0;
+  var wbChanged = false;
   if (!s[d] || typeof s[d] !== "object") s[d] = {};
   var nowOn = !s[d][id];
   if (nowOn){
     s[d][id] = Date.now();
     clearUn(d, id);
-    if (isWb) wbAdvance(id.slice(3), d);
+    if (isWb) wbChanged = wbAdvance(id.slice(3), d);
     awardHwStar(d, id);          /* 완료 표시만 — 별은 퀘스트 완주·칭찬 별로만 쌓인다 */
     toast("✓ " + it.t);
   } else {
     delete s[d][id];
     markUn(d, id, Date.now());
-    if (isWb) wbRollback(id.slice(3), d);
+    if (isWb) wbChanged = wbRollback(id.slice(3), d);
     takeHwStar(d, id);
     toast("↩︎ " + it.t + " 체크를 풀었어요");
   }
@@ -12233,6 +12362,8 @@ function toggle(id){
     }
   } catch(e){}
   render();
+  /* ☁️ 문제집 쪽수가 실제로 바뀐(true) 때만 가족 문서 doc.wb 로 역전송한다 — no-op(false)이면 PUT 없음 */
+  if (wbChanged) { try { wbPushSoon(); } catch(e){} }
   try { if (window.YULI && YULI.hwPush) YULI.hwPush(); } catch(e){}
   try { if (window.FAMSYNC && FAMSYNC.quiet) FAMSYNC.quiet(); } catch(e){}
 }
@@ -12502,6 +12633,8 @@ return {
   mergeBoardAttend: mergeBoardAttend, ownAttend: ownAttend, boardAttendDoc: boardAttendDoc, attSig: attSig,
   cacheDone: cacheDone, cacheStudy: cacheStudy, adoptPlans: adoptPlans,
   mergeWbCloud: mergeWbCloud, mergePadpCloud: mergePadpCloud,
+  wbPush: function(){ try { wbPushSoon(); } catch(e){} }, wbPushNow: wbPushNow,
+  wbCloudPushDoc: wbCloudPushDoc, wbAdvance: wbAdvance, wbRollback: wbRollback, wbMerged: wbMerged, wbSig: wbSig,
   cloudApplied: cloudApplied,
   att: { data: attData, info: attendanceInfo, mark: markAttendance, streak: streakDays },
   tama: tamaNow, mood: { today: moodToday, set: setMood },
