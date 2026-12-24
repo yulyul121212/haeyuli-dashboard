@@ -11586,11 +11586,9 @@ function hwbRowHTML(it, st, n){
   var parts = String(it.t == null ? "" : it.t).split("·");
   var nm = (parts[0] || "").trim() || String(it.t || "숙제");
   var meta = parts.length > 1 ? parts.slice(1).join("·").trim() : "";
+  /* 2026-12-24 — wb: 문제집 행의 📷 사진 버튼 제거(부모 앱에서 등록·촬영). 표지·쪽수·스위치만 남긴다 */
   var extras = "";
-  if (isWb){
-    extras += '<button type="button" class="hwb-mini hwb-photo" data-shwphoto="' + esc(id) + '" data-shwwid="' + esc(wid) +
-      '" aria-label="' + esc(nm) + ' 푼 페이지 사진 올리기">📷 사진</button>';
-  } else {
+  if (!isWb){
     extras += '<a class="hwb-mini hwb-open" href="' + BOARD + "#" + esc(hwbGoOf(it)) + '" aria-label="' + esc(nm) +
       ' 스터디 보드로 열기">열기 ▶</a>';
     if (!book) extras += '<button type="button" class="hwb-mini hwb-mv" data-hwmv="' + esc(id) +
@@ -11607,7 +11605,7 @@ function hwbRowHTML(it, st, n){
         (meta ? '<span class="hwb-rmeta">' + esc(meta) + '</span>' : "") +
         (badge ? '<span class="hwb-rbadge">' + badge + '</span>' : "") +
       '</div>' +
-      '<div class="hwb-rex">' + extras + '</div>' +
+      (extras ? '<div class="hwb-rex">' + extras + '</div>' : "") +
       '<button type="button" class="hwb-sw" role="switch" aria-checked="' + (on ? "true" : "false") + '" data-hwtog="' + esc(id) +
         '" aria-label="' + esc(nm) + (on ? " 완료 취소" : " 완료") + '"><span class="hwb-rail"><i class="hwb-knob" aria-hidden="true">' + (on ? "✓" : "") + '</i></span></button>' +
     '</div>';
