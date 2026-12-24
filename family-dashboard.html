@@ -11682,13 +11682,12 @@ function render(){
     var ns = box.querySelector(".hwb-secs");
     if (ns && keep.secs) ns.scrollTop = keep.secs;
   }
-  /* 📚 책장읽기 탭 — 책 관련 3가지(녹음·도장·문제집 책장)를 한 흐름으로 */
+  /* 📚 책장읽기 탭 — 녹음·도장판만 (2026-12-24: 오늘의 문제집 책장 렌더링 제거, 부모 앱에서 사용) */
   if (rbox){
     var rhtml =
       '<div class="rdb-page">' +
         hwbRecCardHTML() +
         bookCardHTML(st) +
-        shelfHTML(st) +
       '</div>';
     rbox.innerHTML = rhtml;
     if (keep.rd) rbox.scrollTop = keep.rd;
