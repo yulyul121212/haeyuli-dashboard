@@ -10656,10 +10656,11 @@ function wbNorm(w){
   days = days.filter(function(x, i){ return days.indexOf(x) === i; }).sort();
   var o = { id:String(w.id || ("c" + Date.now().toString(36))), nm:String(w.nm || "새 문제집").slice(0, 40),
     sub:String(w.sub || "기타"), total:num(w.total), cur:num(w.cur), daily:num(w.daily, 1), days:days,
-    hw:(w.hw === 0 || w.hw === false) ? 0 : 1, at:num(w.at), alerted:num(w.alerted),
+    hw:(w.hw === 0 || w.hw === false) ? 0 : 1, slot:(w.slot === "am" || w.slot === "pm") ? w.slot : "pm",
+    at:num(w.at), alerted:num(w.alerted),
     dismissed:String(w.dismissed || ""), adv:obj(w.adv),
     /* 📷 표지 사진 — 사진은 haeyuli-<코드>-wbimg-<id> 문서에, 여기에는 "cv<시각>" 표시만 */
-    cover:String(w.cover || "").slice(0, 24), startDate:dateOnly(w.startDate) };
+    cover:String(w.cover || "").slice(0, 24), coverAsk:num(w.coverAsk), startDate:dateOnly(w.startDate) };
   if (o.cur > o.total) o.cur = o.total;
   if (!o.daily) o.daily = 1;
   return o;
@@ -12373,7 +12374,8 @@ function refresh(){
    목록 스크롤이 맨 위로 튀었다. 받은 기록이 실제로 바뀐 때만 다시 그린다 */
 var _caSig = "";
 function cloudStateSig(){
-  var ks = [K.plan, K.un, K.carry, K.att, K.sd, K.wb, K.padp, K.mood, K.done, K.ddone, MOMNOTE_KEY,
+  var ks = [K.plan, K.un, K.carry, K.att, K.sd, K.wb, K.padp, K.mood, K.done, K.ddone, K.stars, K.ledger,
+    "haeyuli.money.v1", MOMNOTE_KEY,
     "haeyuli.momstamp.v1", "haeyuli.momvoice.v1", "haeyuli.hwphoto.v1", "haeyuli.kidrec.v1", "haeyuli.seen.v1", "haeyuli.hwslot.v1"];
   var out = [];
   for (var i = 0; i < ks.length; i++){
