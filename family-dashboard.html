@@ -4509,10 +4509,11 @@ html,body{background:#F6F7F9 !important;}
       /* ⭐ 별도 같은 문서(haeyuli-<코드>)의 stars·sled 를 스터디 보드와 똑같은 규칙으로 맞춘다 */
       var stM = bMergeStars(starState, ledger, cdoc && cdoc.stars, cdoc && cdoc.sled);
       /* 📝 오늘의 숙제 체크도 같은 문서(haeyuli-<코드>)로 — 스터디 보드와 똑같은 규칙으로 합친다 */
-      var hwM = null, planChanged = false;
+      var hwM = null, planChanged = false, hwCarry = null;
       try {
         if (window.HWPLAN){
           hwM = HWPLAN.mergePlanLocal(cdoc && cdoc.hwplan, cdoc && cdoc.hwplanUn);
+          hwCarry = HWPLAN.mergeCarryLocal(cdoc && cdoc.carry);
           HWPLAN.cacheDone(cdoc && cdoc.done);
           HWPLAN.cacheStudy(cdoc && cdoc.study);
           HWPLAN.adoptPlans(cdoc && cdoc.wb, cdoc && cdoc.padplan);
@@ -4560,6 +4561,7 @@ html,body{background:#F6F7F9 !important;}
       doc.stars = { total: stM.total, earned: Math.max(stE0, stM.total + stS0), spent: stS0, at: Date.now() };
       doc.sled = stM.led;
       if (hwM){ doc.hwplan = hwM.check; doc.hwplanUn = hwM.un; }
+      if (hwCarry) doc.carry = hwCarry;
       if (attDoc) doc.attend = attDoc;
       /* 새 키도 함께 올린다 — 문서를 통째로 쓰므로 빠뜨리면 다른 기기 기록이 지워진다 */
       try {
@@ -4594,6 +4596,7 @@ html,body{background:#F6F7F9 !important;}
         bSameLed(cdoc.sled, stM.led) &&
         (!hwM || (JSON.stringify(cdoc.hwplan || null) === JSON.stringify(hwM.check) &&
                   JSON.stringify(cdoc.hwplanUn || null) === JSON.stringify(hwM.un))) &&
+        (!hwCarry || JSON.stringify(cdoc.carry || null) === JSON.stringify(hwCarry)) &&
         JSON.stringify(cdoc.kidrec || null) === JSON.stringify(doc.kidrec || null) &&
         JSON.stringify(cdoc.seen || null) === JSON.stringify(doc.seen || null) &&
         attSame;
@@ -10767,6 +10770,45 @@ function carryLoad(){
   return v;
 }
 function carrySave(v){ v.v = 1; v.at = Date.now(); wr(K.carry, v); }
+/* 스터디 보드 mergeCarry 와 같은 규칙 — 날짜·id 별 at 최신, 전체 문서를 통째로 쓰므로
+   부모 페이지·보드가 올린 미루기와 이 기기의 미루기를 합쳐서 다시 올린다 */
+function mergeCarry(l, c){
+  var a = (l && typeof l === "object" && !Array.isArray(l)) ? l : null;
+  var b = (c && typeof c === "object" && !Array.isArray(c)) ? c : null;
+  if (!a && !b) return null;
+  var out = { v:1, out:{}, in:{}, at:Math.max(num(a && a.at), num(b && b.at), 1) };
+  ["out", "in"].forEach(function(side){
+    var la = (a && a[side] && typeof a[side] === "object" && !Array.isArray(a[side])) ? a[side] : {};
+    var cb = (b && b[side] && typeof b[side] === "object" && !Array.isArray(b[side])) ? b[side] : {};
+    var days = {};
+    [la, cb].forEach(function(m){ for (var d in m) days[d] = 1; });
+    Object.keys(days).sort().forEach(function(d){
+      var x = (la[d] && typeof la[d] === "object") ? la[d] : {};
+      var y = (cb[d] && typeof cb[d] === "object") ? cb[d] : {};
+      var ids = {}, rec = {};
+      Object.keys(x).forEach(function(k){ ids[k] = 1; });
+      Object.keys(y).forEach(function(k){ ids[k] = 1; });
+      Object.keys(ids).sort().forEach(function(k){
+        var p = x[k], q = y[k], pick = null;
+        if (p && q) pick = (num(q.at) > num(p.at)) ? q : p;
+        else pick = p || q;
+        if (pick && typeof pick === "object") rec[k] = pick;
+      });
+      if (Object.keys(rec).length) out[side][d] = rec;
+    });
+    var dk = Object.keys(out[side]).sort();
+    while (dk.length > 40) delete out[side][dk.shift()];
+  });
+  if (!Object.keys(out.out).length && !Object.keys(out.in).length) return null;
+  return out;
+}
+function mergeCarryLocal(cloudCarry){
+  var m = mergeCarry(carryLoad(), cloudCarry);
+  if (!m) return null;
+  var cur = carryLoad();
+  if (JSON.stringify(m) !== JSON.stringify({ v:1, out:cur.out, in:cur.in, at:num(cur.at) })) carrySave(m);
+  return m;
+}
 
 /* ---------------- 그날 숙제 = 기본 + 어제 미룬 것 ---------------- */
 function itemsBase(di, ds){
@@ -11159,6 +11201,7 @@ function mergePlanLocal(cloudPlan, cloudUn){
   wr(K.plan, m.check); wr(K.un, m.un);
   return m;
 }
+/* ➡️ 미루기(carry)도 같은 가족 문서로 — 보드·부모 페이지가 올린 것을 받고 이 기기 것을 함께 올린다 */
 /* 📘 문제집·📱 패드 학습 목록을 구름과 합친다 — 부모 페이지에서 표지를 올리거나 요일을 바꾸면
    대시보드에도 그대로 보이게 (id 별로 마지막 수정 at 이 최신인 쪽, 삭제 표시가 더 최근이면 지운다) */
 function mergeWbCloud(cloudWb){
@@ -12213,6 +12256,7 @@ function postpone(id){
   }
   carrySave(cr);
   render();
+  try { if (window.YULI && YULI.hwPush) YULI.hwPush(); } catch(e){}
   try { if (window.FAMSYNC && FAMSYNC.quiet) FAMSYNC.quiet(); } catch(e){}
 }
 function bind(){
@@ -12453,6 +12497,7 @@ return {
   renderHomeToday: renderHomeToday,
   status: status, items: items, toggle: toggle, postpone: postpone,
   mergePlanLocal: mergePlanLocal, mergeAttend: mergeAttend, mergeMood: mergeMood,
+  mergeCarryLocal: mergeCarryLocal, mergeCarry: mergeCarry,
   mergeAttendLocal: mergeAttendLocal, mergeMoodLocal: mergeMoodLocal,
   mergeBoardAttend: mergeBoardAttend, ownAttend: ownAttend, boardAttendDoc: boardAttendDoc, attSig: attSig,
   cacheDone: cacheDone, cacheStudy: cacheStudy, adoptPlans: adoptPlans,
