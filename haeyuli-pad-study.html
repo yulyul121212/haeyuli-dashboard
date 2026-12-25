@@ -1702,6 +1702,32 @@ body.wb-open{overflow:hidden}
   .hero-card{padding-top:8px;padding-bottom:8px}
   .panel{padding-top:4px;padding-bottom:4px}
 }
+/* ═══════════ 2026-12-25 패드학습 개편: 12문항+보너스 · 오답 다시 도전 · 더보기 · S펜 쓰기 · 달력 · 아침영어 단어 ═══════════ */
+.sc-cta{display:flex;gap:8px;align-items:stretch}
+.sc-cta .sc-start{flex:1 1 auto;min-width:0}
+.sc-bonus-btn{flex:0 0 auto;white-space:nowrap;font-size:clamp(12.5px,1.35vh,15px);border-radius:999px;padding:4px 14px;min-height:clamp(36px,4.4vh,46px);border:2px solid #ffd18a;background:#fff7e6;color:#a4570e;font-weight:900}
+.sc-bonus-btn:hover{border-color:#ffb347;background:#fff1d6}
+.sc-bonus-btn:active{transform:translateY(1px)}
+@media (max-width:700px){ .sc-cta{flex-direction:column} }
+.q-retry-badge{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;padding:2px 12px;border-radius:999px;background:#fff1cf;border:2px solid #ffb347;color:#b45309;font-size:clamp(12px,1.45vh,15px);font-weight:900;letter-spacing:-.01em;box-shadow:0 3px 0 #ffd98a}
+.q-retry-badge[hidden]{display:none!important}
+.answers.write-wrap{display:flex;justify-content:center;align-items:stretch;width:100%}
+.write-card{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fffdf7;border:2px solid #ffe1b0;border-radius:22px;padding:10px 18px 12px;box-shadow:0 6px 16px rgba(255,170,60,.14);width:min(100%,620px)}
+.wc-guide{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px;padding:2px 4px}
+.wc-ch{display:inline-grid;place-items:center;min-width:1.06em;padding:0 2px;border-bottom:3px dashed #ffc36b;font-size:clamp(38px,6.4vh,60px);font-weight:900;color:#26324a;line-height:1.12}
+.wc-gap{width:.45em}
+.wc-tip{font-size:clamp(12px,1.35vh,14.5px);font-weight:800;color:#8a6a3a}
+.wc-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+.wc-btns .btn{min-height:clamp(42px,5.2vh,52px);border-radius:999px;padding:6px 18px;font-size:clamp(14px,1.55vh,17px)}
+.wc-pen{background:#fff;border:2px solid #bfe0ff;color:#1d4ed8}
+.wc-done{background:linear-gradient(135deg,#ffb443,#ff7a3d);border:0;color:#fff;box-shadow:0 4px 0 #e0702a}
+.done-btns .btn.bonus{background:#fff4dc;border:2px solid #ffc36b;color:#a4570e}
+.more-toggle{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:clamp(32px,3.9vh,42px);margin-top:6px;border-radius:14px;border:2px solid #e6ebf4;background:#f8faff;color:#4a5570;font-size:clamp(12px,1.3vh,14.5px);font-weight:900;cursor:pointer}
+.more-toggle:active{transform:translateY(1px)}
+.more-open .more-toggle{background:#fff4dc;border-color:#ffd18a;color:#a4570e}
+.video-cards.more-cards{margin-top:6px}
+.chips.more-chips{margin-top:6px}
+#videoMore[hidden],#homeChipsMore[hidden]{display:none!important}
 </style>
 <style id="mompop1219css">
 /* ══════════════ 📢 엄마 한마디 팝업 — 가족 문서 haeyuli-<코드> popup (2026-12-19) ══════════════ */
@@ -1786,7 +1812,7 @@ body.mompop-open{overflow:hidden}
           <div class="bubble" id="mascotSay">같이 공부하자, 멍멍! 🐶</div>
         </div>
         <div class="tb-progress">
-          <div class="prog-head"><span>오늘 학습</span><b id="progressText">0/20 완료</b></div>
+          <div class="prog-head"><span>오늘 학습</span><b id="progressText">0/12 완료</b></div>
           <div class="progbar" role="progressbar" aria-label="오늘 학습 진행률"><i id="progressFill"></i></div>
           <div class="prog-reward" id="progReward">전부 완료 시 ⭐+20 · 💰+500원 · 🪙+10</div>
         </div>
@@ -1813,16 +1839,20 @@ body.mompop-open{overflow:hidden}
           <div class="stamp-note" id="stampNote">토요일까지 모두 출석하면 🎁 주간 개근 +1,000원!</div>
         </div>
         <div class="panel videos-panel">
-          <div class="panel-h"><h2>🎬 스터디보드 영상 보러가기</h2><span id="videoCount">0편</span></div>
+          <div class="panel-h"><h2>🎬 영상·놀이 바로가기</h2><span id="videoCount">0편</span></div>
           <div class="video-cards" id="videoCards"></div>
+          <div class="video-cards more-cards" id="videoMore" hidden></div>
         </div>
         <div class="panel links-panel">
           <div class="panel-h"><h2>🔗 바로가기</h2></div>
           <div class="chips" id="homeChips">
-            <a class="chip" href="https://yulyul121212.github.io/haeyuli-dashboard/pdfs/haeyuli-kids-news-latest.pdf" target="_blank" rel="noopener"><b>📰</b>키즈 신문 (PDF)</a>
-            <a class="chip" href="pdfs/haeyuli-nonsul-latest.pdf" target="_blank" rel="noopener"><b>📝</b>생각톡톡 논술 (PDF)</a>
             <a class="chip" href="ten-blocks.html"><b>🧱</b>수모형 놀이터</a>
           </div>
+          <div class="chips more-chips" id="homeChipsMore" hidden>
+            <a class="chip" href="https://yulyul121212.github.io/haeyuli-dashboard/pdfs/haeyuli-kids-news-latest.pdf" target="_blank" rel="noopener"><b>📰</b>키즈 신문 (PDF)</a>
+            <a class="chip" href="pdfs/haeyuli-nonsul-latest.pdf" target="_blank" rel="noopener"><b>📝</b>생각톡톡 논술 (PDF)</a>
+          </div>
+          <button class="more-toggle" id="btnMoreToggle" type="button" aria-expanded="false" aria-controls="videoMore homeChipsMore">📂 더보기</button>
         </div>
       </section>
     </main>
@@ -1832,7 +1862,7 @@ body.mompop-open{overflow:hidden}
   <div id="quiz" class="quiz" hidden>
     <header class="qtop">
       <button id="btnHome" class="qbtn" type="button">← 홈으로</button>
-      <div class="qprog"><div class="dots" id="qDots"></div><span id="qCount">1/20</span></div>
+      <div class="qprog"><div class="dots" id="qDots"></div><span id="qCount">1/12</span></div>
       <div class="qacts">
         <button id="btnSpeak" class="qbtn" type="button">🔊 읽어주기</button>
         <button id="btnPractice" class="qbtn" type="button">✏️ 연습장</button>
@@ -1843,6 +1873,7 @@ body.mompop-open{overflow:hidden}
         <div class="qinner">
           <div class="qcard" id="qcard">
             <div class="qchip" id="qSubjectChip">📘 국어 학습지</div>
+            <div class="q-retry-badge" id="qRetryBadge" hidden>🔁 다시 도전!</div>
             <div class="qtext" id="qText"></div>
             <div class="qart" id="qArt"></div>
             <button class="read-btn" id="btnReadEn" type="button" hidden>🔊 읽어주기</button>
@@ -1897,6 +1928,7 @@ body.mompop-open{overflow:hidden}
       <div class="done-rewards" id="doneRewards"></div>
       <div class="done-note" id="doneNote"></div>
       <div class="done-btns">
+        <button class="btn bonus" id="btnBonus" type="button" hidden>+ 보너스 문제 더 풀기</button>
         <button class="btn ghost" id="btnAgain" type="button">🔁 한 번 더 풀기</button>
         <button class="btn primary" id="btnDoneHome" type="button">🏠 홈으로</button>
       </div>
@@ -1940,9 +1972,9 @@ body.mompop-open{overflow:hidden}
       </section>
 
       <section class="set-sec">
-        <h4>📝 오늘의 학습 <span class="pill" id="setTodayProg">0/20</span></h4>
+        <h4>📝 오늘의 학습 <span class="pill" id="setTodayProg">0/12</span></h4>
         <div class="hw-list" id="hwList"></div>
-        <p class="set-note">국어·수학·영어·한자·통합 20문제를 한 흐름으로 풀어요. 오늘의 학습을 전부 마치면 ⭐ 별 +20 · 💰 용돈 +500원 · 🪙 코인 +10개, 한 주 월~토를 모두 출석하면 🎁 +1,000원을 드려요. 완료를 되돌려도 이미 받은 보상은 그대로예요.</p>
+        <p class="set-note">월~토는 과목당 3문제씩 국어·수학·영어·한자·통합 12문제를 먼저 풀고, 원하면 보너스 8문제를 더 풀 수 있어요. 일요일은 쉬어가는 날로 과목당 1문제씩 4문제와 오늘의 추천책 1권이에요. 오늘의 학습을 전부 마치면 ⭐ 별 +20 · 💰 용돈 +500원 · 🪙 코인 +10개, 한 주 월~토를 모두 출석하면 🎁 +1,000원을 드려요. 완료를 되돌려도 이미 받은 보상은 그대로예요.</p>
       </section>
 
       <section class="set-sec">
@@ -3158,17 +3190,42 @@ function buildThuKoreaSet(){
   return shuffleRnd(out, rngFrom('korea|thu|order|' + r));
 }
 
+/* ✏️ S펜 짧은 쓰기 — 기존 연습장(캔버스)을 열어 이름·짧은 문장을 직접 쓰고 ‘다 썼어요!’로 확인하는 카드형 문항 */
+function writeQ(prompt, writeText, hint, say){
+  return { type:'write', q:prompt, ans:'', choices:[], hint:hint || '천천히 또박또박 써 보고, 다 썼으면 “다 썼어요!”를 눌러요.', art:'', say:say || writeText, helper:false, writeText:writeText };
+}
+const K_WRITE_Q = [
+  writeQ('✏️ 내 이름 써 보기', '정해율', '‘정해율’ 세 글자를 천천히 또박또박 써 보세요.'),
+  writeQ('✏️ ‘고마워요’ 써 보기', '고마워요', '‘고마워요’를 소리 내어 읽고 천천히 써 보세요.'),
+  writeQ('✏️ ‘안녕, 반가워!’ 써 보기', '안녕, 반가워!', '‘안녕, 반가워!’를 한 글자씩 천천히 써 보세요.'),
+  writeQ('✏️ ‘사랑해요’ 써 보기', '사랑해요', '‘사랑해요’를 소리 내어 읽고 예쁘게 써 보세요.'),
+  writeQ('✏️ ‘감사합니다’ 써 보기', '감사합니다', '‘감사합니다’를 한 글자씩 천천히 써 보세요.'),
+  writeQ('✏️ ‘학교’ 써 보기', '학교', '‘학교’ 두 글자를 바르게 써 보세요.'),
+  writeQ('✏️ ‘엄마’ 써 보기', '엄마', '‘엄마’ 두 글자를 또박또박 써 보세요.'),
+  writeQ('✏️ ‘도토리’ 써 보기', '도토리', '‘도토리’ 세 글자를 예쁘게 써 보세요.')
+];
+function injectKoreaWrite(list, wd, round){
+  if (!list || !list.length) return list;
+  const r = Math.max(1, round);
+  const w = cloneQ(shiftPool(K_WRITE_Q, r, 1, wd)[0]);
+  const out = list.slice();
+  /* 회차·요일마다 자리를 바꿔 국어 앞쪽(기본 3문항)에 자연스럽게 한 자리 섞는다 */
+  const slot = ((r - 1) + wd) % Math.min(3, out.length);
+  out[slot] = w;
+  return out;
+}
 function buildKoreaSet(wd, round){
   const r = Math.max(1, round);
-  if (wd === 1) return buildMonKoreaSet();
-  if (wd === 2) return buildTueKoreaSet();
-  if (wd === 3) return buildWedKoreaSet();
-  if (wd === 4) return buildThuKoreaSet();
-  if (wd === 5) return buildFriKoreaSet();
-  if (wd === 6) return buildSatKoreaSet();
-  if (wd === 0) return buildSunKoreaSet();
-  const pools = [K_FINAL_Q, K_WONGOJI_Q, K_OPP_Q, K_MEAN_Q, K_SENT_Q];
-  return pools.map((p, i) => shiftPool(p, r, 1, i * 3)[0]);
+  let out;
+  if (wd === 1) out = buildMonKoreaSet();
+  else if (wd === 2) out = buildTueKoreaSet();
+  else if (wd === 3) out = buildWedKoreaSet();
+  else if (wd === 4) out = buildThuKoreaSet();
+  else if (wd === 5) out = buildFriKoreaSet();
+  else if (wd === 6) out = buildSatKoreaSet();
+  else if (wd === 0) out = buildSunKoreaSet();
+  else { const pools = [K_FINAL_Q, K_WONGOJI_Q, K_OPP_Q, K_MEAN_Q, K_SENT_Q]; out = pools.map((p, i) => shiftPool(p, r, 1, i * 3)[0]); }
+  return injectKoreaWrite(out, wd, r);
 }
 
 /* ---------- 🌏 한자·통합 빌더 ---------- */
@@ -4378,12 +4435,30 @@ function makeThuClockItem(rnd){
   const q = ch(qText, ans, [ans, w1, w2], hint, clockArt(h, m), say);
   q.helper = false; return q;
 }
+/* ---------- 🗓️ 목요일 달력 감각(요일·날짜 세기) — 규칙형 우회 힌트만 주고 정답은 드러내지 않는다 ---------- */
+const THU_CAL_SCENES = [
+  { q:'오늘이 화요일이면 3일 뒤는 무슨 요일일까요?', ans:'금요일', w:['월요일', '목요일'], hint:'오늘은 빼고 내일부터 하루씩 세어 보아요.' },
+  { q:'오늘이 화요일이면 2일 전은 무슨 요일일까요?', ans:'일요일', w:['수요일', '토요일'], hint:'어제는 하루 전, 어제의 어제가 이틀 전이에요. 거꾸로 세어 보아요.' },
+  { q:'오늘이 12월 25일이면 모레는 며칠일까요?', ans:'12월 27일', w:['12월 26일', '12월 28일'], hint:'모레는 내일의 다음 날이에요. 하루씩 세어 보아요.' },
+  { q:'오늘이 12월 25일이면 어제는 며칠일까요?', ans:'12월 24일', w:['12월 26일', '12월 23일'], hint:'어제는 오늘보다 하루 전이에요. 달력을 떠올려 보아요.' },
+  { q:'오늘이 12월 30일이면 모레는 며칠일까요?', ans:'1월 1일', w:['12월 31일', '1월 2일'], hint:'한 달이 끝나는 날의 다음 날은 새 달 1일이에요. 12월 달력의 마지막 날을 먼저 찾아보세요.' },
+  { q:'오늘이 금요일이면 2일 뒤는 무슨 요일일까요?', ans:'일요일', w:['토요일', '월요일'], hint:'오늘은 빼고 내일부터 하루씩 세어 보아요.' },
+  { q:'오늘이 목요일이면 4일 뒤는 무슨 요일일까요?', ans:'월요일', w:['일요일', '화요일'], hint:'일주일은 7일이에요. 오늘부터 하루씩 손가락으로 꼽아 보아요.' },
+  { q:'오늘이 1월 1일이면 3일 뒤는 며칠일까요?', ans:'1월 4일', w:['1월 3일', '1월 5일'], hint:'오늘은 빼고 내일부터 하루씩 세어 보아요.' }
+];
+const THU_CAL_Q = THU_CAL_SCENES.map(s => CA(s.q, s.ans, s.w, s.hint));
 function buildMathSet(wd, round){
   const r = Math.max(1, round);
   if (wd === 1){ const rnd = rngFrom('math|add|mon|d' + monWeekRound() + '|r' + r); return fillUnique(() => makeMonAddItem(rnd), 5, rnd); }
   if (wd === 2){ const rnd = rngFrom('math|sub|tue|d' + tueWeekRound() + '|r' + r); return fillUnique(() => makeTueSubItem(rnd), 5, rnd); }
   if (wd === 3){ const rnd = rngFrom('math|big|wed|d' + wedWeekRound() + '|r' + r); return fillUnique(() => makeWedBigNumItem(rnd), 5, rnd); }
-  if (wd === 4){ const rnd = rngFrom('math|clock|thu|d' + thuWeekRound() + '|r' + r); return fillUnique(() => makeThuClockItem(rnd), 5, rnd, q => q.ans + '|' + q.art); }
+  if (wd === 4){
+    /* 목요일 시계 + 🗓️ 달력 감각을 섞어 출제 — 기본 3문항(앞 3)과 보너스 2문항에 자연스럽게 */
+    const rnd = rngFrom('math|clock|thu|d' + thuWeekRound() + '|r' + r);
+    const clocks = fillUnique(() => makeThuClockItem(rnd), 5, rnd, q => q.ans + '|' + q.art);
+    const cals = shiftPool(THU_CAL_Q, r, 2, 0).map(q => cloneQ(q));
+    return [clocks[0], cals[0], clocks[1], clocks[2], cals[1]];
+  }
   if (wd === 5){ const rnd = rngFrom('math|frisens|d' + friKoreaRound() + '|r' + r); return fillUnique(() => makeFriSenseItem(rnd), 5, rnd); }
   if (wd === 6) return buildSatMathSet(round);
   if (wd === 0) return buildSunMathSet(round);
@@ -8239,7 +8314,7 @@ function emptyProg(){ return { korea:0, math:0, english:0, quiz:0, phonics:0 }; 
 function emptyCache(){ return { valid:0, stars:0, money:0, led:{}, study:{}, tama:null }; }
 function emptyWardrobe(){ return { owned:{}, equipped:{ hat:'', top:'', glasses:'', acc:'' } }; }
 function defaultState(){
-  return { v:2, code:'', fam:{ lastSync:0, err:'' }, prog:emptyProg(), days:{}, awards:{}, read:{}, bookLog:{}, bookStamps:{}, bookMarks:{}, coins:0, wardrobe:emptyWardrobe(), ntfy:{ topic:'', on:true, at:0 }, cache:emptyCache() };
+  return { v:2, code:'', fam:{ lastSync:0, err:'' }, prog:emptyProg(), days:{}, awards:{}, read:{}, bookLog:{}, bookStamps:{}, bookMarks:{}, coins:0, wardrobe:emptyWardrobe(), ntfy:{ topic:'', on:true, at:0 }, cache:emptyCache(), wrongPool:[], morningWords:null };
 }
 function loadState(){
   try {
@@ -8261,6 +8336,9 @@ function loadState(){
       st.wardrobe = Object.assign(emptyWardrobe(), (o.wardrobe && typeof o.wardrobe === 'object') ? o.wardrobe : {});
       st.wardrobe.owned = (st.wardrobe.owned && typeof st.wardrobe.owned === 'object') ? st.wardrobe.owned : {};
       st.wardrobe.equipped = Object.assign({ hat:'', top:'', glasses:'', acc:'' }, (o.wardrobe && o.wardrobe.equipped) || {});
+      /* 🔁 오답 다시 도전 풀 · 🌅 아침영어 전화 단어 슬롯 (2026-12-25) */
+      st.wrongPool = Array.isArray(o.wrongPool) ? o.wrongPool.filter(w => w && typeof w === 'object') : [];
+      st.morningWords = (o.morningWords && typeof o.morningWords === 'object' && !Array.isArray(o.morningWords)) ? o.morningWords : null;
       st.code = String(o.code || '');
       return st;
     }
@@ -8361,7 +8439,7 @@ function computeHomeSig(){
   const today = dateKey();
   const day = S.days[today] || null;
   const readKeys = Object.keys(S.read || {}).sort().join(',');
-  return JSON.stringify([today, viewWd, day ? day.done : 0, day ? day.at : 0, totals(), attendedDays(), readKeys, Object.keys(S.bookLog || {}).length, Object.keys(S.awards || {}).length, JSON.stringify(S.prog), Number(S.coins) || 0, JSON.stringify((S.wardrobe && S.wardrobe.equipped) || {}), readKeys.length, JSON.stringify(S.bookStamps || {}), Object.keys(S.bookMarks || {}).length, marathonCount()]);
+  return JSON.stringify([today, viewWd, day ? day.done : 0, day ? day.bonusDone : 0, day ? day.at : 0, totals(), attendedDays(), readKeys, Object.keys(S.bookLog || {}).length, Object.keys(S.awards || {}).length, JSON.stringify(S.prog), Number(S.coins) || 0, JSON.stringify((S.wardrobe && S.wardrobe.equipped) || {}), readKeys.length, JSON.stringify(S.bookStamps || {}), Object.keys(S.bookMarks || {}).length, marathonCount()]);
 }
 let _homeSig = '';
 function refreshHomeIfChanged(){ refreshLocalBookData(); if (computeHomeSig() !== _homeSig) renderHome(); }
@@ -8404,6 +8482,7 @@ function renderStudyCard(){
   const isToday = wd === todayWd;
   const today = dateKey();
   const doneToday = !!(S.days[today] && S.days[today].done);
+  const bonusDoneToday = !!(S.days[today] && S.days[today].bonusDone);
   const pDateStr = dateStrOfWdInWeek(wd);
   const pDay = S.days[pDateStr] || null;
   const rows = SUBJECTS.map(s => {
@@ -8416,24 +8495,31 @@ function renderStudyCard(){
       else if (wd === 6 || wd === 0) topicTxt = 'Day ' + round + ' · ' + (t.icon || '') + ' ' + t.label;
       else topicTxt = 'Day ' + round + ' · ' + (t.icon || '') + ' ' + t.label + ' · 파닉스 ' + ph.week + '주차';
     }
-    let tag = '5문제';
+    let tag = (wd === 0 ? '1문제' : '3문제');
     if (isToday && doneToday) tag = '✅ 완료';
     else if (!isToday && pDay && pDay.done) tag = '✅ 완료';
     const ico3d = s.id === 'quiz' ? homeQuizBadge(wd) : HOME_SUB3D[s.id];
     return '<li class="sc-sub sub-' + s.id + '"><span class="sc-ico"><img class="sc-ico-3d s3d-img" src="' + S3D + ico3d + '.webp" alt=""></span><span class="sc-name">' + s.name + '</span><span class="sc-topic">' + escHtml(topicTxt) + '</span><span class="sc-tag">' + tag + '</span></li>';
   }).join('');
-  const title = isToday ? '📅 오늘의 학습 (' + WD_NAME[wd] + '요일)' : '📅 ' + WD_NAME[wd] + '요일 학습 (미리 보기)';
-  const subTitle = (wd === 0) ? '이번 주 복습 · 자유 학습 · 20문제' : (WD_NAME[wd] + '요일 · 4과목 20문제');
+  const title = wd === 0
+    ? (isToday ? '📅 쉬어가는 일요일' : '📅 쉬어가는 일요일 (미리 보기)')
+    : (isToday ? '📅 오늘의 학습 (' + WD_NAME[wd] + '요일)' : '📅 ' + WD_NAME[wd] + '요일 학습 (미리 보기)');
+  const subTitle = (wd === 0) ? '이번 주 복습 · 과목당 1문제 4문제 · 오늘의 추천책 1권' : (WD_NAME[wd] + '요일 · 과목당 3문제 · 12문제 (+ 보너스 8문제)');
   const links = LINK_ORDER.map(k => linkChipHTML(k, wd)).join('');
-  const startLabel = isToday ? (doneToday ? '↻ 오늘의 학습 다시 풀기' : '▶ 오늘의 학습 시작') : '▶ ' + WD_NAME[wd] + '요일 학습 해 보기';
-  const doneRibbon = (isToday && doneToday) ? '<div class="sc-done-ribbon">🎉 오늘의 학습 완료! ⭐ 별 +20 · 💰 용돈 +500원 · 🪙 코인 +10</div>' : '';
+  const startLabel = isToday
+    ? (wd === 0 ? (doneToday ? '↻ 쉬어가는 일요일 다시 풀기' : '▶ 쉬어가는 일요일 학습 시작') : (doneToday ? '↻ 오늘의 학습 다시 풀기' : '▶ 오늘의 학습 시작'))
+    : '▶ ' + WD_NAME[wd] + '요일 학습 해 보기';
+  const doneRibbon = (isToday && doneToday) ? '<div class="sc-done-ribbon">' + (wd === 0 ? '🎉 쉬어가는 일요일 완주! 📖 추천책 1권도 읽어 보아요' : '🎉 오늘의 학습 완료! ⭐ 별 +20 · 💰 용돈 +500원 · 🪙 코인 +10') + '</div>' : '';
+  const bonusBtn = (isToday && wd !== 0 && doneToday)
+    ? '<button class="btn ghost sc-bonus-btn" id="btnStartBonus" data-wd="' + wd + '" type="button">+ 보너스 문제 더 풀기' + (bonusDoneToday ? ' ✅' : '') + '</button>'
+    : '';
   $('#studyCard').innerHTML =
     '<div class="sc-head"><div class="sc-head-l"><h2 class="sc-title">' + title + '</h2><div class="sc-date">' + escHtml(isToday ? today : pDateStr) + ' · ' + subTitle + '</div></div>' +
     (!isToday ? '<button class="mini-btn sc-back" id="btnBackToday" type="button">↩ 오늘로</button>' : '<div class="sc-round">⭐ <b>' + totals().stars + '</b><span>·</span>💰 <b>' + fmtWon(totals().money) + '</b></div>') + '</div>' +
     doneRibbon +
     '<ul class="sc-subjects" id="scSubjects">' + rows + '</ul>' +
     '<div class="sc-links-sec"><div class="sc-links-h">🔗 ' + (isToday ? '오늘' : WD_NAME[wd] + '요일') + ' 추천 연계 학습</div><div class="sc-links">' + links + '</div></div>' +
-    '<div class="sc-cta"><button class="btn primary sc-start" id="btnStartStudy" data-wd="' + wd + '" type="button">' + startLabel + '</button></div>';
+    '<div class="sc-cta"><button class="btn primary sc-start" id="btnStartStudy" data-wd="' + wd + '" type="button">' + startLabel + '</button>' + bonusBtn + '</div>';
 }
 function renderBookCard(){
   const wd = viewWd;
@@ -8455,14 +8541,15 @@ function renderBookCard(){
 }
 function renderProgress(){
   const today = dateKey();
+  const wd = new Date().getDay();
   const done = !!(S.days[today] && S.days[today].done);
-  const n = done ? 20 : 0, m = 20;
+  const m = baseCountForWd(wd), n = done ? m : 0;
   $('#progressText').textContent = n + '/' + m + ' 완료';
   const pct = Math.round(n / m * 100);
   $('#progressFill').style.width = pct + '%';
   const bar = $('#progressFill').parentElement;
   bar.setAttribute('aria-valuenow', String(pct)); bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100');
-  const sp = $('#setTodayProg'); if (sp) sp.textContent = done ? '20/20 완료' : '0/20';
+  const sp = $('#setTodayProg'); if (sp) sp.textContent = done ? (m + '/' + m + ' 완료') : ('0/' + m);
   const pr = $('#progReward'); if (pr) pr.textContent = done ? '🎉 오늘의 학습 완료! ⭐+20 · 💰+500원 · 🪙+10' : '전부 완료 시 ⭐+20 · 💰+500원 · 🪙+10';
 }
 function renderStamps(){
@@ -8655,15 +8742,18 @@ const V_LINKS = [
 ];
 function renderVideoCards(){
   const box = $('#videoCards'); if (!box) return;
+  const more = $('#videoMore');
   const ph = phonicsInfoFor(currentPhonicsStep());
   const phVids = phonicsVideosForStep(ph.step);
-  const cards = V_CATS.map(c => '<button type="button" class="video-card" data-vcat="' + c.id + '">' +
+  /* 📂 더보기 안으로 접는 보조 영상 카드 (과학·역사·영어·오늘의 파닉스) */
+  const moreCards = V_CATS.map(c => '<button type="button" class="video-card" data-vcat="' + c.id + '">' +
     '<span class="vc-ico">' + c.icon + '</span><span class="vc-name">' + c.name + '</span><span class="vc-sub">' + c.sub + ' · ' + (PAD_VIDEOS[c.id] || []).length + '편</span></button>').join('') +
     '<button type="button" class="video-card ph-card" data-vcat="phonics">' +
-    '<span class="vc-ico">🎬</span><span class="vc-name">오늘의 파닉스</span><span class="vc-sub">' + ph.week + '주차 ' + escHtml(ph.weekLabel) + ' · ' + phVids.length + '편</span></button>' +
-    V_LINKS.map(l => '<a class="video-card link-card" data-vlink="' + l.id + '" href="' + l.href + '" target="_blank" rel="noopener">' +
-      '<span class="vc-ico">' + l.icon + '</span><span class="vc-name">' + l.name + '</span><span class="vc-sub">' + l.sub + '</span></a>').join('');
-  box.innerHTML = cards;
+    '<span class="vc-ico">🎬</span><span class="vc-name">오늘의 파닉스</span><span class="vc-sub">' + ph.week + '주차 ' + escHtml(ph.weekLabel) + ' · ' + phVids.length + '편</span></button>';
+  /* 늘 크게 보여 주는 핵심 카드: Pip and Posy 영어 극장 · 마법천자문 한자 극장 (수모형 놀이터는 바로가기 칩) */
+  box.innerHTML = V_LINKS.map(l => '<a class="video-card link-card" data-vlink="' + l.id + '" href="' + l.href + '" target="_blank" rel="noopener">' +
+    '<span class="vc-ico">' + l.icon + '</span><span class="vc-name">' + l.name + '</span><span class="vc-sub">' + l.sub + '</span></a>').join('');
+  if (more) more.innerHTML = moreCards;
   const total = V_CATS.reduce((a, c) => a + (PAD_VIDEOS[c.id] || []).length, 0);
   const vc = $('#videoCount'); if (vc) vc.textContent = total + '편';
 }
@@ -9105,29 +9195,203 @@ function renderMarathonModal(){
   }).join('') + markRows + extraRows;
 }
 /* ══════════════ 6. 학습 흐름 (오늘의 학습: 국어 → 수학 → 영어 → 한자·통합) ══════════════ */
-const FLOW = { wd:0, rounds:{}, phStep:1, list:[], partStart:[], idx:0, total:0, correct:0, locked:false, firstTry:true, numInput:'', solved:[], hintShown:false, jamoPick:[], hanjaPlaced:'', hanjaCorrect:false, sciPlaced:{}, sciSel:'', bannerT:0 };
+const FLOW = { wd:0, mode:'base', rounds:{}, phStep:1, list:[], partStart:[], idx:0, total:0, correct:0, locked:false, firstTry:true, numInput:'', solved:[], hintShown:false, jamoPick:[], hanjaPlaced:'', hanjaCorrect:false, sciPlaced:{}, sciSel:'', bannerT:0 };
+
+/* ── 하루 문항 구성 (2026-12-25 개편)
+   · 월~토: 과목당 3문항 × 4과목 = 기본 12문항 → 완료 보상 ⭐+20·💰+500원·🪙+10
+   · 보너스: 과목당 2문항 × 4과목 = 8문항(기본 완료 뒤 원할 때, 보상 중복 없음)
+   · 일요일: 쉬어가는 날 — 과목당 1문항 × 4과목 = 4문항 + 오늘의 추천책 1권 */
+function baseCountForWd(wd){ return wd === 0 ? 4 : 12; }
+
+/* ── 🔁 오답 자동 재출제 큐 (S.wrongPool, 최대 30개) ── */
+const WRONG_RETRY_MS = 2 * 24 * 60 * 60 * 1000;
+const WRONG_POOL_MAX = 30;
+function wrongKeyOf(q){
+  if (!q) return '';
+  return String(q.__sub || 'x') + '|' + String(q.type || '') + '|' + hashStr(String(q.q == null ? '' : q.q) + '|' + String(q.ans == null ? '' : q.ans)).toString(36);
+}
+function wrongPoolArr(){
+  if (!Array.isArray(S.wrongPool)) S.wrongPool = [];
+  return S.wrongPool;
+}
+function storableWrongQ(q){
+  const c = {};
+  Object.keys(q || {}).forEach(k => {
+    if (k.indexOf('__') === 0 || k === 'opts' || k === 'answerIdx') return;
+    c[k] = q[k];
+  });
+  try { return JSON.parse(JSON.stringify(c)); } catch(e){ return c; }
+}
+function recordWrong(q){
+  if (!q || q.type === 'write') return '';
+  const key = q.__wkey || wrongKeyOf(q);
+  q.__wkey = key;
+  const pool = wrongPoolArr();
+  const now = Date.now();
+  const ex = pool.filter(w => w && w.key === key)[0];
+  if (ex){ ex.tries = (Number(ex.tries) || 0) + 1; ex.wrongAt = now; ex.q = storableWrongQ(q); }
+  else pool.unshift({ key:key, subj:String(q.__sub || ''), q:storableWrongQ(q), wrongAt:now, tries:1 });
+  while (pool.length > WRONG_POOL_MAX) pool.pop();
+  saveState();
+  return key;
+}
+function removeWrongByKey(key){
+  if (!key || !Array.isArray(S.wrongPool)) return false;
+  const before = S.wrongPool.length;
+  S.wrongPool = S.wrongPool.filter(w => !w || w.key !== key);
+  if (S.wrongPool.length !== before){ saveState(); return true; }
+  return false;
+}
+function addWrongPoolItem(item){
+  if (!item || typeof item !== 'object') return '';
+  const qIn = (item.q && typeof item.q === 'object') ? item.q : item;
+  const storable = storableWrongQ(qIn);
+  const subj = String(item.subj || qIn.__sub || '');
+  const key = String(item.key || wrongKeyOf(Object.assign({}, storable, { __sub:subj })));
+  const wrongAt = (item.wrongAt != null && isFinite(Number(item.wrongAt))) ? Number(item.wrongAt) : Date.now();
+  const tries = Math.max(1, Number(item.tries) || 1);
+  const pool = wrongPoolArr().filter(w => w && w.key !== key);
+  pool.unshift({ key:key, subj:subj, q:storable, wrongAt:wrongAt, tries:tries });
+  while (pool.length > WRONG_POOL_MAX) pool.pop();
+  S.wrongPool = pool;
+  saveState();
+  return key;
+}
+function dueWrongFor(subj, now, usedKeys){
+  const pool = Array.isArray(S.wrongPool) ? S.wrongPool : [];
+  const t = now || Date.now();
+  const cands = pool.filter(w => w && w.q && w.key && w.subj === subj && !(usedKeys && usedKeys[w.key]) && (t - (Number(w.wrongAt) || 0)) >= WRONG_RETRY_MS)
+    .sort((a, b) => (Number(a.wrongAt) || 0) - (Number(b.wrongAt) || 0));
+  return cands[0] || null;
+}
+function retryQuestionFrom(w){
+  const q = cloneQ(w.q && typeof w.q === 'object' ? w.q : {});
+  if (q.jamo) q.jamo = { parts:q.jamo.parts.slice(), tiles:q.jamo.tiles.slice(), slots:q.jamo.slots };
+  if (q.cells) q.cells = q.cells.slice();
+  if (q.stickerOrder) q.stickerOrder = q.stickerOrder.slice();
+  q.__retry = true;
+  q.__wkey = w.key;
+  return q;
+}
+
+/* ── 🌅 아침영어 전화 단어 슬롯 (S.morningWords) ──
+   아침 영어 통화에서 만난 단어를 window.PadStudy.setMorningWords(['present',...], '2026-12-25')로 넣어 두면,
+   오늘(또는 최근 1~2일 내) 영어 세션 기본 3문항 중 1문항이 ‘듣고 고르는’ 문제로 바뀐다.
+   문제·보기는 영어만, 한글 뜻은 💡 뜻 힌트 토글에만 나온다. */
+const MORNING_WORD_KO = {
+  'present':'선물', 'tree':'나무', 'snow':'눈', 'happy':'기쁜', 'thank you':'고마워',
+  'apple':'사과', 'banana':'바나나', 'dog':'강아지', 'cat':'고양이', 'bird':'새', 'fish':'물고기',
+  'sun':'해', 'moon':'달', 'star':'별', 'rain':'비', 'cloud':'구름', 'book':'책', 'pencil':'연필',
+  'school':'학교', 'friend':'친구', 'teacher':'선생님', 'family':'가족', 'mom':'엄마', 'dad':'아빠',
+  'milk':'우유', 'water':'물', 'bread':'빵', 'egg':'달걀', 'rice':'밥', 'car':'자동차', 'bus':'버스',
+  'train':'기차', 'flower':'꽃', 'bear':'곰', 'rabbit':'토끼', 'tiger':'호랑이', 'duck':'오리',
+  'pig':'돼지', 'cow':'소', 'frog':'개구리', 'ball':'공', 'red':'빨간', 'blue':'파란', 'yellow':'노란',
+  'green':'초록', 'big':'큰', 'small':'작은', 'good':'좋은', 'love':'사랑', 'hello':'안녕', 'goodbye':'잘 가',
+  'yes':'네', 'no':'아니요', 'one':'하나', 'two':'둘', 'three':'셋', 'four':'넷', 'five':'다섯',
+  'winter':'겨울', 'summer':'여름', 'spring':'봄', 'autumn':'가을', 'cold':'추운', 'hot':'더운',
+  'run':'달리다', 'jump':'뛰다', 'eat':'먹다', 'drink':'마시다', 'play':'놀다', 'sleep':'자다', 'smile':'웃다',
+  'candy':'사탕', 'cake':'케이크', 'balloon':'풍선', 'gift':'선물', 'morning':'아침', 'night':'밤',
+  'day':'날', 'sky':'하늘', 'sea':'바다', 'mountain':'산', 'river':'강', 'house':'집', 'door':'문',
+  'window':'창문', 'chair':'의자', 'table':'탁자', 'bed':'침대', 'hand':'손', 'foot':'발', 'eye':'눈', 'ear':'귀', 'nose':'코', 'mouth':'입'
+};
+const MORNING_WORD_PAD = ['apple', 'dog', 'cat', 'sun', 'book', 'star', 'fish', 'rain', 'milk', 'bear'];
+function morningWordsFresh(){
+  const mw = S && S.morningWords;
+  if (!mw || !Array.isArray(mw.words) || !mw.words.length) return null;
+  const ds = String(mw.date || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return null;
+  const diff = ordinalOf(dateKey()) - ordinalOf(ds);
+  if (diff < 0 || diff > 2) return null;
+  const clean = mw.words.map(w => String(w == null ? '' : w).trim()).filter(Boolean);
+  return clean.length ? { date:ds, words:clean, at:Number(mw.at) || 0 } : null;
+}
+function setMorningWords(words, dateStr){
+  const arr = (Array.isArray(words) ? words : [words]).map(w => String(w == null ? '' : w).trim()).filter(Boolean).slice(0, 12);
+  const dk = /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '')) ? String(dateStr) : dateKey();
+  S.morningWords = { date:dk, words:arr, at:Date.now() };
+  saveState();
+  return S.morningWords;
+}
+function buildMorningWordQuestion(mw, wd, round){
+  const words = (mw && mw.words) ? mw.words.slice() : [];
+  if (!words.length) return null;
+  const seed = 'mw|' + String(mw.date || '') + '|' + words.join(',');
+  const wIdx = hashStr(seed) % words.length;
+  const word = words[wIdx];
+  const low = word.toLowerCase();
+  const decoys = [];
+  for (let i = 0; i < words.length && decoys.length < 2; i++){
+    const o = words[(wIdx + 1 + i) % words.length];
+    if (o && o.toLowerCase() !== low && decoys.indexOf(o) < 0) decoys.push(o);
+  }
+  for (let i = 0; i < MORNING_WORD_PAD.length && decoys.length < 2; i++){
+    const o = MORNING_WORD_PAD[i];
+    if (o.toLowerCase() !== low && decoys.indexOf(o) < 0) decoys.push(o);
+  }
+  const ko = MORNING_WORD_KO[low];
+  const hint = ko ? ('뜻: ' + ko + ' · 소리를 잘 듣고 골라 보세요.') : '아침 영어 통화에서 만난 낱말이에요. 소리를 잘 듣고 골라 보세요.';
+  const q = ch('Listen and choose the word you hear.', word, [word].concat(decoys), hint, '', word);
+  q.__morning = true;
+  return q;
+}
 
 function curQ(){ return FLOW.list[FLOW.idx] || null; }
-function buildFlowList(wd){
+function buildFlowList(wd, mode){
+  mode = (wd === 0) ? 'sunday' : (mode === 'bonus' ? 'bonus' : 'base');
   const rounds = {};
   SUBJECTS.forEach(s => { rounds[s.id] = currentRound(s.id); });
   const phStep = currentPhonicsStep();
   const isPhonicsDay = (wd === 1 || wd === 3 || wd === 5);
   const phInfo = phonicsInfoFor(phStep);
   const list = [], partStart = [];
+  const mw = (mode === 'base') ? morningWordsFresh() : null;
+  const usedRetryKeys = {};
+  let retryUsed = 0;
   SUBJECTS.forEach(s => {
     partStart.push(list.length);
-    buildDaySet(s.id, wd, rounds[s.id], phStep).forEach(q => {
-      q.__sub = s.id; q.__topic = topicOf(s.id, wd); q.__round = rounds[s.id];
-      if (s.id === 'english' && isPhonicsDay) q.__phonics = phInfo;
+    const set = buildDaySet(s.id, wd, rounds[s.id], phStep);
+    let qs;
+    if (mode === 'bonus') qs = set.slice(3, 5);
+    else if (mode === 'sunday') qs = set.slice(0, 1);
+    else qs = set.slice(0, 3);
+    if (mode === 'base'){
+      /* 🌅 아침영어 단어 — 오늘·최근 1~2일 내 저장된 단어가 있으면 영어 기본 3문항 중 1문항으로 */
+      if (s.id === 'english' && mw && qs.length){
+        const mq = buildMorningWordQuestion(mw, wd, rounds[s.id]);
+        if (mq) qs[qs.length - 1] = mq;
+      }
+      /* 🔁 오답 다시 도전 — 2일 지난 오답을 과목당 최대 1문항, 하루 최대 2문항 교체 */
+      if (retryUsed < 2){
+        const w = dueWrongFor(s.id, Date.now(), usedRetryKeys);
+        if (w){
+          let slot = -1;
+          for (let i = qs.length - 1; i >= 0; i--){ if (!qs[i].__morning && !qs[i].__retry){ slot = i; break; } }
+          if (slot >= 0){
+            qs[slot] = retryQuestionFrom(w);
+            usedRetryKeys[w.key] = 1;
+            retryUsed++;
+          }
+        }
+      }
+    }
+    qs.forEach(q => {
+      q.__sub = s.id;
+      q.__topic = q.__morning ? { label:'아침영어 단어', icon:'🌅' } : topicOf(s.id, wd);
+      q.__round = rounds[s.id];
+      if (s.id === 'english' && isPhonicsDay && !q.__retry && !q.__morning) q.__phonics = phInfo;
       list.push(q);
     });
   });
   return { rounds: rounds, list: list, partStart: partStart, phStep: phStep };
 }
-function startPlan(wd){
-  const b = buildFlowList(wd);
-  FLOW.wd = wd; FLOW.rounds = b.rounds; FLOW.list = b.list; FLOW.partStart = b.partStart; FLOW.phStep = b.phStep;
+function startPlan(wd, mode){
+  wd = (typeof wd === 'number' && !isNaN(wd)) ? wd : new Date().getDay();
+  if (wd === 0) mode = 'sunday';
+  else mode = (mode === 'bonus') ? 'bonus' : 'base';
+  /* 보너스 8문항은 오늘 기본 12문항을 끝낸 뒤에만 연다 */
+  if (mode === 'bonus' && (wd !== new Date().getDay() || !(S.days[dateKey()] && S.days[dateKey()].done))) mode = 'base';
+  const b = buildFlowList(wd, mode);
+  FLOW.wd = wd; FLOW.mode = mode; FLOW.rounds = b.rounds; FLOW.list = b.list; FLOW.partStart = b.partStart; FLOW.phStep = b.phStep;
   FLOW.idx = 0; FLOW.total = FLOW.list.length; FLOW.correct = 0; FLOW.locked = false; FLOW.firstTry = true; FLOW.numInput = '';
   FLOW.solved = FLOW.list.map(() => false); FLOW.jamoPick = [];
   const pb = $('#partBanner'); if (pb) pb.hidden = true;
@@ -9435,6 +9699,18 @@ function setHelperFor(q){
   h.hidden = !use;
   if (use){ MH.total = 0; paintModelHelper(); }
 }
+/* ✏️ S펜 짧은 쓰기 카드 — 따라 쓸 글씨를 크게 보여 주고, S펜 연습장을 열거나 ‘다 썼어요!’로 스스로 확인 */
+function writeCardHTML(q){
+  const t = String(q.writeText || '');
+  const cells = Array.from(t).map(c => c === ' ' ? '<span class="wc-gap"></span>' : '<span class="wc-ch">' + escHtml(c) + '</span>').join('');
+  return '<div class="write-card">' +
+    '<div class="wc-guide" aria-label="' + escHtml(t) + '">' + cells + '</div>' +
+    '<div class="wc-tip">S펜으로 위 글씨를 따라 쓰고, 다 썼으면 ‘다 썼어요!’를 눌러요.</div>' +
+    '<div class="wc-btns">' +
+      '<button type="button" class="btn ghost wc-pen" id="btnWritePen">✏️ S펜으로 써 보기</button>' +
+      '<button type="button" class="btn primary wc-done" id="btnWriteDone">✔ 다 썼어요!</button>' +
+    '</div></div>';
+}
 function renderQuestion(){
   const q = curQ(); if (!q) return;
   const sub = SUB_BY_ID[q.__sub];
@@ -9447,6 +9723,8 @@ function renderQuestion(){
   quiz.style.setProperty('--sc-soft', sub.soft);
   const chipText = sub.name + ' · ' + (q.__sub === 'english' && q.__phonics ? (q.__phonicsNote || (q.__phonics.week + '주차 · ' + q.__phonics.session.label)) : q.__topic.label) + (q.__sub === 'english' ? ' · Day ' + q.__round : '');
   $('#qSubjectChip').innerHTML = '<img class="qchip-3d s3d-img" src="' + S3D + subBadgeFor(q) + '.webp" alt=""><span>' + escHtml(chipText) + '</span>';
+  const rdb = $('#qRetryBadge'); if (rdb) rdb.hidden = !q.__retry;
+  const pcl = $('#btnPracticeClose'); if (pcl) pcl.textContent = q.type === 'write' ? '✔ 다 썼어요!' : '✔ 답 고르기';
   $('#qText').innerHTML = fmtQ(q.q);
   $('#qArt').innerHTML = q.art || '';
   $('#qcard').classList.toggle('story', !!q.story);
@@ -9477,6 +9755,9 @@ function renderQuestion(){
     ansEl.classList.add('sci-wrap');
     ansEl.innerHTML = sciDndHTML(q);
     paintSci();
+  } else if (q.type === 'write'){
+    ansEl.classList.add('write-wrap');
+    ansEl.innerHTML = writeCardHTML(q);
   } else {
     q.opts = shuffleChoices(q.choices);
     q.answerIdx = q.opts.indexOf(q.ans);
@@ -9542,6 +9823,8 @@ function onCorrect(btn){
   FLOW.locked = true;
   FLOW.solved[FLOW.idx] = true;
   if (FLOW.firstTry) FLOW.correct++;
+  /* 🔁 다시 도전 문제를 맞히면 오답 풀(S.wrongPool)에서 뺀다 */
+  if (q.__retry) removeWrongByKey(q.__wkey || wrongKeyOf(q));
   if (btn) btn.classList.add('correct');
   $$('#answers .choice-btn').forEach(b => { b.disabled = true; });
   $$('#answers .numkey').forEach(b => { b.disabled = true; });
@@ -9556,7 +9839,7 @@ function onCorrect(btn){
   const nextSub = (!last && FLOW.list[FLOW.idx + 1].__sub !== q.__sub) ? SUB_BY_ID[FLOW.list[FLOW.idx + 1].__sub] : null;
   const words = ['🎉 정답이야!', '👏 정말 잘했어!', '🌟 완벽해!', '💖 멋지다!', '🥳 최고야!'];
   const pw = words[(FLOW.idx + FLOW.correct) % words.length];
-  const nextLabel = last ? '💮 오늘의 학습 완료! 도장 받기' : (nextSub ? '다음: ' + nextSub.icon + ' ' + nextSub.short + ' 시작 ▶' : '➡️ 다음 문제');
+  const nextLabel = last ? (FLOW.mode === 'bonus' ? '🎉 보너스 문제 완료!' : (FLOW.wd === 0 ? '💮 쉬어가는 일요일 완주!' : '💮 오늘의 학습 완료! 도장 받기')) : (nextSub ? '다음: ' + nextSub.icon + ' ' + nextSub.short + ' 시작 ▶' : '➡️ 다음 문제');
   $('#feedback').innerHTML = '<div class="praise"><img class="fb3d-img s3d-img" src="' + S3D + 'mascot_cheer.webp" alt=""><span>' + pw + '</span></div>' +
     '<button class="next-btn" id="btnNext" type="button">' + nextLabel + '</button>';
   burst('small');
@@ -9568,6 +9851,7 @@ function onCorrect(btn){
 function onWrong(){
   FLOW.firstTry = false;
   const q = curQ(); if (!q) return;
+  recordWrong(q);   /* 틀린 문항을 S.wrongPool에 저장 (2일 뒤 다시 도전) */
   const sub = SUB_BY_ID[q.__sub];
   $('#feedback').innerHTML = '<div class="gentle"><img class="fb3d-img fb3d-think s3d-img" src="' + S3D + 'mascot_think.webp" alt=""><span>🤔 아이쿠, 다시 한번 생각해 볼까요?</span></div>';
   const hb = $('#btnHint');
@@ -9615,15 +9899,17 @@ function onNextClick(){
   renderQuestion();
 }
 function finishWholeDay(){
+  if (FLOW.mode === 'bonus'){ finishBonusDay(); return; }
   const today = dateKey();
   const wd = FLOW.wd;
+  const isSunday = (wd === 0);
   const prev = S.days[today] || {};
   const rounds = prev.rounds || FLOW.rounds;
   Object.keys(rounds).forEach(sub => { S.prog[sub] = Math.max(Number(S.prog[sub]) || 0, Number(rounds[sub]) || 0); });
   const isPhonicsDay = (wd === 1 || wd === 3 || wd === 5);
   const phStep = Number(FLOW.phStep) || currentPhonicsStep();
   if (isPhonicsDay) S.prog.phonics = Math.max(Number(S.prog.phonics) || 0, phStep);
-  const dayRec = Object.assign({}, prev, { done:1, at: Date.now(), wd: wd, rounds: Object.assign({}, rounds), total: FLOW.total, first: FLOW.correct });
+  const dayRec = Object.assign({}, prev, { done:1, at: Date.now(), wd: wd, rounds: Object.assign({}, rounds), total: FLOW.total, first: FLOW.correct, learnMode: isSunday ? 'sunday' : 'base' });
   if (isPhonicsDay) dayRec.phonicsStep = phStep;
   S.days[today] = dayRec;
   const key = 'padstudy|' + today + '|all1000';
@@ -9635,7 +9921,7 @@ function finishWholeDay(){
   }
   saveState();
   const weekKey = checkWeeklyBonus();
-  $('#doneTitle').textContent = '🎉 오늘의 학습 완료!';
+  $('#doneTitle').textContent = isSunday ? '🎉 쉬어가는 일요일 완주!' : '🎉 오늘의 학습 완료!';
   $('#doneScore').textContent = FLOW.total + '문제 중 한 번에 맞힌 문제 ' + FLOW.correct + '개 · 참 잘했어요!';
   let chips = '';
   if (reward) chips += '<span class="reward-chip star"><img class="chip3d s3d-img" src="' + S3D + 'star.webp" alt=""> 별 +20</span><span class="reward-chip money"><img class="chip3d s3d-img" src="' + S3D + 'coin.webp" alt=""> 용돈 +500원</span><span class="reward-chip coin"><img class="chip3d s3d-img" src="' + S3D + 'coin.webp" alt=""> 코인 +10</span>';
@@ -9643,20 +9929,51 @@ function finishWholeDay(){
   if (!reward && !weekKey) chips += '<span class="reward-chip praise"><img class="chip3d s3d-img" src="' + S3D + 'stamp_paw.webp" alt=""> 칭찬 도장 쾅!</span>';
   $('#doneRewards').innerHTML = chips;
   let note = '';
-  if (reward) note = '오늘의 학습을 전부 다 끝냈어요! 해율이 최고야! 🎉';
+  if (reward) note = isSunday ? '쉬어가는 일요일, 가볍게 복습 4문제를 다 풀었어요! 해율이 최고야! 🎉' : '오늘의 학습을 전부 다 끝냈어요! 해율이 최고야! 🎉';
   else note = '오늘 학습은 이미 모두 완료했어요. 다시 풀어도 보상은 하루 한 번!';
+  if (isSunday) note += ' 📖 오늘의 추천책 한 권도 함께 읽어 보아요!';
   if (weekKey) note += ' 이번 주 월~토 모두 출석해서 🎁 주간 개근 +1,000원도 받았어요!';
   $('#doneNote').textContent = note;
+  const bb = $('#btnBonus'); if (bb) bb.hidden = isSunday;
   const st = $('#doneStamp');
   st.style.animation = 'none'; void st.offsetWidth; st.style.animation = '';
   $('#doneModal').hidden = false;
   burst('big');
-  speak('오늘의 학습 완료! 참 잘했어요!', 'ko');
+  speak(isSunday ? '쉬어가는 일요일 완주! 참 잘했어요!' : '오늘의 학습 완료! 참 잘했어요!', 'ko');
   renderHome();
   if (reward) notifyNtfy('🎉 오늘의 학습 완료!', '🎉 해율이가 오늘의 학습(' + WD_NAME[wd] + ')을 모두 끝냈어요! ⭐ 별 +20 · 💰 용돈 +500원 · 🪙 코인 +10');
   if (weekKey) notifyNtfy('🎁 주간 개근 보너스!', '이번 주 월~토 6일을 모두 출석했어요! 💰 +1,000원');
   /* 가족 코드가 있으면 용돈과 함께 오늘의 학습 완료(simpleHw.days[오늘].padDone)도 바로 올린다 */
   queueSync(120);
+}
+/* 🎁 보너스 8문항 완료 — 기본 보상(⭐+20·💰+500원·🪙+10)은 중복 지급하지 않고,
+   처음 보너스를 끝낸 날에만 가벼운 코인 +3과 칭찬 배너를 준다. */
+function finishBonusDay(){
+  const today = dateKey();
+  const prev = S.days[today] || {};
+  if (!prev.done){ FLOW.mode = 'base'; finishWholeDay(); return; }
+  const wd = FLOW.wd;
+  const firstBonus = !prev.bonusDone;
+  S.days[today] = Object.assign({}, prev, { bonusDone:1, bonusAt: Date.now(), bonusTotal: FLOW.total, bonusFirst: FLOW.correct });
+  let reward = false;
+  if (firstBonus){ S.coins = (Number(S.coins) || 0) + 3; reward = true; }
+  saveState();
+  $('#doneTitle').textContent = '🎉 보너스 문제 완료!';
+  $('#doneScore').textContent = '보너스 ' + FLOW.total + '문제 중 한 번에 맞힌 문제 ' + FLOW.correct + '개 · 대단해요!';
+  let chips = '';
+  if (reward) chips += '<span class="reward-chip coin"><img class="chip3d s3d-img" src="' + S3D + 'coin.webp" alt=""> 코인 +3</span>';
+  chips += '<span class="reward-chip praise"><img class="chip3d s3d-img" src="' + S3D + 'stamp_paw.webp" alt=""> 칭찬 도장 쾅!</span>';
+  $('#doneRewards').innerHTML = chips;
+  $('#doneNote').textContent = reward
+    ? '기본 학습 뒤에 보너스 문제까지 다 풀었어요! 정말 대단해! 🎉 (기본 보상은 이미 받았고, 보너스 코인은 하루 한 번이에요)'
+    : '보너스 문제를 또 풀었어요! 보너스 보상은 하루 한 번이에요.';
+  const bb = $('#btnBonus'); if (bb) bb.hidden = true;
+  const st = $('#doneStamp');
+  st.style.animation = 'none'; void st.offsetWidth; st.style.animation = '';
+  $('#doneModal').hidden = false;
+  burst('big');
+  speak('보너스 문제 완료! 정말 대단해요!', 'ko');
+  renderHome();
 }
 
 /* ══════════════ 7. 연습장 캔버스 ══════════════ */
@@ -10278,7 +10595,8 @@ function renderHwList(){
   const day = S.days[today] || {};
   const done = !!day.done;
   const wd = new Date().getDay();
-  const sp = $('#setTodayProg'); if (sp) sp.textContent = done ? '20/20 완료' : '0/20';
+  const m = baseCountForWd(wd);
+  const sp = $('#setTodayProg'); if (sp) sp.textContent = done ? (m + '/' + m + ' 완료') : ('0/' + m);
   const subline = SUBJECTS.map(s => s.short + ' · ' + topicOf(s.id, wd).label).join(' / ');
   $('#hwList').innerHTML = '<div class="hw-row"><span class="hw-ico">📚</span>' +
     '<div class="hw-name">오늘의 학습 (' + WD_NAME[wd] + '요일)<small>' + (done ? '오늘 완료 ✅' : '아직 안 했어요') + ' · ' + escHtml(subline) + '</small></div>' +
@@ -10934,6 +11252,8 @@ $('#wdTabs').addEventListener('click', e => {
 $('#studyCard').addEventListener('click', e => {
   if (e.target.closest('a')) return;
   if (e.target.closest('#btnBackToday')){ viewWd = new Date().getDay(); renderHome(); return; }
+  const bs = e.target.closest('#btnStartBonus');
+  if (bs){ startPlan(Number(bs.dataset.wd), 'bonus'); return; }
   const st = e.target.closest('#btnStartStudy');
   if (st){ startPlan(Number(st.dataset.wd)); return; }
 });
@@ -10977,6 +11297,21 @@ $('#videoCards').addEventListener('click', e => {
   const b = e.target.closest('.video-card'); if (!b || b.classList.contains('link-card')) return;
   openVideoCategory(b.dataset.vcat);
 });
+$('#videoMore').addEventListener('click', e => {
+  const b = e.target.closest('.video-card'); if (!b || !b.dataset.vcat) return;
+  openVideoCategory(b.dataset.vcat);
+});
+/* 📂 더보기 — 보조 링크·영상 카드를 접었다 펴기 (홈 한 화면 유지) */
+let moreOpen = false;
+function setMoreOpen(on){
+  moreOpen = !!on;
+  const vm = $('#videoMore'), cm = $('#homeChipsMore'), bt = $('#btnMoreToggle');
+  if (vm) vm.hidden = !moreOpen;
+  if (cm) cm.hidden = !moreOpen;
+  if (bt){ bt.setAttribute('aria-expanded', moreOpen ? 'true' : 'false'); bt.textContent = moreOpen ? '📁 더보기 접기' : '📂 더보기'; }
+  const br = document.querySelector('.bottom-row'); if (br) br.classList.toggle('more-open', moreOpen);
+}
+$('#btnMoreToggle').addEventListener('click', () => setMoreOpen(!moreOpen));
 $('#videoModal').addEventListener('click', e => {
   if (e.target === $('#videoModal')){ closeVideoModal(); return; }
   if (e.target.closest('#vidClose')){ closeVideoModal(); return; }
@@ -11098,7 +11433,13 @@ $('#practiceToolbar').addEventListener('click', e => {
     return;
   }
   if (e.target.closest('#btnClear')){ clearCanvas(); return; }
-  if (e.target.closest('#btnPracticeClose')){ setPractice(false); return; }
+  if (e.target.closest('#btnPracticeClose')){
+    const q = curQ();
+    setPractice(false);
+    /* ✏️ 쓰기 문항은 연습장의 ‘✔ 다 썼어요!’가 곧 자기 확인 */
+    if (q && q.type === 'write' && !FLOW.locked && !$('#quiz').hidden) onCorrect(null);
+    return;
+  }
 });
 $('#btnPractice').addEventListener('click', () => setPractice(!prac.on));
 
@@ -11135,6 +11476,11 @@ $('#answers').addEventListener('click', e => {
   const spk = e.target.closest('.opt-spk');
   if (spk){ e.preventDefault(); speak(spk.dataset.say || '', 'en'); return; }
   const q = curQ(); if (!q || FLOW.locked) return;
+  if (q.type === 'write'){
+    if (e.target.closest('#btnWritePen')){ setPractice(true); return; }
+    if (e.target.closest('#btnWriteDone')){ onCorrect(null); return; }
+    return;
+  }
   if (q.type === 'num'){
     const kb = e.target.closest('.numkey'); if (!kb || kb.disabled) return;
     pressKey(kb.dataset.key);
@@ -11152,9 +11498,10 @@ $('#answers').addEventListener('click', e => {
   else { b.classList.add('wrong'); b.disabled = true; onWrong(); }
 });
 $('#btnDoneHome').addEventListener('click', () => { $('#doneModal').hidden = true; showHome(); });
+$('#btnBonus').addEventListener('click', () => { $('#doneModal').hidden = true; startPlan(FLOW.wd, 'bonus'); });
 $('#btnAgain').addEventListener('click', () => {
   $('#doneModal').hidden = true;
-  startPlan(FLOW.wd);
+  startPlan(FLOW.wd, FLOW.mode === 'bonus' ? 'bonus' : (FLOW.wd === 0 ? 'sunday' : 'base'));
 });
 
 /* 물리 키보드 보조 */
@@ -11229,7 +11576,8 @@ window.PadStudy = {
       cells: q.cells ? q.cells.map(c => ({ key:c.key, label:c.label, icon:c.icon, caption:c.caption })) : null,
       stickerOrder: q.stickerOrder ? q.stickerOrder.slice() : null,
       book: q.book ? { series:q.book.series, num:q.book.num, title:q.book.title, label:q.book.label } : null,
-      jamo: q.jamo ? { parts:q.jamo.parts.slice(), tiles:q.jamo.tiles.slice(), slots:q.jamo.slots } : null };
+      jamo: q.jamo ? { parts:q.jamo.parts.slice(), tiles:q.jamo.tiles.slice(), slots:q.jamo.slots } : null,
+      retry: !!q.__retry, morning: !!q.__morning, writeText: q.writeText || '', key: q.__wkey || wrongKeyOf(q), mode: FLOW.mode };
   },
   bookLog: () => JSON.parse(JSON.stringify(S.bookLog || {})),
   marathonCount: () => marathonCount(),
@@ -11245,8 +11593,8 @@ window.PadStudy = {
   koTtsFix: (s) => koTtsFix(s),
   speakQuestionText: () => speakQuestionText(),
   readBooks: () => Object.keys(S.read || {}),
-  set: () => FLOW.list.map(q => ({ sub:q.__sub, type:q.type, q:q.q, ans:q.ans, choices:(q.choices || []).slice(), hint:q.hint || '', say:q.say || '' })),
-  buildDaySet: (subId, wd, round, phStep) => buildDaySet(subId, wd, round, phStep).map(q => ({ type:q.type, q:q.q, ans:q.ans, choices:(q.choices || []).slice(), hint:q.hint || '', say:q.say || '', helper:!!q.helper, grid:!!q.grid, word:q.word || '', hIdx:q.idx, illu:q.illu || '', clue:q.clue || '',
+  set: () => FLOW.list.map(q => ({ sub:q.__sub, type:q.type, q:q.q, ans:q.ans, choices:(q.choices || []).slice(), hint:q.hint || '', say:q.say || '', retry:!!q.__retry, morning:!!q.__morning, writeText:q.writeText || '' })),
+  buildDaySet: (subId, wd, round, phStep) => buildDaySet(subId, wd, round, phStep).map(q => ({ type:q.type, q:q.q, ans:q.ans, choices:(q.choices || []).slice(), hint:q.hint || '', say:q.say || '', helper:!!q.helper, grid:!!q.grid, word:q.word || '', hIdx:q.idx, illu:q.illu || '', clue:q.clue || '', writeText:q.writeText || '',
     cells: (q.cells || []).map(c => ({ key:c.key, label:c.label, icon:c.icon, caption:c.caption })),
     stickerOrder: q.stickerOrder ? q.stickerOrder.slice() : null,
     book: q.book ? { series:q.book.series, num:q.book.num, title:q.book.title, label:q.book.label } : null,
@@ -11256,6 +11604,17 @@ window.PadStudy = {
   bookFor: (dateStr, wd) => { const b = bookForDay(dateStr, wd); return { series:b[0], icon:b[1], num:b[2], title:b[3] }; },
   currentRound: (subId) => currentRound(subId),
   refresh: () => { viewWd = new Date().getDay(); renderHome(); },
+  /* 2026-12-25 개편: 12문항+보너스 · 일요일 4문항 · 오답 다시 도전 · 아침영어 단어 · 더보기 */
+  startPlan: (wd, mode) => startPlan(wd, mode),
+  flow: () => ({ mode:FLOW.mode, wd:FLOW.wd, idx:FLOW.idx, total:FLOW.total, correct:FLOW.correct, locked:FLOW.locked,
+    list: FLOW.list.map(q => ({ sub:q.__sub, type:q.type, q:q.q, ans:q.ans, choices:(q.choices || []).slice(), retry:!!q.__retry, morning:!!q.__morning, writeText:q.writeText || '' })) }),
+  setMorningWords: (words, dateStr) => setMorningWords(words, dateStr),
+  morningWords: () => JSON.parse(JSON.stringify(S.morningWords || null)),
+  addWrong: (item) => addWrongPoolItem(item),
+  wrongPool: () => JSON.parse(JSON.stringify(S.wrongPool || [])),
+  setWrongPool: (list) => { S.wrongPool = (Array.isArray(list) ? list : []).filter(w => w && typeof w === 'object').slice(0, WRONG_POOL_MAX); saveState(); return S.wrongPool.length; },
+  moreOpen: () => moreOpen,
+  setMoreOpen: (on) => setMoreOpen(on),
   viewWd: () => viewWd,
   setViewWd: (wd) => { viewWd = wd; renderHome(); },
   finishWholeDay: () => finishWholeDay(),
