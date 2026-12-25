@@ -1695,6 +1695,13 @@ body.wb-open{overflow:hidden}
   .sc-done-ribbon{padding:1px 8px}
   .panel{padding-top:5px;padding-bottom:5px}
 }
+/* 2026-12-25 — 1366×768·1024×768(높이 761~800px) 홈 세로 10px 넘침(scrollHeight 778) 미세 여백 조정 → 768 이내 */
+@media (min-width:1024px) and (min-height:761px) and (max-height:800px){
+  .topbar-in{padding-top:3px;padding-bottom:3px}
+  .home-main{padding-bottom:3px}
+  .hero-card{padding-top:8px;padding-bottom:8px}
+  .panel{padding-top:4px;padding-bottom:4px}
+}
 </style>
 <style id="mompop1219css">
 /* ══════════════ 📢 엄마 한마디 팝업 — 가족 문서 haeyuli-<코드> popup (2026-12-19) ══════════════ */
@@ -2726,7 +2733,8 @@ function jamoQFrom(syl){
   }
   const rnd = rngFrom('jamo|' + syl);
   const shuffled = shuffleRnd(tiles, rnd);
-  const say = parts.map(p => J_NAMES[p] || p).join(' 더하기 ') + '를 합치면 어떤 글자가 될까요?';
+  const lastNm = J_NAMES[parts[parts.length - 1]] || parts[parts.length - 1];
+  const say = parts.map(p => J_NAMES[p] || p).join(' 더하기 ') + koJosaEnd(lastNm, '를', '을') + ' 합치면 어떤 글자가 될까요?';
   const hint = parts.map(p => p + ' = ' + (J_NAMES[p] || p)).join(' · ');
   return { type:'jamo', q:parts.map(p => '‘' + p + '’').join(' + ') + '를 합치면 어떤 글자가 될까요?', ans:syl, choices:[], hint:hint,
     art:'', say:say, helper:false, jamo:{ parts:parts, tiles:shuffled, slots:parts.length } };
@@ -2747,11 +2755,12 @@ function jamoWordQFrom(pair){
   if (!base) return null;
   const word = pair[1];
   const names = base.jamo.parts.map(p => J_NAMES[p] || p).join(' 더하기 ');
+  const lastNm = J_NAMES[base.jamo.parts[base.jamo.parts.length - 1]] || base.jamo.parts[base.jamo.parts.length - 1];
   return {
     type:'jamo', q: base.jamo.parts.map(p => '‘' + p + '’').join(' + ') + ' 카드를 합쳐 ‘' + word + '’의 첫 글자를 만들어 보세요.',
     ans: pair[0], choices:[],
     hint: base.jamo.parts.map(p => p + ' = ' + (J_NAMES[p] || p)).join(' · ') + ' → ‘' + pair[0] + '’ (' + word + ')',
-    art:'', say: names + '를 합치면 ‘' + word + '’의 첫 글자가 돼요.', helper:false,
+    art:'', say: names + koJosaEnd(lastNm, '를', '을') + ' 합치면 ‘' + word + '’의 첫 글자가 돼요.', helper:false,
     jamo:{ parts:base.jamo.parts.slice(), tiles:base.jamo.tiles.slice(), slots:base.jamo.slots }
   };
 }
@@ -3725,7 +3734,7 @@ function makeSenseItem(rnd, wide){
     q = nq(a + ' + ___ = 10', 10 - a, koNum(a) + ' 더하기 얼마면 열일까요?', '10모형 하나에 1모형을 몇 개 더 놓으면 10이 될까요?');
   } else if (v === 3){
     const whole = rint(rnd, 6, 9), a = rint(rnd, 2, whole - 1);
-    q = nq('‘' + whole + '’은 ' + a + '와 몇일까요?', whole - a, koNum(whole) + '은 ' + koNum(a) + '와 몇일까요?', whole + '에서 ' + a + '를 빼 보세요.');
+    q = nq('‘' + whole + '’은 ' + a + '와 몇일까요?', whole - a, koJosa(koNum(whole), '는', '은') + ' ' + koJosa(koNum(a), '와', '과') + ' 몇일까요?', whole + '에서 ' + a + '를 빼 보세요.');
   } else if (v === 4){
     const n = 10 * rint(rnd, 2, 5);
     q = nq('1모형이 ' + n + '개 있어요. 10개씩 묶으면 10모형 몇 개가 될까요?', n / 10, koNum(n) + '개를 열 개씩 묶으면 십 모형 몇 개가 될까요?', '10개씩 세어 보세요.');
@@ -3795,7 +3804,7 @@ function makeFriSenseItem(rnd){
   } else if (v === 2){
     const t = rint(rnd, 2, 8), o = rint(rnd, 1, 9);
     q = nq('수모형을 10개씩 ' + t + '줄, 낱개 ' + o + '개 놓았어요. 모두 몇 개일까요?', t * 10 + o,
-      '수모형을 열 개씩 ' + koNum(t) + '줄, 낱개 ' + koNum(o) + '개 놓았어요. 모두 몇 개일까요?',
+      '수모형을 열 개씩 ' + koNum(t) + ' 줄, 낱개 ' + koNum(o) + ' 개 놓았어요. 모두 몇 개일까요?',
       '10모형이 ' + t + '개면 ' + (t * 10) + '이에요. 낱개를 더해 보세요.');
   } else if (v === 3){
     const t = rint(rnd, 2, 8), o = rint(rnd, 1, 9);
@@ -3821,7 +3830,7 @@ function makeFriSenseItem(rnd){
     if (a === b) b = (b % 9) + 1;
     const big = Math.max(a, b) * 10 + Math.min(a, b);
     q = nq('수 카드 ‘' + a + '’, ‘' + b + '’ 두 장을 한 번씩 써서 만들 수 있는 가장 큰 두 자리 수는 무엇일까요?', big,
-      '수 카드 ' + koNum(a) + '와 ' + koNum(b) + '를 한 번씩 써서 만들 수 있는 가장 큰 두 자리 수는 무엇일까요?',
+      '수 카드 ' + koJosa(koNum(a), '와', '과') + ' ' + koJosa(koNum(b), '를', '을') + ' 한 번씩 써서 만들 수 있는 가장 큰 두 자리 수는 무엇일까요?',
       '큰 숫자를 십의 자리에, 작은 숫자를 일의 자리에 놓아 보세요.');
   }
   q.helper = true; return q;
@@ -3950,7 +3959,7 @@ function makeSatSenseItem(rnd){
     q = nq(a + ' + ___ = 10', 10 - a, koNum(a) + ' 더하기 얼마면 열일까요?', '10모형 하나에 1모형을 몇 개 더 놓으면 10이 될까요?');
   } else if (v === 3){
     const whole = rint(rnd, 6, 9), a = rint(rnd, 2, whole - 1);
-    q = nq('‘' + a + '’와 몇을 더하면 ‘' + whole + '’이 될까요?', whole - a, koNum(a) + '와 몇을 더하면 ' + koNum(whole) + '이 될까요?', whole + '에서 ' + a + '를 빼 보세요.');
+    q = nq('‘' + a + '’와 몇을 더하면 ‘' + whole + '’이 될까요?', whole - a, koJosa(koNum(a), '와', '과') + ' 몇을 더하면 ' + koJosa(koNum(whole), '이', '가') + ' 될까요?', whole + '에서 ' + a + '를 빼 보세요.');
   } else if (v === 4){
     const n = rint(rnd, 4, 8) * 10;
     q = nq('10모형이 ' + (n / 10) + '개 있어요. 1모형으로 바꾸면 모두 몇 개일까요?', n, '', '10모형 하나는 1모형 열 개예요.');
@@ -4288,13 +4297,13 @@ function makeWedBigNumItem(rnd){
 /* ---------- 🟦 목요일 시계 읽기: 정시·반·5분/10분 단위·몇 분/한 시간 전·후·활동 시각 (주차·회차 시드, 기존 시계 UI clockArt 유지) ---------- */
 function thuTimeStr(h, m){ return m ? (h + '시 ' + m + '분') : (h + '시'); }
 const THU_CLOCK_SCENES = [
-  { q:'아침 7시에 일어나서 1시간 뒤에 유치원에 가요. 시계는 지금 7시예요. 유치원에 가는 시각은 몇 시일까요?', h:7, m:0, ans:'8시', w:['7시', '6시'], hint:'7시에서 1시간 뒤는 8시예요.' },
+  { q:'아침 7시에 일어나서 1시간 뒤에 유치원에 가요. 시계는 지금 7시예요. 유치원에 가는 시각은 몇 시일까요?', h:7, m:0, ans:'8시', w:['7시', '6시'], hint:'1시간 뒤는 긴바늘이 한 바퀴 돌고 짧은바늘은 숫자 한 칸 앞으로 가요.' },
   { q:'아침 7시에 일어나요. 30분 뒤에 아침을 먹어요. 시계는 지금 7시예요. 아침을 먹는 시각은 몇 시 몇 분일까요?', h:7, m:0, ans:'7시 30분', w:['7시 3분', '8시 30분'], hint:'긴바늘이 6을 가리키면 30분이에요.' },
-  { q:'저녁 9시에 잠자리에 들어요. 1시간 전에 양치를 해요. 시계는 지금 9시예요. 양치하는 시각은 몇 시일까요?', h:9, m:0, ans:'8시', w:['10시', '9시 30분'], hint:'9시에서 1시간 전은 8시예요.' },
-  { q:'낮 12시에 점심을 먹어요. 30분 전에 손을 씻어요. 시계는 지금 12시예요. 손 씻는 시각은 몇 시 몇 분일까요?', h:12, m:0, ans:'11시 30분', w:['12시 30분', '11시'], hint:'12시에서 30분 전은 11시 30분이에요.' },
+  { q:'저녁 9시에 잠자리에 들어요. 1시간 전에 양치를 해요. 시계는 지금 9시예요. 양치하는 시각은 몇 시일까요?', h:9, m:0, ans:'8시', w:['10시', '9시 30분'], hint:'1시간 전은 긴바늘이 한 바퀴 거꾸로 돌고 짧은바늘은 숫자 한 칸 뒤로 가요.' },
+  { q:'낮 12시에 점심을 먹어요. 30분 전에 손을 씻어요. 시계는 지금 12시예요. 손 씻는 시각은 몇 시 몇 분일까요?', h:12, m:0, ans:'11시 30분', w:['12시 30분', '11시'], hint:'30분 전은 긴바늘이 반 바퀴(숫자 6칸) 거꾸로 가고, 짧은바늘은 12와 앞 시간 사이에 있어요.' },
   { q:'오후 4시에 간식을 먹어요. 10분 뒤에 놀이터에 가요. 시계는 지금 4시예요. 놀이터에 가는 시각은 몇 시 몇 분일까요?', h:4, m:0, ans:'4시 10분', w:['4시 1분', '5시 10분'], hint:'10분은 긴바늘이 숫자 2를 가리켜요.' },
-  { q:'아침 8시 30분에 유치원에 가요. 10분 전에 집을 나서요. 시계는 지금 8시 30분이에요. 집을 나서는 시각은 몇 시 몇 분일까요?', h:8, m:30, ans:'8시 20분', w:['8시 40분', '9시 20분'], hint:'8시 30분에서 10분 전은 8시 20분이에요.' },
-  { q:'저녁 6시에 저녁을 먹어요. 1시간 뒤에 목욕을 해요. 시계는 지금 6시예요. 목욕하는 시각은 몇 시일까요?', h:6, m:0, ans:'7시', w:['5시', '6시 30분'], hint:'6시에서 1시간 뒤는 7시예요.' }
+  { q:'아침 8시 30분에 유치원에 가요. 10분 전에 집을 나서요. 시계는 지금 8시 30분이에요. 집을 나서는 시각은 몇 시 몇 분일까요?', h:8, m:30, ans:'8시 20분', w:['8시 40분', '9시 20분'], hint:'10분 전은 긴바늘이 숫자 2칸만큼 거꾸로 움직여요.' },
+  { q:'저녁 6시에 저녁을 먹어요. 1시간 뒤에 목욕을 해요. 시계는 지금 6시예요. 목욕하는 시각은 몇 시일까요?', h:6, m:0, ans:'7시', w:['5시', '6시 30분'], hint:'1시간 뒤는 긴바늘이 한 바퀴 돌고 짧은바늘은 숫자 한 칸 앞으로 가요.' }
 ];
 function makeThuClockItem(rnd){
   const v = rint(rnd, 0, 6);
@@ -4336,7 +4345,7 @@ function makeThuClockItem(rnd){
     w2 = thuTimeStr(nh === 1 ? 12 : nh - 1, nm);
     qText = '시계는 지금 ' + thuTimeStr(h, m) + '을 가리켜요. ' + delta + '분 뒤는 몇 시 몇 분일까요?';
     hint = delta === 30 ? '30분 뒤면 긴바늘이 반 바퀴(숫자 6칸) 앞으로 돌아가요.' : '10분 뒤면 긴바늘이 숫자 2칸만큼 움직여요.';
-    say = thuTimeStr(h, m) + '에서 ' + delta + '분 뒤의 시각을 맞혀 보세요.';
+    say = '지금 시각에서 ' + delta + '분 뒤의 시각을 맞혀 보세요.';
   } else if (v === 4){
     const delta = rnd() < 0.5 ? 10 : 30;
     m = delta === 30 ? [30, 40, 45, 50, 55][rint(rnd, 0, 4)] : [10, 15, 20, 30, 40, 50][rint(rnd, 0, 5)];
@@ -4349,7 +4358,7 @@ function makeThuClockItem(rnd){
     w2 = thuTimeStr(nh === 12 ? 1 : nh + 1, nm);
     qText = '시계는 지금 ' + thuTimeStr(h, m) + '을 가리켜요. ' + delta + '분 전은 몇 시 몇 분일까요?';
     hint = delta === 30 ? '30분 전이면 긴바늘이 반 바퀴(숫자 6칸) 거꾸로 돌아가요.' : '10분 전이면 긴바늘이 숫자 2칸만큼 거꾸로 움직여요.';
-    say = thuTimeStr(h, m) + '에서 ' + delta + '분 전의 시각을 맞혀 보세요.';
+    say = '지금 시각에서 ' + delta + '분 전의 시각을 맞혀 보세요.';
   } else if (v === 5){
     h = rint(rnd, 1, 12); m = 0;
     const back = rnd() < 0.5;
@@ -4359,12 +4368,12 @@ function makeThuClockItem(rnd){
     w1 = thuTimeStr(oh, 0);
     w2 = thuTimeStr(h, 0);
     qText = '시계는 지금 ' + h + '시를 가리켜요. 1시간 ' + (back ? '전은' : '뒤는') + ' 몇 시일까요?';
-    hint = back ? '1시간 전은 긴바늘이 한 바퀴 거꾸로 돌고, 짧은바늘은 숫자 한 칸 뒤로 가요.' : '1시간 뒤는 긴바늘이 한 바퀴 앞으로 돌고, 짧은바늘은 숫자 한 칸 앞으로 가요.';
-    say = h + '시에서 1시간 ' + (back ? '전' : '뒤') + '의 시각을 맞혀 보세요.';
+    hint = back ? '한 시간 전은 긴바늘이 한 바퀴 거꾸로 돌고, 짧은바늘은 숫자 한 칸 뒤로 가요.' : '한 시간 뒤는 긴바늘이 한 바퀴 앞으로 돌고, 짧은바늘은 숫자 한 칸 앞으로 가요.';
+    say = '지금 시각에서 한 시간 ' + (back ? '전' : '뒤') + '의 시각을 맞혀 보세요.';
   } else {
     const sc = THU_CLOCK_SCENES[rint(rnd, 0, THU_CLOCK_SCENES.length - 1)];
     h = sc.h; m = sc.m; qText = sc.q; ans = sc.ans; w1 = sc.w[0]; w2 = sc.w[1]; hint = sc.hint;
-    say = '시계를 보고 ' + ans + '인지 세어 보세요.';
+    say = '시계를 보고 알맞은 시각을 맞혀 보세요.';
   }
   const q = ch(qText, ans, [ans, w1, w2], hint, clockArt(h, m), say);
   q.helper = false; return q;
@@ -4468,35 +4477,19 @@ function enWordHint(q){
   const last = w.charAt(w.length - 1);
   return '그림을 보고 소리 내어 읽어 봐요. 첫소리 ‘' + first + '’, 끝소리 ‘' + last + '’이고 모두 ' + w.length + '글자예요.';
 }
+/* 2026-12-25 — 빈칸 문장 힌트는 한글 뜻('그리고', '~이다' 등)을 그대로 보여 주지 않고
+   문장을 다시 읽게 하면서 낱말의 표면 정보(첫소리·글자 수)만 알려 준다 */
 function enSentenceClue(q){
   const ans = String(q.ans || '').trim();
-  const al = ans.toLowerCase();
-  const raw = String(q.hint || '').trim();
   const generic = '문장을 소리 내어 읽어 보고, 빈칸에 자연스럽게 들어갈 낱말을 골라 보세요.';
-  if (!raw) return generic;
-  const ansRe = new RegExp('(^|[^A-Za-z])' + enEscRe(ans) + '(?=[^A-Za-z]|$)', 'i');
-  const parts = raw.split(/\s+·\s+/).map(x => x.trim()).filter(Boolean);
-  let cand = '';
-  for (let i = 0; i < parts.length; i++){
-    const t = parts[i];
-    if (ansRe.test(t)) continue;
-    if (!/[가-힣]/.test(t)) continue;
-    cand = t; break;
-  }
-  if (!cand){
-    let t = raw.replace(new RegExp('(^|[^A-Za-z])' + enEscRe(ans) + '(?=[^A-Za-z]|$)', 'gi'), '$1');
-    t = t.replace(/\s{2,}/g, ' ').replace(/^[\s·—]+|[\s·—]+$/g, '').trim();
-    if (t && /[가-힣]/.test(t) && !ansRe.test(t)) cand = t;
-  }
-  if (cand){
-    const others = parts.filter(p => p !== cand);
-    const otherExact = others.some(p => p.toLowerCase().replace(/[.!?]+$/, '') === al);
-    const cue = /[~]|위|안|아래|옆|다음|앞|뒤|때|이상|붙여|뜻|그리고|그러나|그래서|또는/.test(cand);
-    const shortNoun = !cue && cand.replace(/\s/g, '').length <= 6;
-    if (otherExact && shortNoun) return generic;
-    return cand + ' — 빈칸에 알맞은 낱말을 골라요.';
-  }
-  return generic;
+  if (!/^[A-Za-z][A-Za-z' -]*$/.test(ans)) return generic;
+  const w = ans.toLowerCase().replace(/[^a-z]/g, '');
+  if (!w) return generic;
+  const digs = ['sh','ch','th','wh','ph','bl','cl','fl','gl','pl','sl','br','cr','dr','fr','gr','pr','tr','sp','st','sn','sm','sw','tw','kn','wr'];
+  const f2 = w.slice(0, 2);
+  const first = digs.indexOf(f2) >= 0 ? f2 : w.charAt(0);
+  const last = w.charAt(w.length - 1);
+  return '빈칸 앞뒤 문장을 소리 내어 읽어 보고 알맞은 낱말을 골라요. 첫소리 ‘' + first + '’, 끝소리 ‘' + last + '’이고 모두 ' + w.length + '글자예요.';
 }
 function enIndirectHint(q){
   const raw = String(q.q || '');
@@ -7928,6 +7921,7 @@ function shopWear(){
   if (!n){ toast('🪙 코인이 모자라요! 오늘의 학습(+10)과 독후 활동(+5)으로 모아 보세요'); return; }
   const names = shopTryList().filter(id => isOwned(id)).map(id => itemById(id).name).join(' + ');
   shopTry = {}; shopFocus = '';
+  avMarkChanged();
   saveState(); renderShop(); renderProfile();
   toast('✨ ' + names + ' 입었어요!');
 }
@@ -7941,6 +7935,7 @@ function shopBuy(){
   w.equipped[focus.cat] = focus.id;
   delete shopTry[focus.cat];
   shopFocus = '';
+  avMarkChanged();
   saveState(); renderShop(); renderProfile();
   toast('🛍️ ' + focus.name + ' 샀어요! 바로 입었어요 ✨');
 }
@@ -7950,6 +7945,7 @@ function shopUndo(){
     try { w.equipped = Object.assign({}, JSON.parse(shopSnapshot)); } catch(err){}
   }
   shopTry = {}; shopFocus = '';
+  avMarkChanged();
   saveState(); renderShop(); renderProfile();
   toast('↺ 처음 모습으로 되돌렸어요');
 }
@@ -7984,9 +7980,16 @@ function padKeyToCanon(pk){
   const p = String(pk).split('|');
   return PAD_SER_PREFIX[p[0]] ? (p[0] + '|' + p[1]) : ('rb:' + String(pk));
 }
+/* 2026-12-25 — 예전에는 책장 키('sh:alpha:a3')·다른 전집 키('tg:nir:la9')에도 'rb:' 를 붙여
+   rb.log.days 와 shelves 에서 같은 책이 서로 다른 키로 두 번 세어졌다(7권 → 8권).
+   rb: 접두가 붙은 키는 벗겨서 하나의 정규 키로 통일한다 */
+function canonBookKey(k){
+  const s = String(k == null ? '' : k);
+  return s.indexOf('rb:') === 0 ? s.slice(3) : s;
+}
 function rbKeyToCanon(rk){
   const pk = rbKeyToPad(rk);
-  return pk || ('rb:' + String(rk));
+  return canonBookKey(pk || String(rk));
 }
 function bookFromKey(k){
   const p = String(k).split('|');
@@ -8040,12 +8043,26 @@ function absorbDocStamps(doc){
   Object.keys(c).forEach(d => { if (c[d] > (Number(S.bookStamps[d]) || 0)) S.bookStamps[d] = c[d]; });
 }
 /* 가족 문서·기기 저장소의 모든 '읽은 책' 기록을 S.bookMarks(책 → 시각)로 합친다 (같은 책은 최신 시각) */
+function compactBookMarks(){
+  if (!S.bookMarks || typeof S.bookMarks !== 'object') return false;
+  const src = S.bookMarks, out = {};
+  let changed = false;
+  Object.keys(src).forEach(k => {
+    const nk = canonBookKey(k), v = Math.max(Number(src[nk]) || 0, Number(src[k]) || 0);
+    if (nk !== k) changed = true;
+    if (v > (Number(out[nk]) || 0)) out[nk] = v;
+  });
+  if (changed) S.bookMarks = out;
+  return changed;
+}
 function absorbDocBooks(doc){
   if (!doc || typeof doc !== 'object') return false;
   S.bookMarks = (S.bookMarks && typeof S.bookMarks === 'object') ? S.bookMarks : {};
+  compactBookMarks();
   let localChanged = false;
   function put(id, t){
     t = Number(t) || 0; if (!t) return;
+    id = canonBookKey(id);
     if (t > (Number(S.bookMarks[id]) || 0)) S.bookMarks[id] = t;
   }
   const rb = (doc.rb && typeof doc.rb === 'object') ? doc.rb : null;
@@ -8126,6 +8143,7 @@ function localBooksPseudoDoc(){
 /* 기기 저장소(같은 출처의 책장 앱·가족 대시보드 기록)도 바로 읽어 둔다 — 인터넷 전에도 누적 유지 */
 function refreshLocalBookData(){
   try {
+    compactBookMarks();
     const hw = (() => { try { return JSON.parse(localStorage.getItem('haeyuli.hwplan.v1') || 'null'); } catch(e){ return null; } })();
     const un = (() => { try { return JSON.parse(localStorage.getItem('haeyuli.hwplan.un.v1') || 'null'); } catch(e){ return null; } })();
     if (hw && typeof hw === 'object') absorbDocStamps({ hwplan: hw, hwplanUn: un || {} });
@@ -8200,7 +8218,8 @@ function markBookReadNow(book, reason){
   S.bookLog = S.bookLog || {};
   if (!S.bookLog[key]) S.bookLog[key] = { at: now, title: book[3], series: book[0], num: book[2], quizRight: 0, quizTotal: 0, text: reason || '(읽기 녹음으로 읽었어요)', draw: '' };
   S.bookMarks = (S.bookMarks && typeof S.bookMarks === 'object') ? S.bookMarks : {};
-  const canon = padKeyToCanon(key);
+  compactBookMarks();
+  const canon = canonBookKey(padKeyToCanon(key));
   if (!Number(S.bookMarks[canon]) || Number(S.bookMarks[canon]) < now) S.bookMarks[canon] = now;
   S.bookStamps = (S.bookStamps && typeof S.bookStamps === 'object') ? S.bookStamps : {};
   const today = dateKey();
@@ -8611,11 +8630,12 @@ function wardItemClick(itemId){
   const it = WARD_ITEMS.filter(x => x.id === itemId)[0]; if (!it) return;
   if (!S.wardrobe) S.wardrobe = emptyWardrobe();
   const eq = S.wardrobe.equipped, owned = S.wardrobe.owned;
-  if (eq[it.cat] === it.id){ eq[it.cat] = ''; saveState(); renderWardrobe(); renderProfile(); toast(it.name + '을(를) 벗었어요'); return; }
-  if (owned[it.id]){ eq[it.cat] = it.id; saveState(); renderWardrobe(); renderProfile(); toast('✨ ' + it.name + '로 갈아입었어요!'); return; }
+  if (eq[it.cat] === it.id){ eq[it.cat] = ''; avMarkChanged(); saveState(); renderWardrobe(); renderProfile(); toast(it.name + '을(를) 벗었어요'); return; }
+  if (owned[it.id]){ eq[it.cat] = it.id; avMarkChanged(); saveState(); renderWardrobe(); renderProfile(); toast('✨ ' + it.name + '로 갈아입었어요!'); return; }
   if ((Number(S.coins) || 0) >= WARD_COST){
     S.coins = (Number(S.coins) || 0) - WARD_COST;
     owned[it.id] = 1; eq[it.cat] = it.id;
+    avMarkChanged();
     saveState(); renderWardrobe(); renderProfile();
     toast('🪙 3개로 ' + it.name + '을(를) 샀어요! 바로 입었어요 ✨');
     return;
@@ -8885,12 +8905,13 @@ function marathonByDate(){
   Object.keys(S.read || {}).forEach(k => {
     let t = Number(S.read[k]) || 0;
     if (!t && S.bookLog && S.bookLog[k]) t = Number(S.bookLog[k].at) || 0;
-    const id = padKeyToCanon(k);
+    const id = canonBookKey(padKeyToCanon(k));
     if (t > (Number(marks[id]) || 0)) marks[id] = t;
   });
   Object.keys(S.bookMarks || {}).forEach(k => {
     const t = Number(S.bookMarks[k]) || 0;
-    if (t > (Number(marks[k]) || 0)) marks[k] = t;
+    const id = canonBookKey(k);
+    if (t > (Number(marks[id]) || 0)) marks[id] = t;
   });
   const markByDate = {};
   let undated = 0;
@@ -9032,6 +9053,26 @@ function renderMarathon(){
       '<span class="mtn-finish' + (pct >= 100 ? ' on' : '') + '">🏁 100권 · 🎁 장난감!</span>' +
     '</div>';
 }
+const MARATHON_SHELF_LABEL = {
+  wjknow:'📘 웅진 지식그림책', wjq:'🔍 호기심 큐', econ:'💰 통큰경제동화', alpha:'🌏 알파짱 사회동화',
+  myth68:'⚡ 그리스로마신화', munhae:'📖 문해당당', doyocn:'🐼 도요새중국어', doyoen:'🔤 영어책'
+};
+const MARATHON_TG_LABEL = { sg:'⚔️ 삼국지', fg:'🧸 프뢰벨', nir:'🌍 누리', ort:'📚 ORT' };
+function bookMarkRowInfo(k, t){
+  const s = String(k || '');
+  const d = new Date(Number(t) || 0);
+  const date = (Number(t) || 0) >= 1200000000000 ? (d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate()) : '';
+  if (s.indexOf('sh:') === 0){
+    const p = s.split(':');
+    return { title: (MARATHON_SHELF_LABEL[p[1]] || ('📚 책장 ' + p[1])) + ' · ' + (p.slice(2).join(':') || '책'), sub: '책장 앱에서 읽은 책' + (date ? ' · ' + date : '') };
+  }
+  if (s.indexOf('tg:') === 0){
+    const p = s.split(':');
+    return { title: (MARATHON_TG_LABEL[p[1]] || p[1] || '전집') + ' · ' + (p.slice(2).join(':') || '책'), sub: '전집 책장에서 읽은 책' + (date ? ' · ' + date : '') };
+  }
+  if (s.indexOf('free:') === 0) return { title: s.slice(5), sub: '가족 기록에서 읽은 책' + (date ? ' · ' + date : '') };
+  return { title: s, sub: '가족 기록에서 읽은 책' + (date ? ' · ' + date : '') };
+}
 function renderMarathonModal(){
   const n = marathonCount();
   const total = marathonTotalRaw();
@@ -9043,16 +9084,25 @@ function renderMarathonModal(){
   const keys = Object.keys(S.read || {}).sort((a, b) => ((log[b] && log[b].at) || S.read[b]) - ((log[a] && log[a].at) || S.read[a]));
   const box = $('#mtnList'); if (!box) return;
   const md = marathonByDate();
+  /* 2026-12-25 — 클라우드에서 합쳐진 책(알파짱·누리 등)도 목록에 함께 보여 총계와 목록이 맞게 */
+  const padCanon = {};
+  Object.keys(S.read || {}).forEach(k => { padCanon[canonBookKey(padKeyToCanon(k))] = 1; });
+  const extraMarkKeys = Object.keys(S.bookMarks || {}).filter(k => !padCanon[canonBookKey(k)] && (Number(S.bookMarks[k]) || 0) > 0)
+    .sort((a, b) => (Number(S.bookMarks[b]) || 0) - (Number(S.bookMarks[a]) || 0));
+  const markRows = extraMarkKeys.map((k, i) => {
+    const info = bookMarkRowInfo(canonBookKey(k), S.bookMarks[k]);
+    return '<div class="blog-row mtn-row"><span class="mtn-no">' + (keys.length + i + 1) + '</span><div class="blog-t"><b>' + escHtml(info.title) + '</b><small>🌐 ' + escHtml(info.sub) + '</small></div></div>';
+  }).join('');
   const extraRows = Object.keys(md.stampBy).filter(d => (Number(md.stampBy[d]) || 0) > (md.markByDate[d] || 0)).sort().reverse()
     .map(d => '<div class="blog-row mtn-row"><span class="mtn-no">+</span><div class="blog-t"><b>📖 ' + d + ' · 책 도장 ' + Math.min(2, Number(md.stampBy[d]) || 0) + '권</b><small>가족 대시보드 ‘책 읽고 도장 받는 란’ 기록</small></div></div>').join('');
-  if (!keys.length && !extraRows){ box.innerHTML = '<div class="blog-empty">아직 읽은 책이 없어요. 오늘의 추천책을 읽고 독후 활동이나 녹음을 마치면 마라톤이 시작돼요! 🏃‍♂️</div>'; return; }
+  if (!keys.length && !markRows && !extraRows){ box.innerHTML = '<div class="blog-empty">아직 읽은 책이 없어요. 오늘의 추천책을 읽고 독후 활동이나 녹음을 마치면 마라톤이 시작돼요! 🏃‍♂️</div>'; return; }
   box.innerHTML = keys.map((k, i) => {
     const r = log[k];
     const b = bookFromKey(k);
     const title = r ? r.title : b[3];
     const sub = r ? (r.series + (r.num ? ' ' + r.num + '권' : '') + (r.text === '(책 읽기 녹음으로 읽었어요)' ? ' · 🎙️ 녹음' : ' · 퀴즈 ' + (r.quizRight || 0) + '/' + (r.quizTotal || 0))) : k;
     return '<div class="blog-row mtn-row"><span class="mtn-no">' + (i + 1) + '</span><div class="blog-t"><b>' + escHtml(title) + '</b><small>' + escHtml(sub) + '</small></div></div>';
-  }).join('') + extraRows;
+  }).join('') + markRows + extraRows;
 }
 /* ══════════════ 6. 학습 흐름 (오늘의 학습: 국어 → 수학 → 영어 → 한자·통합) ══════════════ */
 const FLOW = { wd:0, rounds:{}, phStep:1, list:[], partStart:[], idx:0, total:0, correct:0, locked:false, firstTry:true, numInput:'', solved:[], hintShown:false, jamoPick:[], hanjaPlaced:'', hanjaCorrect:false, sciPlaced:{}, sciSel:'', bannerT:0 };
@@ -9670,12 +9720,57 @@ if ('speechSynthesis' in window){
   loadVoices();
   try { speechSynthesis.onvoiceschanged = loadVoices; } catch(e){}
 }
+/* 2026-12-25 — TTS 로 읽을 때 어색한 조사·띄어쓰기 보정
+   · 받침에 맞춰 조사 고르기: '여덟와' → '여덟과', '기역를' → '기역을'
+   · 수 관형사 + 단위 명사 띄어쓰기: '여섯줄' → '여섯 줄', '다섯개' → '다섯 개' */
+function koHasBatchim(word){
+  const s = String(word == null ? '' : word);
+  if (!s) return false;
+  const c = s.charCodeAt(s.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return false;      /* 한글 음절이 아니면 받침 없음으로 본다 */
+  return ((c - 0xAC00) % 28) !== 0;
+}
+function koJosa(word, noFinal, withFinal){
+  return String(word == null ? '' : word) + (koHasBatchim(word) ? withFinal : noFinal);
+}
+function koJosaEnd(word, noFinal, withFinal){
+  return koHasBatchim(word) ? withFinal : noFinal;
+}
+const KO_TTS_COUNTER_RE = /(하나|둘|셋|넷|다섯|여섯|일곱|여덟|아홉|스물|서른|마흔|쉰|예순|일흔|여든|아흔|한|두|세|네|열)(개|줄|자루|봉지|묶음|명|마리|권|장|번|가지|칸|켤레|벌|살|모형)/g;
+const KO_TTS_JOSA_FIX = (function(){
+  /* 받침에 따라 조사가 달라지는 수·자모 이름 (수 모으기 say: '여덟과', '열한은', '아홉을' …) */
+  const multi = ['기역','쌍기역','니은','디귿','쌍디귿','리을','미음','비읍','쌍비읍','시옷','쌍시옷','이응','지읒','쌍지읒','치읓','키읔','티읕','피읖','히읗',
+    '다섯','여섯','일곱','여덟','아홉','하나','둘','셋','넷','스물','서른','마흔','쉰','예순','일흔','여든','아흔'];
+  /* 한 글자 수(한·두·세·네·열)는 가/이를 뺀다 — '한가위'처럼 다른 낱말 안의 글자와 겹쳐 '한이위'로 고치는 일을 막게 */
+  const all = multi.concat(['한','두','세','네','열']);
+  const out = [], seen = {};
+  function add(w, pairs){
+    const has = koHasBatchim(w);
+    pairs.forEach(p => {
+      const from = w + (has ? p[0] : p[1]), to = w + (has ? p[1] : p[0]);
+      if (from === to || seen[from]) return; seen[from] = 1; out.push([from, to]);
+    });
+  }
+  multi.forEach(w => add(w, [['와','과'], ['를','을'], ['는','은'], ['가','이']]));
+  ['한','두','세','네','열'].forEach(w => add(w, [['와','과'], ['를','을'], ['는','은']]));
+  return out;
+})();
+function koTtsFix(text){
+  let t = String(text == null ? '' : text);
+  t = t.replace(KO_TTS_COUNTER_RE, '$1 $2');
+  for (let i = 0; i < KO_TTS_JOSA_FIX.length; i++){
+    const p = KO_TTS_JOSA_FIX[i];
+    if (t.indexOf(p[0]) >= 0) t = t.split(p[0]).join(p[1]);
+  }
+  return t;
+}
 function speak(text, lang){
   try {
     if (!('speechSynthesis' in window) || !text) return;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text));
     const isEn = lang === 'en';
+    const sayTxt = isEn ? String(text) : koTtsFix(String(text));
+    const u = new SpeechSynthesisUtterance(sayTxt);
     u.lang = isEn ? 'en-US' : 'ko-KR';
     if (!VOICES.length) loadVoices();
     const vs = VOICES.filter(v => String(v.lang || '').toLowerCase().indexOf(isEn ? 'en' : 'ko') === 0);
@@ -9685,16 +9780,22 @@ function speak(text, lang){
     speechSynthesis.speak(u);
   } catch(e){}
 }
-function speakQuestion(){
-  const q = curQ(); if (!q) return;
+function speakQuestionText(){
+  const q = curQ(); if (!q) return null;
   const sub = SUB_BY_ID[q.__sub];
   let text = speakTextOf(q.say || q.q);
   if (q.type === 'choice' && q.opts && q.opts.length){
+    text = text.replace(/\.+\s*$/, '');   /* 문장 끝 마침표 뒤에 '. 보기:' 를 붙여 ".. 보기:" 로 읽히지 않게 */
     text += (sub.lang === 'en' ? '. ' : '. 보기: ') + q.opts.map(o => speakTextOf(o)).join(', ');
   } else if (q.type === 'jamo'){
+    text = text.replace(/\.+\s*$/, '');
     text += '. 보기: ' + q.jamo.tiles.map(t => (J_NAMES[t] || t)).join(', ');
   }
-  speak(text, sub.lang);
+  return { text: text, lang: sub.lang };
+}
+function speakQuestion(){
+  const s = speakQuestionText(); if (!s) return;
+  speak(s.text, s.lang);
 }
 function burst(kind){
   const fx = $('#fx'); if (!fx) return;
@@ -9725,13 +9826,77 @@ function candidates(code){
   return out;
 }
 function urlOf(c){ return API + encodeURIComponent('haeyuli-' + String(c).toLowerCase()) + '/data'; }
-/* ── 가족 대시보드(등교 루틴 3D 아바타)로 지금 입은 옷차림만 공개한다.
-      용돈(money) 문서는 그대로 두고, 별도 문서 haeyuli-dash-<코드>-av 만 쓴다. */
-let avPubT = 0, avPubLast = '';
+/* ── 가족 대시보드(아바타)로 지금 입은 옷차림만 공개한다.
+      용돈(money) 문서는 그대로 두고, 별도 문서 haeyuli-dash-<코드>-av 만 쓴다.
+      2026-12-25 — 여는 순간 기본 코디(빈 옷장)로 클라우드 옷차림을 덮어쓰지 않는다.
+      · 먼저 클라우드 옷차림을 받아 로컬에 없거나 클라우드가 더 최신이면 그 옷차림을 입힌다(avSyncFromCloud).
+      · 사용자가 실제로 옷을 바꿨을 때(avDirty) 또는 로컬 변경 시각이 클라우드보다 최신일 때만 올린다. */
+const AV_SLOT_KEYS = ['hair', 'top', 'bottom', 'shoes', 'hat', 'glasses', 'acc'];
+let avPubT = 0, avPubLast = '', avDirty = false, avSyncBusy = false;
+function avNormPub(eq){
+  const e = avNormEq(eq || {});
+  const out = {};
+  AV_SLOT_KEYS.forEach(k => { out[k] = (typeof e[k] === 'string') ? e[k] : ''; });
+  return out;
+}
 function avPubPayload(){
+  return { v:1, at: Date.now(), equipped: avNormPub((S && S.wardrobe && S.wardrobe.equipped) || {}) };
+}
+function avLocalHasLook(){
   const w = (S && S.wardrobe) || {};
-  const eq = Object.assign({}, (w.equipped || {}));
-  return { v:1, at: Date.now(), equipped: eq };
+  const eq = (w.equipped && typeof w.equipped === 'object') ? w.equipped : {};
+  return AV_SLOT_KEYS.some(k => !!eq[k]);
+}
+function avCloudEq(doc){
+  if (!doc || typeof doc !== 'object') return null;
+  const w = doc.wardrobe || doc.avatar || null;
+  const eq = (w && typeof w === 'object') ? (w.equipped || w) : (doc.equipped || null);
+  return (eq && typeof eq === 'object' && Object.keys(eq).length) ? eq : null;
+}
+function avAdoptCloud(doc){
+  const raw = avCloudEq(doc);
+  if (!raw) return false;
+  const w = S.wardrobe || (S.wardrobe = emptyWardrobe());
+  w.equipped = Object.assign({}, w.equipped || {}, avNormPub(raw));
+  w.at = Number(doc && doc.at) || 0;
+  saveState();
+  try { renderProfile(); } catch(e){}
+  return true;
+}
+function avSyncFromCloud(){
+  const c = normCode((S && S.code) || '');
+  if (!c || avSyncBusy) return Promise.resolve(false);
+  avSyncBusy = true;
+  const ns = 'haeyuli-dash-' + c.toLowerCase() + '-av';
+  return fetch(API + encodeURIComponent(ns) + '/data?t=' + Date.now(), { cache:'no-store', mode:'cors' })
+    .then(r => { if (r.status === 404) return null; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(doc => {
+      avSyncBusy = false;
+      const raw = avCloudEq(doc);
+      const w = S.wardrobe || (S.wardrobe = emptyWardrobe());
+      const cloudAt = Number(doc && doc.at) || 0;
+      const localAt = Number(w.at) || 0;
+      if (!raw){
+        /* 클라우드에 옷차림이 아직 없을 때: 이 기기에서 사용자가 바꾼 코디가 있으면 그때만 올린다 */
+        if (avDirty && avLocalHasLook()){ avPubLast = ''; publishWardrobe(true); return true; }
+        return false;
+      }
+      const cloudSig = c + '|' + JSON.stringify(avNormPub(raw));
+      const localSig = c + '|' + JSON.stringify(avNormPub(w.equipped || {}));
+      if (localSig === cloudSig){ avPubLast = cloudSig; avDirty = false; return false; }
+      if (avDirty || (avLocalHasLook() && localAt > cloudAt && localAt > 0)){
+        avPubLast = ''; publishWardrobe(true); return true;
+      }
+      avAdoptCloud(doc);
+      avPubLast = cloudSig; avDirty = false;
+      return false;
+    }).catch(() => { avSyncBusy = false; return false; });
+}
+function avMarkChanged(){
+  try {
+    if (S.wardrobe) S.wardrobe.at = Date.now();
+    avDirty = true;
+  } catch(e){}
 }
 function publishWardrobe(force){
   const c = normCode((S && S.code) || '');
@@ -9741,21 +9906,22 @@ function publishWardrobe(force){
     let doc;
     try { doc = avPubPayload(); } catch(e){ return; }
     const sig = c + '|' + JSON.stringify(doc.equipped);
-    if (!force && sig === avPubLast) return;
+    if (!avDirty && !force) return;
+    if (sig === avPubLast && !force){ avDirty = false; return; }
     if (doc.equipped) doc.at2 = 0;
     const ns = 'haeyuli-dash-' + c.toLowerCase() + '-av';
     try {
       fetch(API + encodeURIComponent(ns) + '/data', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(doc)
-      }).then(() => { avPubLast = sig; }).catch(() => {});
+      }).then(r => { if (r.ok){ avPubLast = sig; avDirty = false; } }).catch(() => {});
     } catch(e){}
   }, 700);
 }
 try {
+  /* 클릭·주기마다: 실제로 옷을 바꿨을 때만 올리고(avDirty), 아니면 클라우드 최신 옷차림을 받아 둔다 */
   document.addEventListener('click', () => { try { publishWardrobe(false); } catch(e){} }, true);
-  setInterval(() => { try { publishWardrobe(false); } catch(e){} }, 20000);
-  setTimeout(() => { try { publishWardrobe(true); } catch(e){} }, 3000);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { try { publishWardrobe(true); } catch(e){} });
+  setInterval(() => { try { avSyncFromCloud(); } catch(e){} }, 20000);
+  if (S.code) setTimeout(() => { try { avSyncFromCloud(); } catch(e){} }, 1500);
 } catch(e){}
 
 function apiGet(c){
@@ -9770,6 +9936,73 @@ function apiPost(c, doc){
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   });
+}
+/* 🧹 가족 문서 64KB 한도 — 55KB 를 넘으면 오래된 기록을 정리한다 (가족 대시보드 trimFamilyDoc 과 같은 규칙)
+   · 용돈 내역 150건 · 숙제 체크 30일 · simpleHw 60일 · 사진 24장 · 책 읽기 녹음 16개 · 도장 30개 · rb.log.days 200일
+   · 55KB 를 넘으면 더 줄이고(hard), 413 응답이 오면 hard 로 한 번 더 줄여 다시 올린다 (다른 핵심 키 유실 방지) */
+const PAD_FAM_SOFT = 55000;
+function padFamBytes(doc){
+  try { return new Blob([JSON.stringify(doc)]).size; }
+  catch(e){ try { return JSON.stringify(doc).length; } catch(e2){ return 0; } }
+}
+function trimPadFamilyDoc(doc, opts){
+  opts = opts || {};
+  if (!doc || typeof doc !== 'object') return null;
+  const before = padFamBytes(doc);
+  const limit = (opts.limit === undefined) ? PAD_FAM_SOFT : Number(opts.limit);
+  if (!opts.force && before <= limit) return null;
+  const hard = !!opts.hard;
+  let changed = false;
+  const trimDays = (o, keep) => {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return;
+    const ks = Object.keys(o).sort();
+    if (ks.length > keep){ ks.slice(0, ks.length - keep).forEach(k => { delete o[k]; }); changed = true; }
+  };
+  const m = (doc.money && typeof doc.money === 'object' && !Array.isArray(doc.money)) ? doc.money : null;
+  if (m){
+    if (Array.isArray(m.log) && m.log.length > (hard ? 60 : 150)){ m.log = m.log.slice(0, hard ? 60 : 150); changed = true; }
+    if (Array.isArray(m.bank) && m.bank.length > (hard ? 30 : 80)){ m.bank = m.bank.slice(-(hard ? 30 : 80)); changed = true; }
+  }
+  trimDays(doc.hwplan, hard ? 14 : 30);
+  trimDays(doc.hwplanUn, hard ? 14 : 30);
+  try { trimDays(doc.simpleHw && typeof doc.simpleHw === 'object' ? doc.simpleHw.days : null, hard ? 30 : 60); } catch(e){}
+  if (doc.hwphoto && Array.isArray(doc.hwphoto.list) && doc.hwphoto.list.length > (hard ? 12 : 24)){
+    const sortedP = doc.hwphoto.list.slice().sort((x, y) => (Number(y.at) || 0) - (Number(x.at) || 0));
+    doc.hwphoto = { v:1, list:sortedP.slice(0, hard ? 12 : 24) };
+    changed = true;
+  }
+  if (doc.kidrec && Array.isArray(doc.kidrec.list) && doc.kidrec.list.length > (hard ? 8 : 16)){
+    const sortedR = doc.kidrec.list.slice().sort((x, y) => (Number(y.at) || 0) - (Number(x.at) || 0));
+    doc.kidrec = { v:1, list:sortedR.slice(0, hard ? 8 : 16) };
+    try { krecSaveLocal(doc.kidrec); } catch(e){}
+    changed = true;
+  }
+  if (doc.momstamp && Array.isArray(doc.momstamp.list) && doc.momstamp.list.length > (hard ? 15 : 30)){
+    doc.momstamp = { v:1, list:doc.momstamp.list.slice(0, hard ? 15 : 30) };
+    changed = true;
+  }
+  try {
+    const rbd = doc.rb && doc.rb.log && doc.rb.log.days;
+    if (rbd && typeof rbd === 'object' && !Array.isArray(rbd)){
+      const ks = Object.keys(rbd).sort();
+      if (ks.length > 200){ ks.slice(0, ks.length - 200).forEach(k => { delete rbd[k]; }); changed = true; }
+    }
+  } catch(e){}
+  const after = padFamBytes(doc);
+  if (after > limit && !hard) return trimPadFamilyDoc(doc, { hard:true, force:true, limit:limit });
+  return { before:before, after:padFamBytes(doc), changed:changed, hard:hard };
+}
+async function apiPostFamily(code, doc){
+  try { trimPadFamilyDoc(doc); } catch(e){}
+  try {
+    return await apiPost(code, doc);
+  } catch(e1){
+    if (e1 && /413/.test(String(e1.message || e1))){
+      try { trimPadFamilyDoc(doc, { hard:true, force:true }); } catch(e2){}
+      return await apiPost(code, doc);
+    }
+    throw e1;
+  }
 }
 function queueSync(ms){
   if (!S.code) return;
@@ -9886,7 +10119,25 @@ async function syncCodeInner(manual){
         if (JSON.stringify(merged) !== JSON.stringify(cur)) krecSaveLocal(merged);
       }
     } catch(e){}
-    if (changed){ out.at = Date.now(); await apiPost(code, out); }
+    /* 🔔 ntfy 토픽 — 가족 문서 doc.ntfy({topic,on,at}) 를 로컬 S.ntfy 와 at 최신 쪽으로 맞춘다 (2026-12-25)
+       · 클라우드 토픽이 더 최신이면 이 기기가 자동으로 따라간다
+       · 이 기기 설정(🔒 설정 → 엄마 폰 알림)에서 바꾼 토픽이 더 최신이면 문서에 함께 올린다 */
+    try {
+      const nt = (out.ntfy && typeof out.ntfy === 'object' && !Array.isArray(out.ntfy)) ? out.ntfy : null;
+      const okNt = v => /^[A-Za-z0-9_-]{1,64}$/.test(String(v || ''));
+      const lAt = Number(S.ntfy && S.ntfy.at) || 0;
+      const cAt = nt ? (Number(nt.at) || 0) : 0;
+      if (nt && okNt(nt.topic) && cAt > lAt){
+        S.ntfy = { topic: String(nt.topic), on: nt.on !== false, at: cAt };
+      } else if (S.ntfy && okNt(S.ntfy.topic) && lAt > cAt){
+        out.ntfy = { topic: String(S.ntfy.topic), on: S.ntfy.on !== false, at: lAt };
+        changed = true;
+      }
+    } catch(e){}
+    if (changed){
+      out.at = Date.now();
+      await apiPostFamily(code, out);
+    }
     applied.forEach(k => { if (S.awards[k]) S.awards[k].synced = 1; });
     if (code !== S.code) S.code = code;
     S.fam.err = ''; S.fam.lastSync = Date.now();
@@ -9903,7 +10154,7 @@ async function syncCodeInner(manual){
     ok = true;
     refreshHomeIfChanged();
     renderTotals();
-    if (isSettingsOpen()){ paintFamStatus(); renderMoneySec(); }
+    if (isSettingsOpen()){ paintFamStatus(); renderMoneySec(); try { paintNtfyBtn(); } catch(e){} }
   } catch(e){
     S.fam.err = String((e && e.message) || e || '연결 오류');
     saveState();
@@ -10603,7 +10854,7 @@ function krecFamMerge(one, code){
     const d = (doc && typeof doc === 'object') ? doc : { v:1, code:code };
     d.kidrec = krecMerge(d.kidrec, { v:1, list:[one] });
     d.v = 1; d.code = d.code || code; d.at = Date.now();
-    await apiPost(code, d);
+    await apiPostFamily(code, d);
     return true;
   }).catch(() => false);
 }
@@ -10991,9 +11242,11 @@ window.PadStudy = {
   krecOpen: () => openBookRec(),
   markBookByRecording: (key) => { const b = bookFromKey(key); return markBookReadNow(b, '(테스트)'); },
   enHint: (q) => enIndirectHint(q),
+  koTtsFix: (s) => koTtsFix(s),
+  speakQuestionText: () => speakQuestionText(),
   readBooks: () => Object.keys(S.read || {}),
-  set: () => FLOW.list.map(q => ({ sub:q.__sub, type:q.type, q:q.q, ans:q.ans, choices:(q.choices || []).slice(), hint:q.hint || '' })),
-  buildDaySet: (subId, wd, round, phStep) => buildDaySet(subId, wd, round, phStep).map(q => ({ type:q.type, q:q.q, ans:q.ans, choices:(q.choices || []).slice(), hint:q.hint || '', helper:!!q.helper, grid:!!q.grid, word:q.word || '', hIdx:q.idx, illu:q.illu || '', clue:q.clue || '',
+  set: () => FLOW.list.map(q => ({ sub:q.__sub, type:q.type, q:q.q, ans:q.ans, choices:(q.choices || []).slice(), hint:q.hint || '', say:q.say || '' })),
+  buildDaySet: (subId, wd, round, phStep) => buildDaySet(subId, wd, round, phStep).map(q => ({ type:q.type, q:q.q, ans:q.ans, choices:(q.choices || []).slice(), hint:q.hint || '', say:q.say || '', helper:!!q.helper, grid:!!q.grid, word:q.word || '', hIdx:q.idx, illu:q.illu || '', clue:q.clue || '',
     cells: (q.cells || []).map(c => ({ key:c.key, label:c.label, icon:c.icon, caption:c.caption })),
     stickerOrder: q.stickerOrder ? q.stickerOrder.slice() : null,
     book: q.book ? { series:q.book.series, num:q.book.num, title:q.book.title, label:q.book.label } : null,
