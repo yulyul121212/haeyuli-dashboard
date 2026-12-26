@@ -3344,8 +3344,9 @@ function buildKoreaSet(wd, round){
   else if (wd === 6) out = buildSatKoreaSet();
   else if (wd === 0) out = buildSunKoreaSet();
   else { const pools = [K_FINAL_Q, K_WONGOJI_Q, K_OPP_Q, K_MEAN_Q, K_SENT_Q]; out = pools.map((p, i) => shiftPool(p, r, 1, i * 3)[0]); }
-  /* 토요일 S펜 쓰기 카드는 날짜 주차를 따라 매주 다른 낱말로 (12-19 ‘엄마’ → 12-26 ‘도토리’ …) */
-  return injectKoreaWrite(out, wd, wd === 6 ? satWeekRound() : r);
+  /* 토요일 S펜 쓰기 카드는 날짜 주차를 따라 매주 다른 낱말로 (12-19 ‘엄마’ → 12-26 ‘도토리’ …)
+     일요일도 날짜 주차(sunWeekRound) 기준 — 기기 학습 진도와 상관없이 그날 문제가 정해지고, 12-20에 나온 ‘내 이름’ 쓰기가 반복되지 않게 (2026-12-27) */
+  return injectKoreaWrite(out, wd, wd === 6 ? satWeekRound() : (wd === 0 ? sunWeekRound() : r));
 }
 
 /* ---------- 🌏 한자·통합 빌더 ---------- */
@@ -3615,7 +3616,8 @@ const E_SUN_RIDDLE_Q = [
 ];
 function buildSunEnglishSet(round){
   const r = sunWeekRound();
-  const rnd = rngFrom('english|sun|d' + r + '|r' + Math.max(1, round));
+  /* 2026-12-27: 일요일 영어도 날짜 주차만으로 고정 (기기 학습 진도와 무관하게 그날 문제) */
+  const rnd = rngFrom('english|sun|d' + r + '|r1');
   const w = shiftPool(E_SUN_WORD_Q, r, 2, 0);
   const s = shiftPool(E_SUN_SENT_Q, r, 1, 0);
   const o = shiftPool(E_SUN_OPP_Q, r, 1, 0);
@@ -4301,7 +4303,8 @@ function makeSunSenseItem(rnd){
 }
 function buildSunMathSet(round){
   const wk = sunWeekRound();
-  const r = Math.max(1, round);
+  /* 2026-12-27: 일요일 수학은 날짜 주차(sunWeekRound)만으로 새 숫자 — 기기 학습 진도(round)와 상관없이 그날 문제 고정 */
+  const r = 1;
   const rnd = rngFrom('math|sun|d' + wk + '|r' + r);
   const kinds = shuffleRnd(['add', 'sub', 'bignum', 'clock', 'sense'], rngFrom('math|sun|order|d' + wk + '|r' + r));
   return kinds.map(k => k === 'add' ? makeSunAddItem(rnd) : k === 'sub' ? makeSunSubItem(rnd) : k === 'bignum' ? makeSunBigNumItem(rnd) : k === 'clock' ? makeSunClockItem(rnd) : makeSunSenseItem(rnd));
@@ -4882,6 +4885,12 @@ const SAT_BOOK_SKIP = ['삼 년 고개', '하얀 겨울의 산과 들', '파브�
   '무당벌레 반짝이', '달이 별이의 우리나라 여행', '신기한 물건 가게', '꾀보 칸칠', '설탕 생쥐', '다람쥐 공주님의 신랑감 찾기',
   '구리구리 톡톡 복숭아 저금통', '옛날에도 과자를 먹었을까', '세상을 바꾼 중국의 네 가지 발명', '세종, 백성을 위해', '도깨비감투',
   '물고기꼬리', '우렁이 색시', '박죽이', '방귀 며느리', '파릇파릇', '시골로 간 뚱보', '박수근', '한솔이', '용돈 모으기'];
+/* 일요일(솔루토이 국어 → 솔루토이 세계사 → 조물조물 사회놀이)은 최근 학습지 추천책(12-18~26)과 저녁 책 알림(12-09~26, 도깨비감투·물의 놀라운 변신 포함)을
+   건너뛰고 솔루토이 국어 2권 《아버지를 구한 소리》를 고른다 (1 박죽이·3 다람쥐 공주님은 최근 추천) */
+const SUN_BOOK_SKIP = ['삼 년 고개', '하얀 겨울의 산과 들', '파브르', '산타 할아버지를 기다리며', '한글날에 만난 무영이', '한 걸음 한 걸음',
+  '무당벌레 반짝이', '달이 별이의 우리나라 여행', '신기한 물건 가게', '꾀보 칸칠', '설탕 생쥐', '다람쥐 공주님의 신랑감 찾기',
+  '구리구리 톡톡 복숭아 저금통', '옛날에도 과자를 먹었을까', '세상을 바꾼 중국의 네 가지 발명', '세종, 백성을 위해', '도깨비감투',
+  '물고기꼬리', '우렁이 색시', '박죽이', '방귀 며느리', '파릇파릇', '시골로 간 뚱보', '박수근', '한솔이', '용돈 모으기', '의좋은 형제', '물의 놀라운 변신'];
 /* 수요일은 최근 학습지 추천책(12-18~22)과 저녁 책 알림(12-09~22)을 건너뛰고 꼬잉꼬잉 이솝극장과 철학동화·세계 옛이야기에서 고른다 */
 const WED_BOOK_SKIP = ['삼 년 고개', '하얀 겨울의 산과 들', '파브르', '산타 할아버지를 기다리며', '한글날에 만난 무영이', '한 걸음 한 걸음',
   '무당벌레 반짝이', '달이 별이의 우리나라 여행', '신기한 물건 가게', '꾀보 칸칠', '설탕 생쥐', '다람쥐 공주님의 신랑감 찾기',
@@ -4890,7 +4899,7 @@ function bookForDay(dateStr, wd){
   /* 완료 체크한 책만 다음 권으로: 날짜와 상관없이 아직 '다 읽었어요' 체크하지 않은 첫 책을 이어서 추천 */
   const list = bookPoolForWd(wd);
   const read = (typeof S !== 'undefined' && S && S.read) ? S.read : {};
-  const skip = (wd === 1) ? MON_BOOK_SKIP : (wd === 2 ? TUE_BOOK_SKIP : (wd === 3 ? WED_BOOK_SKIP : (wd === 4 ? THU_BOOK_SKIP : (wd === 5 ? FRI_BOOK_SKIP : (wd === 6 ? SAT_BOOK_SKIP : [])))));
+  const skip = (wd === 1) ? MON_BOOK_SKIP : (wd === 2 ? TUE_BOOK_SKIP : (wd === 3 ? WED_BOOK_SKIP : (wd === 4 ? THU_BOOK_SKIP : (wd === 5 ? FRI_BOOK_SKIP : (wd === 6 ? SAT_BOOK_SKIP : SUN_BOOK_SKIP)))));
   for (let i = 0; i < list.length; i++){
     const b = list[i];
     if (read[b[0] + '|' + b[2]]) continue;
@@ -7333,6 +7342,10 @@ function buildThuFiguresSet(){
 }
 /* 📖 독후 워크지 데이터: 빨간펜 추천책 주제별 확인 퀴즈 + 생각 질문 (없는 책은 시리즈 맞춤 기본 워크지) */
 const WB_TOPICS = [
+  { k:['아버지를 구한 소리'], emoji:'📖', qs:[
+      ['《아버지를 구한 소리》의 제목에서, 아버지를 구해 준 것은 무엇일까요?', ['소리','그림','냄새'], '소리', '책 제목 그대로, 아버지를 구해 준 것은 바로 ‘소리’예요.'],
+      ['《아버지를 구한 소리》는 무엇에 관한 이야기를 재미있게 배우는 책일까요?', ['소리와 발음','숫자와 계산','우주와 별'], '소리와 발음', '이 책은 ‘소리와 발음’을 이야기로 배우는 빨간펜 솔루토이 국어 2권이에요.']
+    ], prompt:'《아버지를 구한 소리》를 읽고, 같은 말도 어떻게 소리 내어 말하느냐에 따라 느낌이 어떻게 달라지는지 생각해 보고, 내가 가족이나 친구에게 소리 내어 말해 주고 싶은 다정한 말도 적어 보세요.' },
   { k:['의좋은 형제'], emoji:'🌾', qs:[
       ['《의좋은 형제》에서 형과 아우가 밤마다 몰래 옮긴 것은 무엇일까요?', ['볏단(벼)','돌멩이','사과'], '볏단(벼)', '형과 아우는 가을에 추수한 볏단을 서로의 논에 몰래 옮겨 주었어요.'],
       ['이튿날 아침에 보니 볏단이 하나도 줄지 않은 까닭은 무엇일까요?', ['형과 아우가 서로 몰래 옮겨 주어서','누가 다 가져가 버려서','비가 와서 녹아 버려서'], '형과 아우가 서로 몰래 옮겨 주어서', '형은 아우를, 아우는 형을 생각하며 서로 볏단을 옮겼기 때문이에요.']
