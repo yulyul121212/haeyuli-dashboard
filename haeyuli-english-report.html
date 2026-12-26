@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해율이의 아침영어 · 영어 리포트</title>
+<meta name="description" content="매일 아침 7:40 해율이의 아침영어 통화 리포트 · 통화 전 예습 · 통화 후 복습 · 다음 수업 커리큘럼">
+<style>
+:root{
+  --bg:#fff8ee; --card:#ffffff; --ink:#2c3242; --muted:#7b8399; --line:#f1e5d3;
+  --orange:#ff8a4c; --orange-deep:#e86f30; --orange-soft:#fff1e2;
+  --mint:#16b585; --mint-deep:#0d8f68; --mint-soft:#e3faf1;
+  --sky:#4c8bf5; --sky-deep:#2f66cf; --sky-soft:#eaf2ff;
+  --yellow:#ffc94d; --yellow-deep:#c98a00; --yellow-soft:#fff6d8;
+  --pink:#ff7aa2; --pink-soft:#ffeef4;
+  --radius:26px; --shadow:0 10px 28px rgba(150,110,60,.10);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink); font-size:17px; line-height:1.55; letter-spacing:-.01em;
+  background:radial-gradient(1100px 520px at 50% -140px,#ffe7c4 0%,rgba(255,231,196,0) 62%),var(--bg);
+  min-height:100vh;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none}
+button:focus-visible,.tab-btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.02em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+
+.app{max-width:1180px;margin:0 auto;padding:18px 18px 46px;display:flex;flex-direction:column;gap:14px}
+
+/* ── HERO ── */
+.hero{
+  position:relative;background:linear-gradient(135deg,#fff7ea 0%,#fff 46%,#eefbf4 100%);
+  border:2px solid #fff;border-radius:30px;box-shadow:var(--shadow);padding:20px 22px 18px;
+  display:flex;flex-direction:column;gap:14px;overflow:hidden;
+}
+.hero::after{content:"";position:absolute;right:-40px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#ffe2b0 0%,rgba(255,226,176,0) 70%);pointer-events:none}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.hero-id{display:flex;align-items:center;gap:12px;min-width:0}
+.hero-logo{width:58px;height:58px;flex:0 0 auto;border-radius:20px;background:linear-gradient(160deg,#ffd88f,#ff9e5e);display:grid;place-items:center;font-size:30px;box-shadow:0 6px 14px rgba(232,111,48,.28)}
+.hero-title h1{font-size:clamp(24px,2.4vw,32px);font-weight:900;color:#2b2f3d}
+.hero-title p{margin-top:3px;font-size:clamp(13px,1.15vw,15.5px);color:var(--muted);font-weight:700}
+.hero-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
+.pill-orange{background:var(--orange-soft);color:var(--orange-deep);border:1.5px solid #ffd6b5}
+.pill-mint{background:var(--mint-soft);color:var(--mint-deep);border:1.5px solid #bcebd9}
+.pill-sky{background:var(--sky-soft);color:var(--sky-deep);border:1.5px solid #c8ddff}
+.pill-yellow{background:var(--yellow-soft);color:var(--yellow-deep);border:1.5px solid #ffe4a3}
+.print-btn{min-height:44px;padding:8px 16px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-weight:800;font-size:14.5px;color:#55607a;box-shadow:0 3px 0 rgba(0,0,0,.03)}
+.print-btn:active{transform:scale(.98)}
+
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;z-index:1}
+.flow-card{
+  display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+  background:#fff;border:2px solid #fff;border-radius:22px;padding:12px 14px;box-shadow:0 6px 16px rgba(150,110,60,.09);
+  transition:transform .12s ease, border-color .12s ease;
+}
+.flow-card:hover{border-color:#ffd9b8}
+.flow-card:active{transform:scale(.99)}
+.flow-num{width:40px;height:40px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:900;color:#fff}
+.flow-card.f1 .flow-num{background:linear-gradient(160deg,#ffb35c,#ff8a4c)}
+.flow-card.f2 .flow-num{background:linear-gradient(160deg,#6aa6ff,#4c8bf5)}
+.flow-card.f3 .flow-num{background:linear-gradient(160deg,#3dd3a4,#16b585)}
+.flow-txt{min-width:0}
+.flow-txt b{display:block;font-size:clamp(15px,1.3vw,17.5px);font-weight:900;color:#2c3242}
+.flow-txt small{display:block;font-size:clamp(12px,.95vw,13.5px);color:var(--muted);font-weight:700;margin-top:2px}
+.flow-go{margin-left:auto;font-size:18px;color:#b6bccb;flex:0 0 auto}
+
+/* ── TABS ── */
+.tabs{
+  position:sticky;top:8px;z-index:30;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1.5px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 8px 22px rgba(150,110,60,.12);
+}
+.tab-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:6px 8px;border-radius:16px;
+  font-weight:900;font-size:clamp(13px,1.25vw,16px);color:#5d6780;background:#f7f8fc;line-height:1.2;
+  transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+}
+.tab-btn .tb-ico{font-size:1.2em}
+.tab-btn[aria-selected="true"]{background:linear-gradient(160deg,#ff9a55,#ff7a3c);color:#fff;box-shadow:0 6px 14px rgba(232,111,48,.32)}
+.tab-btn:not([aria-selected="true"]):hover{background:#eef2fa}
+
+/* ── PANELS / CARDS ── */
+.tabpanel{display:flex;flex-direction:column;gap:14px;animation:panelIn .22s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:2px solid #fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+.card.warm{background:linear-gradient(160deg,#fffaf2,#fff);border-color:#ffeed8}
+.card.mint{background:linear-gradient(160deg,#f2fdf8,#fff);border-color:#d8f4e8}
+.card.sky{background:linear-gradient(160deg,#f4f8ff,#fff);border-color:#dbe8ff}
+.card.yellow{background:linear-gradient(160deg,#fffbea,#fff);border-color:#ffeec2}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head h2{font-size:clamp(20px,1.9vw,25px);font-weight:900;color:#2b2f3d}
+.sec-head .sec-ico{font-size:1.15em}
+.sec-sub{font-size:clamp(14px,1.15vw,16px);color:var(--muted);font-weight:700;margin:-6px 0 12px}
+.sec-head .spacer{flex:1}
+.count-badge{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:800;color:#8b6a30;background:var(--yellow-soft);border:1.5px solid #ffe6a6;border-radius:999px;padding:4px 12px;white-space:nowrap}
+
+/* ── REPORT ── */
+.report-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.report-date{font-size:clamp(19px,1.7vw,23px);font-weight:900}
+.report-topic{font-size:clamp(17px,1.5vw,20px);font-weight:900;color:var(--orange-deep);margin-top:4px}
+.report-topic-en{font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+.report-summary{margin-top:12px;font-size:clamp(15.5px,1.3vw,18px);line-height:1.7;color:#3b4256;font-weight:600;background:#fffaf3;border:1.5px dashed #ffe0bd;border-radius:18px;padding:13px 16px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stat{flex:1 1 120px;min-width:100px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:9px 12px;text-align:center}
+.stat b{display:block;font-size:clamp(19px,1.7vw,23px);font-weight:900;color:#2b2f3d;line-height:1.2}
+.stat span{font-size:12.5px;font-weight:800;color:var(--muted)}
+
+.timeline{display:flex;gap:8px;flex-wrap:wrap}
+.tl-btn{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:16px;background:#f7f8fc;border:1.5px solid #e8ecf5;font-weight:800;font-size:14.5px;color:#55607a}
+.tl-btn.on{background:var(--sky-soft);border-color:#b9d3ff;color:var(--sky-deep)}
+.tl-btn small{font-weight:700;color:var(--muted);font-size:12px}
+
+/* word cards */
+.word-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:12px}
+.word-card{
+  background:#fff;border:2px solid #f0efe9;border-radius:22px;padding:14px 12px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;
+  box-shadow:0 5px 14px rgba(120,100,70,.07);min-width:0;
+}
+.word-card .w-emo{font-size:34px;line-height:1.15}
+.word-card .w-en{font-size:clamp(24px,2.1vw,30px);font-weight:900;letter-spacing:-.01em;color:#232838;overflow-wrap:anywhere;line-height:1.2}
+.word-card .w-ko{font-size:16.5px;font-weight:800;color:#4d566c}
+.word-card .w-pron{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:800;color:#8a93a8;background:#f4f6fb;border-radius:999px;padding:2px 10px}
+.word-card .w-btns{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:8px}
+
+.listen-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px 14px;border-radius:16px;
+  background:var(--mint-soft);border:2px solid #bdebd9;color:var(--mint-deep);font-weight:900;font-size:16.5px;
+  transition:transform .1s ease,background .15s ease;
+}
+.listen-btn:hover{background:#d2f6e9}
+.listen-btn:active{transform:scale(.97)}
+.listen-btn.speaking{background:#bff2e0;box-shadow:0 0 0 3px rgba(22,181,133,.22)}
+.check-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:7px 12px;border-radius:16px;
+  background:#fff;border:2px solid #e4e8f1;color:#7d869b;font-weight:900;font-size:15px;transition:all .15s ease;
+}
+.check-btn:active{transform:scale(.97)}
+.check-btn.on{background:linear-gradient(160deg,#ffd772,#ffc24d);border-color:#f2b32c;color:#6a4a00;box-shadow:0 4px 10px rgba(201,138,0,.22)}
+.check-btn .ck-mark{font-size:1.05em}
+
+/* expression cards */
+.expr-list{display:flex;flex-direction:column;gap:10px}
+.expr-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:2px solid #f0efe9;border-radius:22px;padding:13px 16px;box-shadow:0 5px 14px rgba(120,100,70,.07)}
+.expr-main{flex:1 1 240px;min-width:0}
+.expr-en{font-size:clamp(19px,1.75vw,24px);font-weight:900;color:#232838;line-height:1.3;overflow-wrap:anywhere}
+.expr-alt{font-size:clamp(15px,1.25vw,17px);font-weight:800;color:#55607a;margin-top:2px}
+.expr-ko{font-size:15.5px;font-weight:800;color:#4d566c;margin-top:3px}
+.expr-pron{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:800;color:#8a93a8;background:#f4f6fb;border-radius:999px;padding:2px 10px;margin-top:4px}
+.expr-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.expr-btns .listen-btn,.expr-btns .check-btn{min-height:48px}
+
+/* two column lists */
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.list-card{background:#fff;border:2px solid #f0efe9;border-radius:24px;padding:16px 18px;box-shadow:0 6px 16px rgba(120,100,70,.07)}
+.list-card h3{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900;margin-bottom:9px}
+.list-card li{position:relative;padding:6px 0 6px 24px;font-size:clamp(15px,1.2vw,16.5px);font-weight:600;color:#3b4256;line-height:1.55;border-top:1.5px dashed #f1ede4}
+.list-card li:first-child{border-top:none}
+.list-card li::before{content:"•";position:absolute;left:6px;top:5px;color:var(--orange);font-weight:900}
+.list-card.observe li::before{color:var(--sky)}
+.list-card code,.inline-en{font-family:inherit;font-weight:800;background:#f2f7ff;color:#2f5fb8;border-radius:7px;padding:0 5px}
+
+.growth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.growth-card{background:linear-gradient(160deg,#f2fdf8,#fff);border:2px solid #d9f3e7;border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.growth-card .g-ico{font-size:26px;line-height:1.1}
+.growth-card b{font-size:16.5px;font-weight:900;color:#1f3c31}
+.growth-card p{font-size:15px;font-weight:600;color:#465a52;line-height:1.55}
+
+/* word bank */
+.bank-group{margin-top:10px}
+.bank-date{font-size:13.5px;font-weight:900;color:var(--muted);margin-bottom:6px}
+.bank-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bank-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #e8ecf5;border-radius:999px;padding:5px 8px 5px 14px;font-weight:800;font-size:15px;color:#2f374a}
+.bank-chip small{font-weight:700;color:#8a93a8;font-size:12.5px}
+.mini-say{width:36px;height:36px;border-radius:50%;background:var(--mint-soft);border:1.5px solid #bdebd9;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.mini-say:active{transform:scale(.94)}
+
+/* prep / review progress */
+.prog-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.prog-text{font-weight:900;font-size:16px;color:#3b4256}
+.prog-bar{flex:1 1 160px;min-width:120px;height:16px;border-radius:999px;background:#f0ede6;overflow:hidden}
+.prog-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffcc5c,#ff9a55);transition:width .25s ease}
+.prog-bar.mint i{background:linear-gradient(90deg,#5fe0b6,#16b585)}
+
+.prep-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.prep-when{font-size:clamp(15px,1.25vw,17.5px);font-weight:900;color:var(--sky-deep);background:var(--sky-soft);border:1.5px solid #c8ddff;border-radius:16px;padding:8px 14px}
+.tip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tip-card{background:#fff;border:2px solid #ffeed8;border-radius:20px;padding:12px 14px}
+.tip-card .t-k{display:block;font-size:12.5px;font-weight:900;color:var(--orange-deep);margin-bottom:2px}
+.tip-card b{display:block;font-size:17px;font-weight:900;color:#2c3242;line-height:1.35}
+.tip-card small{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-top:2px}
+
+/* quiz */
+.quiz-card{background:linear-gradient(160deg,#f4f8ff,#fff);border:2px solid #dbe8ff;border-radius:26px;padding:18px 20px;box-shadow:var(--shadow)}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.quiz-top h3{font-size:clamp(19px,1.7vw,23px);font-weight:900}
+.quiz-step{font-size:14px;font-weight:900;color:var(--sky-deep);background:#fff;border:1.5px solid #c8ddff;border-radius:999px;padding:4px 12px}
+.quiz-prompt{font-size:clamp(18px,1.6vw,22px);font-weight:900;color:#232838;line-height:1.45;margin:6px 0 12px;overflow-wrap:anywhere}
+.quiz-prompt .blank{display:inline-block;min-width:88px;border-bottom:4px solid var(--sky);margin:0 4px;vertical-align:baseline}
+.quiz-say{margin:0 0 12px}
+.quiz-say .listen-btn{font-size:18px;min-height:54px;padding:8px 22px}
+.quiz-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.choice-btn{
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:62px;padding:10px 14px;border-radius:20px;
+  background:#fff;border:2.5px solid #dfe6f3;font-size:clamp(18px,1.6vw,22px);font-weight:900;color:#27304a;line-height:1.3;
+  box-shadow:0 4px 0 rgba(120,140,180,.12);transition:transform .1s ease,border-color .15s ease,background .15s ease;overflow-wrap:anywhere;
+}
+.choice-btn:hover{border-color:#a9c6ff;background:#f7faff}
+.choice-btn:active{transform:translateY(2px);box-shadow:none}
+.choice-btn.right{background:#e3faf1;border-color:#5fd5ad;color:#0d7a59}
+.choice-btn.wrong{background:#fff0f0;border-color:#ffb3b3;color:#b93a3a;animation:shake .28s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.quiz-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hint-toggle{min-height:44px;padding:8px 16px;border-radius:14px;background:#fff;border:1.5px solid #e4e8f1;font-weight:800;font-size:14.5px;color:#66708a}
+.quiz-hint{margin-top:8px;font-size:15.5px;font-weight:800;color:#6f5b2e;background:var(--yellow-soft);border:1.5px solid #ffe4a3;border-radius:16px;padding:10px 14px}
+.quiz-fb{min-height:28px;margin-top:10px;font-size:clamp(16px,1.4vw,19px);font-weight:900}
+.quiz-fb.ok{color:var(--mint-deep)}
+.quiz-fb.no{color:#c14848}
+.quiz-next{display:flex;justify-content:flex-end;margin-top:10px}
+.next-btn{min-height:54px;padding:10px 26px;border-radius:18px;background:linear-gradient(160deg,#ff9a55,#ff7a3c);color:#fff;font-weight:900;font-size:18px;box-shadow:0 5px 0 rgba(200,90,30,.25)}
+.next-btn:active{transform:translateY(2px);box-shadow:none}
+.quiz-result{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 4px}
+.quiz-result .qr-emoji{font-size:54px;line-height:1.1}
+.quiz-result h4{font-size:clamp(21px,1.9vw,26px);font-weight:900}
+.quiz-result p{font-size:16px;font-weight:700;color:var(--muted)}
+.quiz-result .qr-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.ghost-btn{min-height:50px;padding:9px 20px;border-radius:16px;background:#fff;border:2px solid #e4e8f1;font-weight:900;font-size:16px;color:#55607a}
+.ghost-btn:active{transform:scale(.98)}
+
+/* curriculum */
+.day-list{display:flex;flex-direction:column;gap:14px}
+.day-card{background:#fff;border:2px solid #f0efe9;border-radius:26px;box-shadow:0 8px 20px rgba(120,100,70,.08);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.day-card.next{border-color:#ffd39b;background:linear-gradient(170deg,#fffaf1,#fff 46%)}
+.day-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.day-ico{width:54px;height:54px;flex:0 0 auto;border-radius:18px;display:grid;place-items:center;font-size:29px;background:var(--yellow-soft);border:1.5px solid #ffe6a6}
+.day-card.next .day-ico{background:var(--orange-soft);border-color:#ffd6b5}
+.day-title{min-width:0;flex:1 1 220px}
+.day-title .d-date{font-size:13.5px;font-weight:900;color:var(--orange-deep);letter-spacing:.01em}
+.day-title h3{font-size:clamp(20px,1.8vw,24px);font-weight:900;color:#232838}
+.day-title small{display:block;font-size:13.5px;font-weight:800;color:var(--muted)}
+.day-review{font-size:14.5px;font-weight:800;color:#5a647a;background:#f6f8fc;border-radius:14px;padding:8px 12px}
+.day-sec-k{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:#8b6a30;margin-bottom:6px}
+.day-words{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.day-word{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #efece4;border-radius:16px;padding:7px 8px 7px 12px;min-width:0}
+.day-word .dw-t{min-width:0;flex:1 1 auto}
+.day-word b{display:block;font-size:18px;font-weight:900;color:#232838;line-height:1.25;overflow-wrap:anywhere}
+.day-word small{display:block;font-size:12.5px;font-weight:800;color:#6f7890;line-height:1.35}
+.day-word small i{font-style:normal;color:#9aa2b5}
+.day-exprs{display:flex;flex-direction:column;gap:7px}
+.day-expr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fbfcff;border:1.5px solid #e9eef8;border-radius:16px;padding:8px 10px 8px 14px}
+.day-expr .de-t{flex:1 1 220px;min-width:0}
+.day-expr b{display:block;font-size:17.5px;font-weight:900;color:#232838;overflow-wrap:anywhere;line-height:1.3}
+.day-expr small{display:block;font-size:13px;font-weight:800;color:#6f7890;margin-top:1px}
+.day-expr .listen-btn{min-height:42px;padding:6px 12px;font-size:14.5px;border-radius:13px}
+.day-guide{background:#fffaf2;border:1.5px dashed #ffdfb8;border-radius:18px;padding:12px 14px}
+.day-guide h4{font-size:14.5px;font-weight:900;color:var(--orange-deep);margin-bottom:5px}
+.day-guide li{position:relative;padding:4px 0 4px 20px;font-size:15px;font-weight:700;color:#4a5166;line-height:1.55}
+.day-guide li::before{content:"▸";position:absolute;left:4px;color:var(--orange);font-weight:900}
+.tips-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tips-list li{background:#fff;border:1.5px solid #f0e7d9;border-radius:18px;padding:11px 14px;font-size:15px;font-weight:700;color:#4a5166;line-height:1.55}
+.tips-list li b{display:block;font-size:15.5px;font-weight:900;color:#2c3242;margin-bottom:2px}
+
+.footnote{text-align:center;font-size:13px;font-weight:700;color:#a4abbb;padding:4px 0}
+
+/* ── 7살 눈높이 코칭 (점수·레이더·문장 업그레이드·간격 복습) ── */
+.coach-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.score-badge{flex:0 0 auto;display:flex;align-items:center;gap:14px;background:linear-gradient(160deg,#fff6e4,#fff);border:2px solid #ffe1b4;border-radius:24px;padding:12px 18px}
+.score-num{font-size:clamp(42px,4.4vw,58px);font-weight:900;line-height:1;color:var(--orange-deep);letter-spacing:-.03em}
+.score-num small{font-size:17px;font-weight:900;color:#8b6a30;margin-left:3px}
+.score-stars{font-size:22px;letter-spacing:2px;line-height:1.2}
+.score-cap{font-size:13px;font-weight:800;color:var(--muted);margin-top:2px}
+.coach-headline{flex:1 1 260px;min-width:0}
+.coach-headline b{display:block;font-size:clamp(18px,1.6vw,22px);font-weight:900;color:#2c3242;line-height:1.4}
+.coach-headline p{font-size:14.5px;font-weight:700;color:#5a647a;line-height:1.6;margin-top:4px}
+.radar-wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:center;margin-top:14px}
+.radar-box{background:linear-gradient(160deg,#fffdf8,#fff);border:2px solid #f4ead8;border-radius:24px;padding:8px 10px 4px}
+.radar{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+.radar-cap{text-align:center;font-size:12.5px;font-weight:700;color:#9aa2b4;padding:0 6px 6px}
+.axis-list{display:flex;flex-direction:column;gap:10px}
+.axis-row{background:#fff;border:1.5px solid #f0ebe0;border-radius:18px;padding:10px 14px}
+.axis-top{display:flex;align-items:center;gap:8px}
+.axis-dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+.axis-name{font-size:16.5px;font-weight:900;color:#2c3242}
+.axis-score{margin-left:auto;font-size:17px;font-weight:900;color:var(--orange-deep)}
+.axis-bar{height:9px;border-radius:999px;background:#f2efe8;overflow:hidden;margin:6px 0 6px}
+.axis-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffcc5c,#ff8a4c)}
+.axis-ev{font-size:14px;font-weight:700;color:#5a647a;line-height:1.5}
+
+.upg-list{display:flex;flex-direction:column;gap:10px}
+.upg-card{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:2px solid #eef1f8;border-radius:20px;padding:12px 14px}
+.upg-from{display:inline-flex;align-items:center;gap:6px;background:#f3f5fa;border:1.5px solid #e6eaf3;border-radius:14px;padding:6px 12px;font-size:16px;font-weight:800;color:#6a748c}
+.upg-arrow{font-size:20px;color:var(--orange);font-weight:900;flex:0 0 auto}
+.upg-to{flex:1 1 220px;min-width:0}
+.upg-to b{display:block;font-size:clamp(18px,1.6vw,22px);font-weight:900;color:#232838;line-height:1.3;overflow-wrap:anywhere}
+.upg-to small{display:block;font-size:14px;font-weight:800;color:#5a647a;margin-top:2px}
+.upg-why{flex:1 1 100%;font-size:13.5px;font-weight:700;color:#8a93a8;margin:0;padding-top:2px;border-top:1.5px dashed #eef0f5}
+.upg-listen{min-height:46px;padding:7px 14px;border-radius:14px;font-size:15px;flex:0 0 auto}
+
+.spaced-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.spaced-card{background:#fff;border:2px solid #e7f0ff;border-radius:22px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.spaced-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spaced-head b{font-size:19px;font-weight:900;color:var(--sky-deep)}
+.spaced-head .sp-date{font-size:13.5px;font-weight:900;color:#5a647a;background:#eef4ff;border-radius:999px;padding:2px 10px}
+.spaced-head .sp-when{margin-left:auto;font-size:12px;font-weight:900;color:#9aa2b4}
+.spaced-item{display:flex;align-items:flex-start;gap:8px}
+.spaced-ck{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:5px 10px;border-radius:13px;border:2px solid #e4e8f1;background:#fff;font-size:13px;font-weight:900;color:#7d869b}
+.spaced-ck.on{background:linear-gradient(160deg,#ffd772,#ffc24d);border-color:#f2b32c;color:#6a4a00}
+.spaced-item span{font-size:14.5px;font-weight:700;color:#46506a;line-height:1.5;padding-top:4px}
+.spaced-prog{font-size:13px;font-weight:900;color:#8a93a8;margin-top:auto;padding-top:4px}
+
+/* 예습 설정 · 1분 리허설 */
+.set-block{background:#fff;border:2px solid #e9eef8;border-radius:22px;padding:14px 16px;margin-bottom:12px}
+.set-block h4{display:flex;align-items:center;gap:6px;font-size:15.5px;font-weight:900;color:#3b4660;margin-bottom:8px}
+.set-row-btns{display:flex;gap:8px;flex-wrap:wrap}
+.set-chip{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 15px;border-radius:16px;background:#f6f8fc;border:2px solid #e7ebf4;font-size:15.5px;font-weight:900;color:#5d6780;transition:all .12s ease}
+.set-chip:hover{border-color:#c5d6fb}
+.set-chip:active{transform:scale(.98)}
+.set-chip.on{background:linear-gradient(160deg,#6aa6ff,#4c8bf5);border-color:#3f78e0;color:#fff;box-shadow:0 4px 12px rgba(76,139,245,.3)}
+.set-chip .set-reco{font-size:11px;font-weight:900;background:#fff;color:var(--orange-deep);border-radius:999px;padding:1px 7px}
+.set-chip.on .set-reco{background:rgba(255,255,255,.25);color:#fff}
+.set-chip small{font-weight:700;font-size:12.5px;opacity:.85}
+.set-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:14px;font-weight:800;color:#66708a}
+.rehearse{background:linear-gradient(160deg,#f5f9ff,#fff);border:2px solid #dbe8ff;border-radius:22px;padding:14px 16px;margin-top:10px}
+.rehearse-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rehearse-top h4{font-size:17px;font-weight:900;color:#2c3242}
+.rehearse-badge{font-size:12.5px;font-weight:900;color:var(--sky-deep);background:#fff;border:1.5px solid #c8ddff;border-radius:999px;padding:2px 10px}
+.rehearse-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:2px solid #e3ecfa;border-radius:18px;padding:10px 12px;margin-bottom:8px}
+.rehearse-line .rl-t{flex:1 1 220px;min-width:0}
+.rehearse-line b{display:block;font-size:clamp(18px,1.6vw,21px);font-weight:900;color:#232838;line-height:1.3;overflow-wrap:anywhere}
+.rehearse-line small{display:block;font-size:13.5px;font-weight:800;color:#6a748c;margin-top:2px}
+.rehearse-steps{display:flex;flex-direction:column;gap:6px}
+.rehearse-steps li{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1.5px solid #e9eff9;border-radius:14px;padding:8px 12px;font-size:14.5px;font-weight:700;color:#46506a;line-height:1.55}
+.rehearse-steps .rs-t{display:inline-block;flex:0 0 auto;font-size:12px;font-weight:900;color:var(--sky-deep);background:#eef4ff;border-radius:999px;padding:2px 8px;margin-top:1px;white-space:nowrap}
+
+/* ── responsive ── */
+@media (max-width:900px){
+  .growth-grid{grid-template-columns:1fr}
+  .tip-grid{grid-template-columns:1fr}
+  .tips-list{grid-template-columns:1fr}
+  .radar-wrap{grid-template-columns:1fr}
+  .spaced-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .app{padding:12px 12px 36px;gap:10px}
+  .hero{padding:16px 14px 14px;border-radius:26px}
+  .flow{grid-template-columns:1fr}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;top:6px;border-radius:20px}
+  .tab-btn{min-height:50px}
+  .card,.quiz-card,.day-card{padding:15px 14px;border-radius:22px}
+  .two-col{grid-template-columns:1fr}
+  .expr-card{padding:12px}
+  .expr-btns{width:100%}
+  .expr-btns .listen-btn,.expr-btns .check-btn{flex:1 1 140px}
+  .word-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .word-card{padding:12px 8px 10px}
+  .word-card .w-pron{font-size:12.5px;padding:2px 8px}
+  .word-card .listen-btn{font-size:15px;padding:8px 8px}
+  .word-card .check-btn{font-size:13.5px;padding:7px 6px}
+  .day-words{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quiz-choices{grid-template-columns:1fr}
+  .score-badge{width:100%;justify-content:center}
+  .upg-card{padding:11px 12px}
+  .upg-listen{flex:1 1 120px}
+  .set-chip{font-size:14.5px;padding:8px 12px}
+}
+@media (max-width:370px){
+  body{font-size:16px}
+  .word-card .w-en{font-size:22px}
+  .day-words{grid-template-columns:1fr}
+}
+
+/* ── print / PDF ── */
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff!important}
+  body{font-size:12.5px;color:#111}
+  .no-print,.tabs,.print-btn,.listen-btn,.check-btn,.mini-say,.quiz-card .quiz-tools,.next-btn,.ghost-btn{display:none!important}
+  .app{max-width:none;padding:0;gap:10px}
+  .hero{padding:10px 12px;border:1.5px solid #e6e6e6;box-shadow:none}
+  .flow{display:none!important}
+  .tabpanel{display:flex!important;gap:10px}
+  #tab-report,#tab-prep,#tab-review,#tab-curriculum{page-break-before:always}
+  #tab-report{page-break-before:auto}
+  .card,.quiz-card,.day-card,.list-card,.word-card,.expr-card,.growth-card{box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+  .day-card{break-inside:auto}
+  .growth-grid{grid-template-columns:repeat(3,1fr)!important}
+  .two-col{grid-template-columns:repeat(2,1fr)!important}
+  .radar-wrap{grid-template-columns:minmax(0,380px) minmax(0,1fr)!important}
+  .spaced-grid{grid-template-columns:repeat(3,1fr)!important}
+  .word-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .day-words{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-id">
+        <div class="hero-logo" aria-hidden="true">🔤</div>
+        <div class="hero-title">
+          <h1>해율이의 아침영어</h1>
+          <p>매일 아침 7:40 · 7살 해율이의 영어 선생님 통화 리포트</p>
+        </div>
+      </div>
+      <div class="hero-side">
+        <span class="pill pill-orange" id="lastCallPill">☀️ 마지막 통화 2026-12-27 (일) · 6분 4초</span>
+        <button class="print-btn no-print" type="button" id="btnPrint">🖨️ 인쇄 · PDF</button>
+      </div>
+    </div>
+    <div class="flow" id="flowCards">
+      <button type="button" class="flow-card f1" data-goto="prep">
+        <span class="flow-num">1</span>
+        <span class="flow-txt"><b>📞 통화 전 미리 해 보기</b><small id="flowPrepSub">12-28 월 · 겨울 외출 &amp; 날씨</small></span>
+        <span class="flow-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="flow-card f2" data-goto="report">
+        <span class="flow-num">2</span>
+        <span class="flow-txt"><b>📊 오늘의 통화 리포트</b><small id="flowReportSub">2026-12-27 (일) · 6분 4초 · 단어 5개</small></span>
+        <span class="flow-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="flow-card f3" data-goto="review">
+        <span class="flow-num">3</span>
+        <span class="flow-txt"><b>🔁 통화 후 복습해 볼까요?</b><small id="flowReviewSub">12-27 단어 5개 · 표현 3개 · 복습 퀴즈 5문제</small></span>
+        <span class="flow-go" aria-hidden="true">›</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════ TABS ═══════════ -->
+  <nav class="tabs no-print" role="tablist" aria-label="아침영어 리포트 구간">
+    <button type="button" class="tab-btn" role="tab" id="tabBtn-report" data-tab="report" aria-controls="tab-report" aria-selected="true"><span class="tb-ico">📊</span>오늘의 리포트</button>
+    <button type="button" class="tab-btn" role="tab" id="tabBtn-prep" data-tab="prep" aria-controls="tab-prep" aria-selected="false"><span class="tb-ico">📞</span>통화 전 예습</button>
+    <button type="button" class="tab-btn" role="tab" id="tabBtn-review" data-tab="review" aria-controls="tab-review" aria-selected="false"><span class="tb-ico">🔁</span>통화 후 복습</button>
+    <button type="button" class="tab-btn" role="tab" id="tabBtn-curriculum" data-tab="curriculum" aria-controls="tab-curriculum" aria-selected="false"><span class="tb-ico">🗺️</span>1주 커리큘럼</button>
+  </nav>
+
+  <main>
+    <!-- ═══════════ PANEL: REPORT ═══════════ -->
+    <section class="tabpanel" id="tab-report" role="tabpanel" aria-labelledby="tabBtn-report">
+      <div class="card warm" id="reportMain"></div>
+      <div class="card" id="reportCoaching"></div>
+      <div class="card sky" id="reportUpgrades"></div>
+      <div class="card sky" id="reportSpaced"></div>
+      <div class="card">
+        <div class="sec-head"><span class="sec-ico">🗓️</span><h2>통화 타임라인</h2><span class="spacer"></span><span class="count-badge" id="timelineCount">총 1회</span></div>
+        <div class="timeline" id="reportTimeline"></div>
+      </div>
+      <div class="two-col" id="reportLists"></div>
+      <div class="card mint" id="reportGrowth"></div>
+      <div class="card">
+        <div class="sec-head"><span class="sec-ico">📚</span><h2>지금까지 배운 단어 모음</h2><span class="spacer"></span><span class="count-badge" id="bankCount">단어 5개</span></div>
+        <div id="wordBank"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ PANEL: PREP ═══════════ -->
+    <section class="tabpanel" id="tab-prep" role="tabpanel" aria-labelledby="tabBtn-prep" hidden></section>
+
+    <!-- ═══════════ PANEL: REVIEW ═══════════ -->
+    <section class="tabpanel" id="tab-review" role="tabpanel" aria-labelledby="tabBtn-review" hidden></section>
+
+    <!-- ═══════════ PANEL: CURRICULUM ═══════════ -->
+    <section class="tabpanel" id="tab-curriculum" role="tabpanel" aria-labelledby="tabBtn-curriculum" hidden></section>
+  </main>
+
+  <p class="footnote">해율이의 아침영어 리포트 · 매일 아침 통화가 쌓일수록 리포트·단어·커리큘럼이 함께 자라요 🌱</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ══════════════════════════════════════════════════════════════
+   1. 데이터 — 앞으로 통화가 쌓이면 REPORTS 맨 앞에 새 항목을 추가합니다.
+   ══════════════════════════════════════════════════════════════ */
+const REPORTS = [
+  {
+    id: '2026-12-27',
+    date: '2026-12-27',
+    weekday: '일요일',
+    time: '07:40',
+    duration: '6분 4초',
+    icon: '☀️',
+    topic: '일요일 아침 & 가족과 보내는 하루',
+    topicEn: 'Sunday Morning & Family Fun',
+    summary: '일요일 아침 6분 4초 수업이었어요. <code class="inline-en">Good morning, teacher.</code>로 첫 인사를 건넸고, <code class="inline-en">Did you sleep well?</code> 물음에 <code class="inline-en">Yes, I slept well.</code>로 어제 잠을 이야기했어요. 아침 식사(<code class="inline-en">breakfast</code>)와 가족(<code class="inline-en">family</code>) 이야기로 이어 가며 오늘의 단어 5개(<code class="inline-en">Sunday</code>, <code class="inline-en">morning</code>, <code class="inline-en">breakfast</code>, <code class="inline-en">family</code>, <code class="inline-en">happy</code>)를 모두 만났어요. 모르는 표현은 한국어로 솔직하게 말해 주면, 뜻을 짚어 주고 다시 들어 보았어요.',
+    words: [
+      { en:'Sunday',   ko:'일요일',       pron:'썬데이',     emoji:'☀️' },
+      { en:'morning',  ko:'아침',         pron:'모닝',       emoji:'🌅' },
+      { en:'breakfast',ko:'아침 식사',    pron:'브렉퍼스트', emoji:'🥣' },
+      { en:'family',   ko:'가족',         pron:'패밀리',     emoji:'👨‍👩‍👦' },
+      { en:'happy',    ko:'행복한 · 기쁜', pron:'해피',       emoji:'😊' }
+    ],
+    expressions: [
+      { en:'Good morning, teacher.', ko:'좋은 아침이에요, 선생님.', pron:'굿 모닝, 티처', say:'Good morning, teacher.' },
+      { en:'Did you sleep well?', alt:'Yes, I slept well.', ko:'잘 잤어요? — 응, 잘 잤어요.', pron:'디드 유 슬립 웰? / 예스, 아이 슬렙트 웰', say:'Did you sleep well?', sayAlt:'Yes, I slept well.' },
+      { en:'I love my family.', ko:'우리 가족을 사랑해요.', pron:'아이 러브 마이 패밀리', say:'I love my family.' }
+    ],
+    strengths: [
+      '첫 인사로 “Good morning, teacher.”를 또박또박 말했어요.',
+      '“I understand.”, “Yes. I like that.”, “Right.”, “Let’s go.”처럼 배운 짧은 말을 대화 속에서 바로 써 봤어요.',
+      '“Yes.” / “No.”로 자기 생각을 분명하게 표현했어요.',
+      '모르는 표현이 나오면 숨기지 않고 “잘 모르겠어요”라고 솔직하게 말해, 뜻을 짚고 넘어갈 수 있었어요.'
+    ],
+    observations: [
+      '새 낱말의 뜻을 확인하느라 후반부 따라 말하기 요청(“breakfast”, “play”, “happy”, “family”, “I love my family.”)에는 낱말을 따라 말하기보다 “Yes.”로 답하는 경향이 있었어요.',
+      '짧은 대답은 자연스러운 편이에요. 낱말을 소리 내어 따라 말하는 연습을 한 번 더 넣어 주면 좋아요.'
+    ],
+    growth: [
+      { icon:'🗣️', title:'영어로 내 생각 말하기', text:'“Yes.” / “No.”뿐 아니라 “I like that.”, “I understand.”처럼 내 상태를 말하는 표현이 늘었어요.' },
+      { icon:'💬', title:'모르는 것을 묻는 태도', text:'“잘 모르겠어요”라고 말해 뜻을 배우고 이어 가는 모습이 자연스러웠어요.' },
+      { icon:'🌱', title:'다음 성장 포인트', text:'따라 말하기는 짧은 박자(“One, two, three!”)로, 새 낱말은 A/B 선택 질문으로 부담 없이 소리 내게 도와주세요.' }
+    ],
+    nextNote: '다음 통화(12-28 월)는 “겨울 외출 · 날씨”로 새 주제를 시작해요. 오늘 배운 family·happy는 따뜻한 복습으로 한 번 더 만나요.',
+    /* 7살 눈높이 코칭 결과 — 2026-12-27 실제 통화 관찰(notes.md)에 근거해 솔직하게 산정 */
+    coaching: {
+      total: 76,
+      stars: 4,
+      headline: '첫 아침 통화에서 인사와 짧은 반응을 스스로 영어로 말했어요!',
+      evidence: '실제 관찰 근거: “Good morning, teacher.”, “I understand.”, “Yes. I like that.”, “Right.”, “Let’s go.”, “Yes.”/“No.”를 대화 속에서 스스로 말했어요. 다만 후반부 따라 말하기 요청에는 “Yes.”로 답한 적이 있어, 표현력과 정확성은 조금 더 연습하면 좋아요.',
+      axes: [
+        { key:'listen',   name:'이해력',   color:'#4c8bf5', score:85, evidence:'인사와 질문을 듣고 “Yes.” / “No.”, “Right.”로 바로 반응했어요.' },
+        { key:'speak',    name:'표현력',   color:'#ff8a4c', score:65, evidence:'“I like that.”처럼 짧은 표현은 말했지만, 새 낱말을 직접 따라 말한 비중은 적었어요.' },
+        { key:'accuracy', name:'정확성',   color:'#16b585', score:70, evidence:'모르는 표현은 “잘 모르겠어요”라고 확인해 뜻을 짚었지만, breakfast·happy 발화는 아직 적어요.' },
+        { key:'interact', name:'상호작용', color:'#d98a1f', score:82, evidence:'“Let’s go.”로 대화를 이어 가고, 모르는 것은 솔직하게 물어 대화가 끊기지 않았어요.' }
+      ],
+      upgrades: [
+        { from:'Yes.', to:'Yes, I am happy!', ko:'응, 나는 기뻐!', pron:'예스, 아이 앰 해피', say:'Yes, I am happy!', why:'기분을 물었을 때: “Yes.” 대신 내 기분까지 붙여 말해요.' },
+        { from:'Right.', to:'I ate rice for breakfast!', ko:'아침으로 밥을 먹었어요!', pron:'아이 에이트 라이스 포 브렉퍼스트', say:'I ate rice for breakfast!', why:'아침 식사 이야기: 맞장구 대신 내가 먹은 것을 말해요.' },
+        { from:'Yes. I like that.', to:'Yes, I slept well!', ko:'응, 잘 잤어!', pron:'예스, 아이 슬렙트 웰', say:'Yes, I slept well!', why:'잠 이야기: “Yes. I like that.” 대신 “잘 잤어요!”를 바로 말해요.' },
+        { from:'I understand.', to:'I understand. Let’s go!', ko:'알겠어요. 같이 가요!', pron:'아이 언더스탠드. 렛츠 고', say:'I understand. Let’s go!', why:'배운 말을 한 문장 더 이어서 말해요.' }
+      ]
+    }
+  }
+];
+
+/* 다음 수업 커리큘럼 — 2026-12-28(월) ~ 2027-01-01(금), 하루 단어 5개 · 핵심 표현 2~3개 · 진행 가이드 */
+const CURRICULUM_TIPS = [
+  { k:'🥁 따라 말하기', b:'“Can you say ‘coat’? One, two, three!”', s:'하나, 둘, 셋 하고 바로 낱말을 기다려요. “Yes.”만 하면 “Listen and say it with me: coat, coat!”' },
+  { k:'🅰️🅱️ 선택 질문', b:'“Is it cold or warm?”', s:'둘 중 하나를 고르게 해요. “It’s cold!” / “It’s warm!” — 고르면 바로 칭찬!' },
+  { k:'🧸 눈앞의 물건으로', b:'코트·모자, 과일, 손가락, 몸동작', s:'보이는 것을 가리키며 묻고, 해율이가 말하면 선생님도 같은 동작으로 따라 해요.' },
+  { k:'⭐ 1분 복습', b:'어제 단어 5개를 손가락으로 짚으며', s:'“What’s this?” → “Sunday!”처럼 어제 배운 단어를 먼저 한 번 만나고 새 주제로 넘어가요.' }
+];
+
+/* 통화 전 예습 — 상황(모드) 선택 · 말투/난이도 사전 세팅 (localStorage 저장) */
+const PREP_SITUATIONS = [
+  { id:'winter', icon:'🧣', label:'겨울 외출', reco:true,
+    mainWord:'coat', mainKo:'코트',
+    line:'It’s cold outside.', lineKo:'밖이 추워요.', linePron:'잇츠 콜드 아웃사이드', say:'It\'s cold outside.',
+    choice:'Is it cold or warm?', choiceKo:'추워요, 따뜻해요? → “It’s cold!”', sayChoice:'Is it cold or warm?', answer:'It’s cold!' },
+  { id:'sunday', icon:'☀️', label:'일요일 아침',
+    mainWord:'breakfast', mainKo:'아침 식사',
+    line:'Good morning, teacher.', lineKo:'좋은 아침이에요, 선생님.', linePron:'굿 모닝, 티처', say:'Good morning, teacher.',
+    choice:'Did you sleep well?', choiceKo:'잘 잤어요? → “Yes, I slept well!”', sayChoice:'Did you sleep well?', answer:'Yes, I slept well!' },
+  { id:'school', icon:'🏫', label:'학교 친구',
+    mainWord:'friend', mainKo:'친구',
+    line:'Let’s play together!', lineKo:'같이 놀자!', linePron:'렛츠 플레이 투게더', say:'Let\'s play together!',
+    choice:'Are you happy?', choiceKo:'기뻐요? → “Yes, I am happy!”', sayChoice:'Are you happy?', answer:'Yes, I am happy!' }
+];
+const PREP_TONES = [
+  { id:'slow', icon:'🐢', label:'천천히', desc:'한 단어씩 3번' },
+  { id:'normal', icon:'🚶', label:'보통', desc:'또박또박 2번' }
+];
+const PREP_LEVELS = [
+  { id:'word', icon:'🔤', label:'쉬운 단어', desc:'단어 한 개씩' },
+  { id:'sentence', icon:'💬', label:'문장 연습', desc:'짧은 문장으로' }
+];
+const PREP_DEFAULT_SETTINGS = { situation:'winter', tone:'slow', level:'word' };
+
+const NEXT_CURRICULUM = [
+  {
+    date: '2026-12-28', weekday: '월요일', icon: '🧣',
+    theme: '겨울 외출 · 날씨', themeEn: 'Winter Outing & Weather',
+    isNext: true,
+    review: '어제(12-27) 단어 Sunday · morning · breakfast · family · happy를 손가락으로 짚으며 1분 복습',
+    words: [
+      { en:'cold', ko:'추운',        pron:'콜드',   emoji:'🥶' },
+      { en:'warm', ko:'따뜻한',      pron:'웜',     emoji:'🧤' },
+      { en:'coat', ko:'코트 · 외투', pron:'코트',   emoji:'🧥' },
+      { en:'hat',  ko:'모자',        pron:'햇',     emoji:'🧢' },
+      { en:'snow', ko:'눈',          pron:'스노우', emoji:'❄️' }
+    ],
+    expressions: [
+      { en:'It’s cold outside.', ko:'밖이 추워요.', pron:'잇츠 콜드 아웃사이드', say:'It\'s cold outside.' },
+      { en:'Put on your coat and hat.', ko:'코트와 모자를 입어요.', pron:'풋 온 유어 코트 앤 햇', say:'Put on your coat and hat.' },
+      { en:'Is it cold or warm?', ko:'추워요, 따뜻해요? — “It’s cold!” / “It’s warm!”', pron:'이즈 잇 콜드 오어 웜?', say:'Is it cold or warm?' }
+    ],
+    guide: [
+      '🌅 워밍업: 어제 단어 5개를 손가락으로 짚으며 “What’s this?” — “Sunday!”처럼 1분 복습.',
+      '🥁 따라 말하기: “Can you say ‘coat’? One, two, three!” — 셋 하고 바로 기다려요. “Yes.”만 하면 “Listen and say it with me: coat, coat!”',
+      '🅰️🅱️ 선택 질문: “Is it cold or warm?” — “It’s cold!” / “It’s warm!” 중 하나를 고르게 해요. “Cold? Brrr! Warm? Ahh!”',
+      '🧥 물건 가리키기: 코트와 모자를 가리키며 “What’s this? A coat! A hat!” → “Put on your coat and hat.”을 동작과 함께.',
+      '👋 마무리: “You said ‘coat’ so well! See you tomorrow!” — 오늘 소리 낸 단어를 하나씩 크게 칭찬.'
+    ],
+    pronTip: 'coat는 ‘코-트’(길게), cold는 ‘콜드’, snow는 ‘스노우’, warm은 입술을 동그랗게 ‘웜’.'
+  },
+  {
+    date: '2026-12-29', weekday: '화요일', icon: '🍎',
+    theme: '좋아하는 과일 · 맛', themeEn: 'Favorite Fruits & Taste',
+    review: '월요일 단어 cold · warm · coat · hat · snow 1분 복습',
+    words: [
+      { en:'apple',  ko:'사과',     pron:'애플',     emoji:'🍎' },
+      { en:'banana', ko:'바나나',   pron:'버내너',   emoji:'🍌' },
+      { en:'grape',  ko:'포도',     pron:'그레이프', emoji:'🍇' },
+      { en:'sweet',  ko:'달콤한',   pron:'스위트',   emoji:'🍬' },
+      { en:'yummy',  ko:'맛있는',   pron:'여미',     emoji:'😋' }
+    ],
+    expressions: [
+      { en:'I like apples.', ko:'나는 사과를 좋아해요.', pron:'아이 라이크 애플즈', say:'I like apples.' },
+      { en:'It’s sweet and yummy.', ko:'달콤하고 맛있어요.', pron:'잇츠 스위트 앤 여미', say:'It\'s sweet and yummy.' },
+      { en:'Do you like grapes?', ko:'포도 좋아해요? — “Yes, I do!”', pron:'두 유 라이크 그레이프스?', say:'Do you like grapes?' }
+    ],
+    guide: [
+      '🍎 워밍업: “Is it cold? Is it warm?” — 어제 단어로 몸을 풀어요.',
+      '🥁 따라 말하기: “Can you say ‘banana’? One, two, three!” — 박자에 맞춰 세 번 말해 보기.',
+      '🅰️🅱️ 선택 질문: “Apple or banana?” — “Apple!” 고르면 “Me too! I like apples.”',
+      '😋 맛 표현: “It’s sweet!” 하고 웃는 얼굴, “It’s yummy!” 하고 배를 두드려요.',
+      '👋 마무리: “Do you like grapes? Yes, I do!” 한 번 더 주고받고 인사.'
+    ],
+    pronTip: 'banana는 ‘버내너’, grape는 ‘그레이프’, yummy는 ‘여미’(y는 ‘여’ 소리).'
+  },
+  {
+    date: '2026-12-30', weekday: '수요일', icon: '🕺',
+    theme: '몸으로 말해요 · 움직임', themeEn: 'Move Your Body!',
+    review: '화요일 단어 apple · banana · grape · sweet · yummy 1분 복습',
+    words: [
+      { en:'clap',  ko:'손뼉 치다', pron:'클랩',  emoji:'👏' },
+      { en:'jump',  ko:'뛰다',      pron:'점프',  emoji:'🤸' },
+      { en:'dance', ko:'춤추다',    pron:'댄스',  emoji:'💃' },
+      { en:'run',   ko:'달리다',    pron:'런',    emoji:'🏃' },
+      { en:'stop',  ko:'멈추다',    pron:'스탑',  emoji:'✋' }
+    ],
+    expressions: [
+      { en:'Clap your hands!', ko:'손뼉을 쳐요!', pron:'클랩 유어 핸즈', say:'Clap your hands!' },
+      { en:'I can jump!', ko:'나는 뛸 수 있어요!', pron:'아이 캔 점프', say:'I can jump!' },
+      { en:'Can you dance?', ko:'춤출 수 있어요? — “Yes, I can!”', pron:'캔 유 댄스?', say:'Can you dance?' }
+    ],
+    guide: [
+      '👏 워밍업: “Is it sweet? Is it yummy?” — 어제 단어로 1분 복습.',
+      '🥁 따라 말하기: “Can you say ‘jump’? One, two, three!” — 말하고 같이 폴짝 뛰어요.',
+      '🅰️🅱️ 선택 질문: “Jump or stop?” — “Jump!”이면 같이 뛰고, “Stop!”이면 동상처럼 멈춰요.',
+      '💃 몸동작: “Clap your hands!”, “I can dance!” — 해율이가 말하면 선생님도 따라 해요.',
+      '👋 마무리: “Can you dance? Yes, I can!”을 리듬에 맞춰 말하고 인사.'
+    ],
+    pronTip: 'clap은 ‘클랩’, jump는 ‘점프’, dance는 ‘댄스’, run은 ‘런’, stop은 ‘스탑’.'
+  },
+  {
+    date: '2026-12-31', weekday: '목요일', icon: '🎉',
+    theme: '새해 카운트다운', themeEn: 'New Year Countdown',
+    review: '수요일 단어 clap · jump · dance · run · stop 1분 복습',
+    words: [
+      { en:'five',  ko:'다섯', pron:'파이브', emoji:'✋' },
+      { en:'four',  ko:'넷',   pron:'포',     emoji:'🖖' },
+      { en:'three', ko:'셋',   pron:'쓰리',   emoji:'👌' },
+      { en:'two',   ko:'둘',   pron:'투',     emoji:'✌️' },
+      { en:'one',   ko:'하나', pron:'원',     emoji:'☝️' }
+    ],
+    expressions: [
+      { en:'Happy New Year!', ko:'새해 복 많이 받아요!', pron:'해피 뉴 이어', say:'Happy New Year!' },
+      { en:'Let’s count down!', ko:'함께 세어 볼까요!', pron:'렛츠 카운트 다운', say:'Let\'s count down!' },
+      { en:'Five, four, three, two, one!', ko:'다섯, 넷, 셋, 둘, 하나!', pron:'파이브, 포, 쓰리, 투, 원', say:'Five, four, three, two, one!' }
+    ],
+    guide: [
+      '🖐️ 워밍업: 손가락으로 1~5를 세며 “Clap! Jump! Stop!” — 어제 단어 복습.',
+      '🥁 따라 말하기: “Can you say ‘three’? One, two, three!” — 셈 박자 뒤에 바로 ‘three!’를 기다려요.',
+      '🅰️🅱️ 선택 질문: “Is it three or four?” — 맞는 숫자를 손가락으로 보여 주며 고르게 해요.',
+      '🎉 카운트다운: 손가락을 하나씩 접으며 “Five, four, three, two, one!” → “Happy New Year!”',
+      '👋 마무리: “Happy New Year!”를 크게 한 번 더 함께 외쳐요.'
+    ],
+    pronTip: 'three는 혀끝을 살짝 물듯이 ‘쓰리’, five는 ‘파이브’, four는 ‘포’.'
+  },
+  {
+    date: '2027-01-01', weekday: '금요일', icon: '🛝',
+    theme: '새해 첫날 · 신나는 놀이', themeEn: 'New Year Playtime',
+    review: '목요일 단어 five · four · three · two · one 1분 복습',
+    words: [
+      { en:'play',  ko:'놀다',       pron:'플레이',   emoji:'🎈' },
+      { en:'ball',  ko:'공',         pron:'볼',       emoji:'⚽' },
+      { en:'bike',  ko:'자전거',     pron:'바이크',   emoji:'🚲' },
+      { en:'park',  ko:'공원',       pron:'파크',     emoji:'🌳' },
+      { en:'slide', ko:'미끄럼틀',   pron:'슬라이드', emoji:'🛝' }
+    ],
+    expressions: [
+      { en:'Let’s play!', ko:'같이 놀자!', pron:'렛츠 플레이', say:'Let\'s play!' },
+      { en:'I like my bike.', ko:'나는 내 자전거가 좋아요.', pron:'아이 라이크 마이 바이크', say:'I like my bike.' },
+      { en:'Can you play with me?', ko:'나랑 놀아 줄 수 있어요?', pron:'캔 유 플레이 위드 미?', say:'Can you play with me?' }
+    ],
+    guide: [
+      '🎈 워밍업: “Happy New Year!” 인사 주고받고 1~5 숫자 단어 복습.',
+      '🥁 따라 말하기: “Can you say ‘play’? One, two, three!” — 팔을 흔들며 말해요.',
+      '🅰️🅱️ 선택 질문: “Bike or ball?” / “Park or slide?” — 고른 것에 “Me too!”',
+      '🏞️ 장면 놀이: 공원에 간다고 상상하며 “Let’s go to the park!”, “Let’s play!”',
+      '👋 마무리: “Can you play with me?” “Yes, I can!” 하고 다음 주에 만나요.'
+    ],
+    pronTip: 'play는 ‘플레이’, bike는 ‘바이크’, slide는 ‘슬라이드’.'
+  }
+];
+
+/* 복습 퀴즈 — 7살 눈높이, 보기 버튼은 영어만 (뜻은 💡 토글로) */
+const REVIEW_QUIZZES = {
+  '2026-12-27': [
+    { id:'q1', kind:'listen', say:'happy',
+      prompt:'🔊 소리를 듣고 알맞은 낱말을 골라 보세요.',
+      choices:['happy', 'family', 'breakfast'], answer:'happy',
+      hint:'happy = 행복한 · 기쁜 (해피)' },
+    { id:'q2', kind:'choice',
+      prompt:'‘아침 식사’를 영어로 뭐라고 할까요?',
+      choices:['breakfast', 'morning', 'Sunday'], answer:'breakfast',
+      hint:'아침 식사 = breakfast (브렉퍼스트)' },
+    { id:'q3', kind:'listen', say:'Sunday',
+      prompt:'🔊 소리를 듣고 알맞은 낱말을 골라 보세요.',
+      choices:['Sunday', 'morning', 'happy'], answer:'Sunday',
+      hint:'Sunday = 일요일 (썬데이)' },
+    { id:'q4', kind:'choice',
+      prompt:'빈칸에 알맞은 낱말은? “I love my ____.”',
+      choices:['family', 'breakfast', 'Sunday'], answer:'family',
+      hint:'I love my family. = 우리 가족을 사랑해요.' },
+    { id:'q5', kind:'choice',
+      prompt:'아침에 선생님께 “좋은 아침이에요!”라고 말해 보세요.',
+      choices:['Good morning, teacher.', 'Did you sleep well?', 'I love my family.'], answer:'Good morning, teacher.',
+      hint:'Good morning, teacher. = 좋은 아침이에요, 선생님.' }
+  ]
+};
+
+/* ══════════════════════════════════════════════════════════════
+   2. 상태 저장 (localStorage) · 유틸
+   ══════════════════════════════════════════════════════════════ */
+const LS_KEY = 'haeyuli.english.report.v1';
+function emptyStore(){ return { prepDone:{}, reviewDone:{}, quiz:{}, prepSettings:null, spaced:{} }; }
+function normSettings(s){
+  const out = { situation: PREP_DEFAULT_SETTINGS.situation, tone: PREP_DEFAULT_SETTINGS.tone, level: PREP_DEFAULT_SETTINGS.level };
+  if (s && typeof s === 'object'){
+    if (PREP_SITUATIONS.some(x => x.id === s.situation)) out.situation = s.situation;
+    if (PREP_TONES.some(x => x.id === s.tone)) out.tone = s.tone;
+    if (PREP_LEVELS.some(x => x.id === s.level)) out.level = s.level;
+  }
+  return out;
+}
+let STORE = (function(){
+  try{
+    const o = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+    if (o && typeof o === 'object'){
+      return { prepDone: (o.prepDone && typeof o.prepDone === 'object') ? o.prepDone : {},
+               reviewDone: (o.reviewDone && typeof o.reviewDone === 'object') ? o.reviewDone : {},
+               quiz: (o.quiz && typeof o.quiz === 'object') ? o.quiz : {},
+               prepSettings: o.prepSettings ? normSettings(o.prepSettings) : null,
+               spaced: (o.spaced && typeof o.spaced === 'object') ? o.spaced : {} };
+    }
+  }catch(e){}
+  return emptyStore();
+})();
+function prepSettings(){ if (!STORE.prepSettings) STORE.prepSettings = normSettings(null); return STORE.prepSettings; }
+function setPrepSetting(kind, value){
+  const cur = prepSettings();
+  const s = normSettings(Object.assign({}, cur, { [kind]: value }));
+  STORE.prepSettings = s; saveStore();
+}
+function saveStore(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(STORE)); }catch(e){} }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function isChecked(kind, date, key){ const m = STORE[kind] && STORE[kind][date]; return !!(m && m[key]); }
+function setChecked(kind, date, key, on){
+  if (!STORE[kind][date]) STORE[kind][date] = {};
+  if (on) STORE[kind][date][key] = true; else delete STORE[kind][date][key];
+  saveStore();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3. TTS (영어 듣기) — 외부 요청 없이 브라우저 음성 사용
+   ══════════════════════════════════════════════════════════════ */
+let VOICES = [];
+function loadVoices(){ try{ if ('speechSynthesis' in window) VOICES = window.speechSynthesis.getVoices() || []; }catch(e){} }
+loadVoices();
+try{ if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = loadVoices; }catch(e){}
+let lastBtn = null;
+function speakEn(text, btn){
+  try{
+    if (!('speechSynthesis' in window) || !text) return false;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'en-US'; u.pitch = 1.06; u.rate = 0.8;
+    if (!VOICES.length) loadVoices();
+    const vs = VOICES.filter(v => /^en/i.test(String(v.lang || '')));
+    const pref = vs.find(v => /google|samantha|aria|jenny|zira|premium/i.test(v.name)) || vs[0];
+    if (pref) u.voice = pref;
+    speechSynthesis.speak(u);
+    if (btn && btn.classList){
+      btn.classList.add('speaking');
+      if (lastBtn && lastBtn !== btn) lastBtn.classList.remove('speaking');
+      lastBtn = btn;
+      setTimeout(() => { if (btn && btn.classList) btn.classList.remove('speaking'); }, 1200);
+    }
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. 렌더 — 리포트
+   ══════════════════════════════════════════════════════════════ */
+let selectedReportId = REPORTS[0].id;
+function reportById(id){ return REPORTS.filter(r => r.id === id)[0] || REPORTS[0]; }
+
+function wordCardHTML(w, kind, date){
+  const key = 'w:' + w.en;
+  const on = isChecked(kind, date, key);
+  return '<div class="word-card" data-word="' + esc(w.en) + '">' +
+    '<div class="w-emo" aria-hidden="true">' + w.emoji + '</div>' +
+    '<div class="w-en">' + esc(w.en) + '</div>' +
+    '<div class="w-ko">' + esc(w.ko) + '</div>' +
+    '<div class="w-pron">🗣 ' + esc(w.pron) + '</div>' +
+    '<div class="w-btns">' +
+      '<button type="button" class="listen-btn" data-say="' + esc(w.en) + '" aria-label="' + esc(w.en) + ' 듣기">🔊 듣기</button>' +
+      '<button type="button" class="check-btn' + (on ? ' on' : '') + '" data-check="' + kind + '" data-date="' + date + '" data-key="' + esc(key) + '" data-prog="' + kind + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="ck-mark">✔</span> ' + (kind === 'prepDone' ? '말해 봤어요!' : '따라 했어요!') + '</button>' +
+    '</div></div>';
+}
+function exprCardHTML(e, i, kind, date){
+  const key = 'e:' + i;
+  const on = isChecked(kind, date, key);
+  const say = e.say || e.en.replace(/[’]/g, "'");
+  const alt = e.sayAlt || (e.alt ? e.alt : '');
+  return '<div class="expr-card" data-expr="' + i + '">' +
+    '<div class="expr-main">' +
+      '<div class="expr-en">' + esc(e.en) + '</div>' +
+      (e.alt ? '<div class="expr-alt">↩ ' + esc(e.alt) + '</div>' : '') +
+      '<div class="expr-ko">' + esc(e.ko) + '</div>' +
+      '<div class="expr-pron">🗣 ' + esc(e.pron) + '</div>' +
+    '</div>' +
+    '<div class="expr-btns">' +
+      '<button type="button" class="listen-btn" data-say="' + esc(say) + '" aria-label="' + esc(e.en) + ' 듣기">🔊 듣기</button>' +
+      (alt ? '<button type="button" class="listen-btn" data-say="' + esc(alt) + '" aria-label="' + esc(alt) + ' 듣기">🔊 대답 듣기</button>' : '') +
+      '<button type="button" class="check-btn' + (on ? ' on' : '') + '" data-check="' + kind + '" data-date="' + date + '" data-key="' + esc(key) + '" data-prog="' + kind + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="ck-mark">✔</span> ' + (kind === 'prepDone' ? '말해 봤어요!' : '따라 했어요!') + '</button>' +
+    '</div></div>';
+}
+function uniqueWords(){ const seen = {}; const out = []; REPORTS.forEach(r => (r.words || []).forEach(w => { const k = w.en.toLowerCase(); if (!seen[k]){ seen[k] = 1; out.push(w); } })); return out; }
+function uniqueExprCount(){ let n = 0; REPORTS.forEach(r => { n += (r.expressions || []).length; }); return n; }
+
+function renderReport(){
+  const r = reportById(selectedReportId);
+  const totalWords = uniqueWords().length;
+  const reportCount = REPORTS.length;
+  const dom = document.getElementById('reportMain');
+  dom.innerHTML =
+    '<div class="report-top">' +
+      '<div>' +
+        '<div class="report-date">' + r.icon + ' ' + esc(r.date) + ' (' + esc(r.weekday) + ') · ' + esc(r.time) + ' 통화</div>' +
+        '<div class="report-topic">' + esc(r.topic) + '</div>' +
+        '<div class="report-topic-en">' + esc(r.topicEn) + '</div>' +
+      '</div>' +
+      '<div class="hero-side"><span class="pill pill-sky">⏱️ ' + esc(r.duration) + '</span><span class="pill pill-mint">🔤 단어 ' + r.words.length + '개</span><span class="pill pill-yellow">💬 표현 ' + r.expressions.length + '개</span></div>' +
+    '</div>' +
+    '<p class="report-summary">' + r.summary + '</p>' +
+    '<div class="stats">' +
+      '<div class="stat"><b>' + reportCount + '회</b><span>지금까지 통화</span></div>' +
+      '<div class="stat"><b>' + totalWords + '개</b><span>배운 단어 (겹침 빼고)</span></div>' +
+      '<div class="stat"><b>' + uniqueExprCount() + '개</b><span>배운 표현</span></div>' +
+      '<div class="stat"><b>' + esc(r.duration) + '</b><span>오늘 통화 시간</span></div>' +
+    '</div>' +
+    '<div class="sec-head" style="margin-top:16px"><span class="sec-ico">🔤</span><h2>오늘 배운 단어 5개</h2></div>' +
+    '<div class="word-grid">' + r.words.map(w => {
+      const on = isChecked('reviewDone', r.date, 'w:' + w.en);
+      return '<div class="word-card" data-word="' + esc(w.en) + '">' +
+        '<div class="w-emo" aria-hidden="true">' + w.emoji + '</div>' +
+        '<div class="w-en">' + esc(w.en) + '</div>' +
+        '<div class="w-ko">' + esc(w.ko) + '</div>' +
+        '<div class="w-pron">🗣 ' + esc(w.pron) + '</div>' +
+        '<div class="w-btns"><button type="button" class="listen-btn" data-say="' + esc(w.en) + '" aria-label="' + esc(w.en) + ' 듣기">🔊 듣기</button></div>' +
+      '</div>';
+    }).join('') + '</div>' +
+    '<div class="sec-head" style="margin-top:16px"><span class="sec-ico">💬</span><h2>오늘 다룬 표현</h2></div>' +
+    '<div class="expr-list">' + r.expressions.map(e => {
+      const say = e.say || e.en.replace(/[’]/g, "'");
+      const alt = e.sayAlt || (e.alt ? e.alt : '');
+      return '<div class="expr-card"><div class="expr-main"><div class="expr-en">' + esc(e.en) + '</div>' +
+        (e.alt ? '<div class="expr-alt">↩ ' + esc(e.alt) + '</div>' : '') +
+        '<div class="expr-ko">' + esc(e.ko) + '</div><div class="expr-pron">🗣 ' + esc(e.pron) + '</div></div>' +
+        '<div class="expr-btns"><button type="button" class="listen-btn" data-say="' + esc(say) + '" aria-label="' + esc(e.en) + ' 듣기">🔊 듣기</button>' +
+        (alt ? '<button type="button" class="listen-btn" data-say="' + esc(alt) + '" aria-label="' + esc(alt) + ' 듣기">🔊 대답 듣기</button>' : '') + '</div></div>';
+    }).join('') + '</div>' +
+    '<p class="sec-sub" style="margin-top:14px">👉 ' + esc(r.nextNote) + '</p>';
+
+  document.getElementById('reportLists').innerHTML =
+    '<div class="list-card"><h3>🌟 오늘 잘한 점</h3><ul>' + r.strengths.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>' +
+    '<div class="list-card observe"><h3>👀 선생님이 관찰한 점</h3><ul>' + r.observations.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>';
+
+  document.getElementById('reportGrowth').innerHTML =
+    '<div class="sec-head"><span class="sec-ico">🌱</span><h2>성장 포인트</h2><span class="spacer"></span><span class="count-badge">한눈에 보기</span></div>' +
+    '<div class="growth-grid">' + r.growth.map(g => '<div class="growth-card"><span class="g-ico" aria-hidden="true">' + g.icon + '</span><b>' + esc(g.title) + '</b><p>' + esc(g.text) + '</p></div>').join('') + '</div>';
+
+  document.getElementById('reportTimeline').innerHTML = REPORTS.map(x =>
+    '<button type="button" class="tl-btn' + (x.id === r.id ? ' on' : '') + '" data-report="' + esc(x.id) + '" aria-pressed="' + (x.id === r.id ? 'true' : 'false') + '">' +
+      x.icon + ' ' + esc(x.date.slice(5).replace('-', '/')) + ' (' + esc(x.weekday.replace('요일', '')) + ') <small>' + esc(x.duration) + '</small></button>'
+  ).join('');
+  document.getElementById('timelineCount').textContent = '총 ' + REPORTS.length + '회';
+
+  const bank = uniqueWords();
+  document.getElementById('bankCount').textContent = '단어 ' + bank.length + '개';
+  document.getElementById('wordBank').innerHTML = REPORTS.slice().sort((a, b) => b.date.localeCompare(a.date)).map(x =>
+    '<div class="bank-group"><div class="bank-date">' + x.icon + ' ' + esc(x.date) + ' (' + esc(x.weekday) + ')</div><div class="bank-chips">' +
+      x.words.map(w => '<span class="bank-chip">' + w.emoji + ' ' + esc(w.en) + ' <small>' + esc(w.ko) + '</small>' +
+        '<button type="button" class="mini-say" data-say="' + esc(w.en) + '" aria-label="' + esc(w.en) + ' 듣기">🔊</button></span>').join('') +
+    '</div></div>'
+  ).join('');
+
+  document.getElementById('lastCallPill').textContent = '☀️ 마지막 통화 ' + r.date + ' (' + r.weekday.replace('요일', '') + ') · ' + r.duration;
+  document.getElementById('flowReportSub').textContent = r.date + ' (' + r.weekday.replace('요일', '') + ') · ' + r.duration + ' · 단어 ' + r.words.length + '개';
+  document.getElementById('flowReviewSub').textContent = r.date.slice(5).replace('-', '/') + ' 단어 ' + r.words.length + '개 · 표현 ' + r.expressions.length + '개 · 복습 퀴즈 ' + (REVIEW_QUIZZES[r.id] || []).length + '문제';
+  renderCoaching(r);
+  renderSpaced(r);
+}
+
+/* ── 7살 눈높이 코칭 결과 (종합 점수 · 4축 레이더 · 문장 업그레이드) ── */
+function radarSVG(axes){
+  const cx = 210, cy = 160, R = 100, n = axes.length;
+  const pt = (i, rr) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]; };
+  const label = '4축 레이더 차트: ' + axes.map(a => a.name + ' ' + a.score + '점').join(', ');
+  let s = '<svg class="radar" viewBox="0 0 420 320" role="img" aria-label="' + esc(label) + '">';
+  [25, 50, 75, 100].forEach(p => {
+    const ps = axes.map((_, i) => pt(i, R * p / 100).map(v => v.toFixed(1)).join(',')).join(' ');
+    s += '<polygon points="' + ps + '" fill="' + (p === 100 ? '#fffaf2' : 'none') + '" stroke="#eadfca" stroke-width="1.5"/>';
+  });
+  axes.forEach((_, i) => { const e = pt(i, R); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#eadfca" stroke-width="1.5"/>'; });
+  const sp = axes.map((a, i) => pt(i, R * a.score / 100).map(v => v.toFixed(1)).join(',')).join(' ');
+  s += '<polygon points="' + sp + '" fill="rgba(255,138,76,.30)" stroke="#ff7a3c" stroke-width="3" stroke-linejoin="round"/>';
+  axes.forEach((a, i) => { const d = pt(i, R * a.score / 100); s += '<circle cx="' + d[0].toFixed(1) + '" cy="' + d[1].toFixed(1) + '" r="5.5" fill="#fff" stroke="#ff7a3c" stroke-width="3"/>'; });
+  const pos = [[cx, 40, 'middle'], [322, 166, 'start'], [cx, 296, 'middle'], [98, 166, 'end']];
+  axes.forEach((a, i) => {
+    const p = pos[i] || [cx, 40, 'middle'];
+    s += '<text x="' + p[0] + '" y="' + p[1] + '" text-anchor="' + p[2] + '" font-size="16" font-weight="800" fill="#2c3242">' + esc(a.name) + ' <tspan fill="#e86f30" font-weight="900">' + a.score + '</tspan></text>';
+  });
+  s += '</svg>';
+  return s;
+}
+function renderCoaching(r){
+  const box = document.getElementById('reportCoaching');
+  const box2 = document.getElementById('reportUpgrades');
+  const c = r.coaching;
+  if (!c){ box.hidden = true; box2.hidden = true; return; }
+  box.hidden = false; box2.hidden = false;
+  const stars = '★'.repeat(c.stars) + '☆'.repeat(Math.max(0, 5 - c.stars));
+  box.innerHTML =
+    '<div class="sec-head"><span class="sec-ico">🎓</span><h2>7살 눈높이 코칭 결과</h2><span class="spacer"></span><span class="count-badge">' + esc(r.date) + ' 실제 통화 기준</span></div>' +
+    '<div class="coach-top">' +
+      '<div class="score-badge" aria-label="종합 점수 ' + c.total + '점, 별 ' + c.stars + '개">' +
+        '<div class="score-num">' + c.total + '<small>점</small></div>' +
+        '<div><div class="score-stars" style="color:#f2b32c">' + stars + '</div><div class="score-cap">100점 만점 · 격려형 평가</div></div>' +
+      '</div>' +
+      '<div class="coach-headline"><b>' + esc(c.headline) + '</b><p>' + esc(c.evidence) + '</p></div>' +
+    '</div>' +
+    '<div class="radar-wrap">' +
+      '<div class="radar-box">' + radarSVG(c.axes) + '<div class="radar-cap">2026-12-27 실제 통화 관찰을 근거로 솔직하게 매긴 격려용 지표예요.</div></div>' +
+      '<div class="axis-list">' + c.axes.map(a =>
+        '<div class="axis-row" data-axis="' + esc(a.key) + '"><div class="axis-top"><span class="axis-dot" style="background:' + a.color + '"></span><span class="axis-name">' + esc(a.name) + '</span><span class="axis-score">' + a.score + '점</span></div>' +
+        '<div class="axis-bar"><i style="width:' + a.score + '%;background:linear-gradient(90deg,' + a.color + '99,' + a.color + ')"></i></div>' +
+        '<div class="axis-ev">' + esc(a.evidence) + '</div></div>').join('') +
+      '</div>' +
+    '</div>';
+  box2.innerHTML =
+    '<div class="sec-head"><span class="sec-ico">✨</span><h2>해율이가 한 말, 문장 업그레이드</h2><span class="spacer"></span><span class="count-badge">🔊 듣고 따라 말해 봐요</span></div>' +
+    '<p class="sec-sub">' + esc(r.date) + ' 통화에서 실제로 한 말을 조금만 길게 바꿔 봤어요. 큰 소리로 따라 말해 보아요!</p>' +
+    '<div class="upg-list">' + c.upgrades.map(u =>
+      '<div class="upg-card"><span class="upg-from">💬 “' + esc(u.from) + '”</span><span class="upg-arrow" aria-hidden="true">→</span>' +
+      '<div class="upg-to"><b>' + esc(u.to) + '</b><small>' + esc(u.ko) + ' · 🗣 ' + esc(u.pron) + '</small></div>' +
+      '<button type="button" class="listen-btn upg-listen" data-say="' + esc(u.say) + '" aria-label="' + esc(u.to) + ' 듣기">🔊 듣기</button>' +
+      '<p class="upg-why">' + esc(u.why) + '</p></div>').join('') +
+    '</div>';
+}
+
+/* ── 1·3·7일 간격 복습 노트 (통화일 기준 자동 생성 · 체크는 localStorage) ── */
+function addDaysStr(ds, n){ const p = ds.split('-').map(Number); const d = new Date(Date.UTC(p[0], p[1] - 1, p[2])); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function weekdayKoOf(ds){ const p = ds.split('-').map(Number); return '일월화수목금토'[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()]; }
+function todayKey(){ const d = new Date(); const p2 = n => (n < 10 ? '0' + n : '' + n); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+function spacedPlan(r){
+  const w = r.words.map(x => x.en);
+  return [
+    { key:'d1', days:1, label:'+1일', date: addDaysStr(r.date, 1), items:[
+      { key:'d1:0', text:'단어 5개 듣고 따라 말하기 — ' + w.join(' · ') },
+      { key:'d1:1', text:'표현 3개 듣고 따라 말하기' }
+    ] },
+    { key:'d3', days:3, label:'+3일', date: addDaysStr(r.date, 3), items:[
+      { key:'d3:0', text:'단어 5개 뜻 맞히기 (복습 퀴즈 1~3번)' },
+      { key:'d3:1', text:'표현으로 짧은 대화 — “' + (r.expressions[2] ? r.expressions[2].en : r.expressions[0].en) + '”' }
+    ] },
+    { key:'d7', days:7, label:'+7일', date: addDaysStr(r.date, 7), items:[
+      { key:'d7:0', text:'단어 5개 · 표현 3개 전체 다시 듣고 따라 말하기' },
+      { key:'d7:1', text:'복습 퀴즈 5문제 다시 풀기' }
+    ] }
+  ];
+}
+function spacedWhen(ds){ const t = todayKey(); if (t === ds) return '오늘 복습할 날!'; return t < ds ? '예정' : '복습해요'; }
+function spacedChecked(date, key){ const m = STORE.spaced[date]; return !!(m && m[key]); }
+function updateSpacedProg(date){
+  const box = document.getElementById('reportSpaced'); if (!box) return;
+  const btns = box.querySelectorAll('[data-check="spaced"][data-date="' + date + '"]');
+  let done = 0; btns.forEach(b => { if (b.classList.contains('on')) done++; });
+  const el = document.getElementById('spacedProg'); if (el) el.textContent = '✔ 복습 체크 ' + done + ' / ' + btns.length + '개';
+}
+function renderSpaced(r){
+  const box = document.getElementById('reportSpaced');
+  if (!r){ box.hidden = true; return; }
+  box.hidden = false;
+  const plan = spacedPlan(r);
+  let total = 0, done = 0;
+  plan.forEach(g => g.items.forEach(it => { total++; if (spacedChecked(r.id, it.key)) done++; }));
+  box.innerHTML =
+    '<div class="sec-head"><span class="sec-ico">🗓️</span><h2>1·3·7일 간격 복습 노트</h2><span class="spacer"></span><span class="count-badge">통화일 ' + esc(r.date) + ' 기준 자동 저장</span></div>' +
+    '<p class="sec-sub">기억이 사라지기 전에 다시 만나요! 체크 상태는 이 기기에 자동 저장돼요.</p>' +
+    '<div class="spaced-grid">' + plan.map(g =>
+      '<div class="spaced-card" data-spaced="' + g.key + '"><div class="spaced-head"><b>' + g.label + '</b><span class="sp-date">' + esc(g.date) + ' (' + weekdayKoOf(g.date) + ')</span><span class="sp-when">' + spacedWhen(g.date) + '</span></div>' +
+      g.items.map(it => { const on = spacedChecked(r.id, it.key); return '<div class="spaced-item"><button type="button" class="spaced-ck' + (on ? ' on' : '') + '" data-check="spaced" data-date="' + esc(r.id) + '" data-key="' + esc(it.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '">✔ 했어요!</button><span>' + esc(it.text) + '</span></div>'; }).join('') +
+      '</div>').join('') + '</div>' +
+    '<div class="spaced-prog" id="spacedProg">✔ 복습 체크 ' + done + ' / ' + total + '개</div>';
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5. 렌더 — 통화 전 예습 (다음 수업 = NEXT_CURRICULUM[0])
+   ══════════════════════════════════════════════════════════════ */
+function prepLesson(){ return NEXT_CURRICULUM[0]; }
+function updateProg(kind, date){
+  const box = kind === 'prepDone' ? document.getElementById('tab-prep') : document.getElementById('tab-review');
+  if (!box) return;
+  const items = box.querySelectorAll('[data-check="' + kind + '"][data-date="' + date + '"]');
+  let done = 0;
+  items.forEach(b => { const on = b.classList.contains('on'); if (on) done++; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  const total = items.length;
+  const txt = box.querySelector('.prog-text');
+  const fill = box.querySelector('.prog-bar i');
+  if (txt) txt.textContent = (kind === 'prepDone' ? '✔ 말해 봤어요 ' : '✔ 따라 했어요 ') + done + ' / ' + total + '개';
+  if (fill) fill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+}
+function findSituation(id){ return PREP_SITUATIONS.filter(s => s.id === id)[0] || PREP_SITUATIONS[0]; }
+function findTone(id){ return PREP_TONES.filter(s => s.id === id)[0] || PREP_TONES[0]; }
+function findLevel(id){ return PREP_LEVELS.filter(s => s.id === id)[0] || PREP_LEVELS[0]; }
+function rehearsalHTML(){
+  const st = prepSettings();
+  const sit = findSituation(st.situation), tone = findTone(st.tone), lvl = findLevel(st.level);
+  const repeatTxt = tone.id === 'slow' ? '아주 천천히 3번' : '또박또박 2번';
+  const paceTxt = tone.id === 'slow' ? '한 박자 쉬고 천천히' : '보통 빠르기';
+  const stepWord = lvl.id === 'sentence'
+    ? '“Can you say ‘' + sit.line + '’? One, two, three!” — 문장을 ' + repeatTxt + ' 이어서 말해요.'
+    : '“Can you say ‘' + sit.mainWord + '’? One, two, three!” — 낱말을 ' + repeatTxt + '. “Yes.”만 하면 “Say it with me: ' + sit.mainWord + ', ' + sit.mainWord + '!”';
+  const steps = [
+    { t:'0~15초', x:'인사: “Good morning! How are you today?” → “I’m happy!” (' + paceTxt + ')' },
+    { t:'15~35초', x:'낱말: ' + stepWord },
+    { t:'35~50초', x:'문장: “' + sit.line + '” (' + sit.lineKo + ') — 아래 🔊 버튼으로 먼저 듣고 따라 말해요.' },
+    { t:'50~60초', x:'선택 질문: “' + sit.choice + '” → “' + sit.answer + '” (' + sit.choiceKo + ')' }
+  ];
+  return '<div class="set-block">' +
+      '<h4>🎛️ 내일 리헤설 설정 — 상황 · 말투 · 난이도</h4>' +
+      '<div style="margin-bottom:10px"><div class="day-sec-k">어떤 상황으로 미리 말해 볼까요?</div><div class="set-row-btns">' +
+        PREP_SITUATIONS.map(s => '<button type="button" class="set-chip' + (s.id === sit.id ? ' on' : '') + '" data-setting="situation" data-value="' + s.id + '" aria-pressed="' + (s.id === sit.id ? 'true' : 'false') + '">' + s.icon + ' ' + esc(s.label) + (s.reco ? ' <span class="set-reco">추천</span>' : '') + '</button>').join('') +
+      '</div></div>' +
+      '<div style="margin-bottom:10px"><div class="day-sec-k">말투는 어떻게?</div><div class="set-row-btns">' +
+        PREP_TONES.map(t => '<button type="button" class="set-chip' + (t.id === tone.id ? ' on' : '') + '" data-setting="tone" data-value="' + t.id + '" aria-pressed="' + (t.id === tone.id ? 'true' : 'false') + '">' + t.icon + ' ' + esc(t.label) + ' <small>' + esc(t.desc) + '</small></button>').join('') +
+      '</div></div>' +
+      '<div><div class="day-sec-k">난이도는 어떻게?</div><div class="set-row-btns">' +
+        PREP_LEVELS.map(l => '<button type="button" class="set-chip' + (l.id === lvl.id ? ' on' : '') + '" data-setting="level" data-value="' + l.id + '" aria-pressed="' + (l.id === lvl.id ? 'true' : 'false') + '">' + l.icon + ' ' + esc(l.label) + ' <small>' + esc(l.desc) + '</small></button>').join('') +
+      '</div></div>' +
+      '<div class="set-summary" id="prepSettingSummary">지금 설정: ' + sit.icon + ' ' + esc(sit.label) + ' · ' + tone.icon + ' ' + esc(tone.label) + ' · ' + lvl.icon + ' ' + esc(lvl.label) + (sit.id !== 'winter' ? ' <small style="font-weight:700;color:#9aa2b4">(내일 실제 수업 주제는 🧣 겨울 외출 · 날씨예요)</small>' : '') + '</div>' +
+    '</div>' +
+    '<div class="rehearse" id="rehearsalGuide" data-situation="' + sit.id + '" data-tone="' + tone.id + '" data-level="' + lvl.id + '">' +
+      '<div class="rehearse-top"><h4>⏱️ 1분 리헤설 — ' + sit.icon + ' ' + esc(sit.label) + '</h4><span class="rehearse-badge">' + tone.icon + ' ' + esc(tone.label) + '</span><span class="rehearse-badge">' + lvl.icon + ' ' + esc(lvl.label) + '</span></div>' +
+      '<div class="rehearse-line"><div class="rl-t"><b>' + esc(sit.line) + '</b><small>' + esc(sit.lineKo) + ' · 🗣 ' + esc(sit.linePron) + '</small></div>' +
+        '<button type="button" class="listen-btn" data-say="' + esc(sit.say) + '" aria-label="' + esc(sit.line) + ' 듣기">🔊 듣기</button></div>' +
+      '<div class="rehearse-line"><div class="rl-t"><b>' + esc(sit.choice) + '</b><small>' + esc(sit.choiceKo) + '</small></div>' +
+        '<button type="button" class="listen-btn" data-say="' + esc(sit.sayChoice) + '" aria-label="' + esc(sit.choice) + ' 듣기">🔊 듣기</button></div>' +
+      '<ul class="rehearse-steps">' + steps.map(s => '<li><span class="rs-t">' + s.t + '</span><span>' + esc(s.x) + '</span></li>').join('') + '</ul>' +
+    '</div>';
+}
+
+function renderPrep(){
+  const L = prepLesson();
+  const total = L.words.length + L.expressions.length;
+  const dom = document.getElementById('tab-prep');
+  const dateLabel = L.date + ' (' + L.weekday.replace('요일', '') + ') 07:40';
+  const tips = (L.expressions || []).slice(0, 2);
+  dom.innerHTML =
+    '<div class="card warm">' +
+      '<div class="prep-head">' +
+        '<div class="sec-head" style="margin-bottom:0"><span class="sec-ico">📞</span><h2>통화 전 미리 해 보기 (예습)</h2></div>' +
+        '<span class="prep-when">다음 통화 · ' + esc(dateLabel) + '</span>' +
+      '</div>' +
+      '<p class="sec-sub" style="margin-top:8px">내일 아침 영어 선생님과 만날 ' + L.icon + ' <b>' + esc(L.theme) + '</b> 단어 5개와 짧은 문장 3개예요. 먼저 들어 보고, 한 번 말해 봐요!</p>' +
+      '<div class="prog-row"><span class="prog-text">✔ 말해 봤어요 0 / ' + total + '개</span><div class="prog-bar"><i></i></div></div>' +
+      '<div class="sec-head" style="margin-bottom:8px"><span class="sec-ico">🔤</span><h2 style="font-size:19px">핵심 단어 5개</h2></div>' +
+      '<div class="word-grid">' + L.words.map(w => wordCardHTML(w, 'prepDone', L.date)).join('') + '</div>' +
+      '<div class="sec-head" style="margin:16px 0 8px"><span class="sec-ico">💬</span><h2 style="font-size:19px">짧은 표현 3개</h2></div>' +
+      '<div class="expr-list">' + L.expressions.map((e, i) => exprCardHTML(e, i, 'prepDone', L.date)).join('') + '</div>' +
+    '</div>' +
+    '<div class="card sky">' +
+      '<div class="sec-head"><span class="sec-ico">🎤</span><h2>미리 한 번 말해 보기 · 1분 리헤설</h2><span class="spacer"></span><span class="count-badge">🔊 듣고 → 따라 말하고 → ✔ 누르기</span></div>' +
+      rehearsalHTML() +
+      '<div class="tip-grid" style="margin-top:12px">' + tips.map(e => '<div class="tip-card"><span class="t-k">선생님이 이렇게 물어봐요</span><b>' + esc(e.en) + '</b><small>' + esc(e.ko) + '</small></div>').join('') + '</div>' +
+      '<p class="sec-sub" style="margin:12px 0 0">🌟 다 말해 봤으면 내일 아침 7:40 통화에서 선생님께 크게 들려주세요! “Can you say ‘coat’? One, two, three!”</p>' +
+    '</div>';
+  updateProg('prepDone', L.date);
+  document.getElementById('flowPrepSub').textContent = L.date.slice(5).replace('-', '/') + ' ' + L.weekday.replace('요일', '') + ' · ' + L.theme;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   6. 렌더 — 통화 후 복습 + 복습 퀴즈
+   ══════════════════════════════════════════════════════════════ */
+let QUIZ = { date: null, idx: 0, answered: {}, firstTry: {}, triedWrong: {}, fb: '', fbKind: '', showHint: false, lastPick: -1 };
+function resetQuizState(date){ return { date: date, idx: 0, answered: {}, firstTry: {}, triedWrong: {}, fb: '', fbKind: '', showHint: false, lastPick: -1, spokeIdx: -1 }; }
+function reviewReport(){ return REPORTS[0]; }
+function quizListOf(date){ return REVIEW_QUIZZES[date] || []; }
+
+function renderReview(){
+  const r = reviewReport();
+  const qz = quizListOf(r.id);
+  const total = r.words.length + r.expressions.length;
+  const prev = STORE.quiz[r.id];
+  const dom = document.getElementById('tab-review');
+  dom.innerHTML =
+    '<div class="card mint">' +
+      '<div class="prep-head">' +
+        '<div class="sec-head" style="margin-bottom:0"><span class="sec-ico">🔁</span><h2>복습해 볼까요?</h2></div>' +
+        '<span class="prep-when">직전 수업 · ' + esc(r.date) + ' (' + esc(r.weekday.replace('요일', '')) + ') ' + r.icon + '</span>' +
+      '</div>' +
+      '<p class="sec-sub" style="margin-top:8px">어제 배운 단어 5개와 표현 3개를 다시 들어 보고, 선생님처럼 따라 말해 봐요. 다 했으면 ✔ 따라 했어요!를 눌러요.</p>' +
+      '<div class="prog-row"><span class="prog-text">✔ 따라 했어요 0 / ' + total + '개</span><div class="prog-bar mint"><i></i></div></div>' +
+      '<div class="sec-head" style="margin-bottom:8px"><span class="sec-ico">🔤</span><h2 style="font-size:19px">복습 단어 5개</h2></div>' +
+      '<div class="word-grid">' + r.words.map(w => wordCardHTML(w, 'reviewDone', r.id)).join('') + '</div>' +
+      '<div class="sec-head" style="margin:16px 0 8px"><span class="sec-ico">💬</span><h2 style="font-size:19px">복습 표현 3개</h2></div>' +
+      '<div class="expr-list">' + r.expressions.map((e, i) => exprCardHTML(e, i, 'reviewDone', r.id)).join('') + '</div>' +
+    '</div>' +
+    '<div class="quiz-card" id="quizCard" data-date="' + esc(r.id) + '">' +
+      '<div class="quiz-top"><h3>🎯 복습 퀴즈</h3><span class="quiz-step" id="quizStep"></span>' +
+      (prev ? '<span class="count-badge" id="quizPrev">지난번 ' + (prev.total || qz.length) + '개 중 ' + (prev.firstTry || 0) + '개 한 번에 맞혔어요</span>' : '') +
+      '</div>' +
+      '<div id="quizBody"></div>' +
+    '</div>';
+  updateProg('reviewDone', r.id);
+  QUIZ = resetQuizState(r.id);
+  renderQuiz();
+}
+
+function quizDoneCount(){ return Object.keys(QUIZ.answered).length; }
+function renderQuiz(){
+  const list = quizListOf(QUIZ.date);
+  const body = document.getElementById('quizBody');
+  const step = document.getElementById('quizStep');
+  if (!body) return;
+  if (!list.length){ body.innerHTML = '<p class="sec-sub">이번 주 복습 퀴즈는 준비 중이에요.</p>'; if (step) step.textContent = ''; return; }
+  if (QUIZ.idx >= list.length){
+    const n = list.length;
+    const first = list.filter(q => QUIZ.firstTry[q.id]).length;
+    if (step) step.textContent = '완료!';
+    body.innerHTML =
+      '<div class="quiz-result" data-quiz-result="1">' +
+        '<div class="qr-emoji" aria-hidden="true">' + (first === n ? '🏆' : '🎉') + '</div>' +
+        '<h4>복습 퀴즈 완료! ' + n + '문제 중 ' + first + '문제를 한 번에 맞혔어요!</h4>' +
+        '<p>' + (first === n ? '모두 한 번에 맞혔어요! 정말 멋져요! ⭐⭐⭐' : '틀린 문제도 다시 해 봤으니 이제 다 알아요! ⭐⭐') + '</p>' +
+        '<div class="qr-actions no-print">' +
+          '<button type="button" class="next-btn" data-quiz-restart="1">🔁 다시 풀기</button>' +
+          '<button type="button" class="ghost-btn" data-goto="prep">📞 내일 예습 보러 가기 →</button>' +
+        '</div>' +
+      '</div>';
+    return;
+  }
+  const q = list[QUIZ.idx];
+  const solved = !!QUIZ.answered[q.id];
+  const idxAtSchedule = QUIZ.idx;
+  if (step) step.textContent = (QUIZ.idx + 1) + ' / ' + list.length + ' 문제';
+  const promptHtml = esc(q.prompt).replace(/_{2,}/g, '<span class="blank"></span>');
+  let html = '';
+  if (q.kind === 'listen'){
+    html += '<div class="quiz-say"><button type="button" class="listen-btn" data-quiz-say="' + esc(q.say) + '">🔊 다시 듣기</button></div>';
+  }
+  html += '<div class="quiz-prompt">' + promptHtml + '</div>';
+  html += '<div class="quiz-choices" role="group" aria-label="보기">' + q.choices.map((c, i) => {
+    let cls = 'choice-btn';
+    if (QUIZ.lastPick === i && QUIZ.fbKind === 'ok') cls += ' right';
+    if (QUIZ.lastPick === i && QUIZ.fbKind === 'no') cls += ' wrong';
+    return '<button type="button" class="' + cls + '" data-choice="' + i + '"' + (solved ? ' disabled' : '') + '>' + esc(c) + '</button>';
+  }).join('') + '</div>';
+  html += '<div class="quiz-tools no-print">' +
+    '<button type="button" class="hint-toggle" data-quiz-hint="1" aria-expanded="' + (QUIZ.showHint ? 'true' : 'false') + '">💡 뜻 보기</button>' +
+    (q.kind === 'listen' ? '<span class="sec-sub" style="margin:0">소리를 듣고 골라요!</span>' : '') +
+    '</div>';
+  html += '<div class="quiz-hint" id="quizHint"' + (QUIZ.showHint ? '' : ' hidden') + '>💡 ' + esc(q.hint) + '</div>';
+  html += '<div class="quiz-fb' + (QUIZ.fbKind ? ' ' + QUIZ.fbKind : '') + '" id="quizFb" aria-live="polite">' + esc(QUIZ.fb) + '</div>';
+  html += '<div class="quiz-next no-print">' + (solved ? '<button type="button" class="next-btn" data-quiz-next="1">' + (QUIZ.idx + 1 >= list.length ? '결과 보기 🎉' : '다음 문제 ▶') + '</button>' : '') + '</div>';
+  body.innerHTML = html;
+  if (q.kind === 'listen' && !solved && !QUIZ.fb && QUIZ.spokeIdx !== QUIZ.idx){
+    QUIZ.spokeIdx = QUIZ.idx;
+    setTimeout(() => { try{ if (QUIZ.idx === idxAtSchedule) speakEn(q.say); }catch(e){} }, 260);
+  }
+}
+
+function quizPick(i){
+  const list = quizListOf(QUIZ.date);
+  const q = list[QUIZ.idx]; if (!q || QUIZ.answered[q.id]) return;
+  const picked = q.choices[i];
+  if (picked === q.answer){
+    QUIZ.answered[q.id] = true;
+    if (!QUIZ.triedWrong[q.id]) QUIZ.firstTry[q.id] = true;
+    QUIZ.fb = '🎉 맞았어요! Great job!'; QUIZ.fbKind = 'ok'; QUIZ.lastPick = i;
+    renderQuiz();
+    if (QUIZ.idx + 1 >= list.length){
+      const first = list.filter(x => QUIZ.firstTry[x.id]).length;
+      STORE.quiz[QUIZ.date] = { total: list.length, firstTry: first, at: Date.now() };
+      saveStore();
+    }
+  } else {
+    QUIZ.triedWrong[q.id] = true;
+    QUIZ.fb = '🤔 다시 한 번 해 볼까요? 천천히 들어 보세요!'; QUIZ.fbKind = 'no'; QUIZ.lastPick = i;
+    renderQuiz();
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   7. 렌더 — 다음 수업 커리큘럼 (1주 로드맵)
+   ══════════════════════════════════════════════════════════════ */
+function renderCurriculum(){
+  const dom = document.getElementById('tab-curriculum');
+  const dayCards = NEXT_CURRICULUM.map((L, li) => {
+    const wordsHTML = L.words.map(w =>
+      '<div class="day-word"><span aria-hidden="true" style="font-size:22px">' + w.emoji + '</span><span class="dw-t"><b>' + esc(w.en) + '</b><small>' + esc(w.ko) + ' · <i>' + esc(w.pron) + '</i></small></span>' +
+      '<button type="button" class="mini-say" data-say="' + esc(w.en) + '" aria-label="' + esc(w.en) + ' 듣기">🔊</button></div>').join('');
+    const exprHTML = L.expressions.map(e =>
+      '<div class="day-expr"><span class="de-t"><b>' + esc(e.en) + '</b><small>' + esc(e.ko) + ' · 🗣 ' + esc(e.pron) + '</small></span>' +
+      '<button type="button" class="listen-btn" data-say="' + esc(e.say || e.en.replace(/[’]/g, "'")) + '" aria-label="' + esc(e.en) + ' 듣기">🔊 듣기</button></div>').join('');
+    return '<article class="day-card' + (L.isNext ? ' next' : '') + '" data-lesson="' + esc(L.date) + '">' +
+      '<div class="day-head"><div class="day-ico" aria-hidden="true">' + L.icon + '</div>' +
+        '<div class="day-title"><div class="d-date">' + esc(L.date) + ' (' + esc(L.weekday.replace('요일', '')) + ')' + (L.isNext ? ' · 다음 수업' : '') + '</div>' +
+        '<h3>' + esc(L.theme) + '</h3><small>' + esc(L.themeEn) + '</small></div>' +
+        (L.isNext ? '<span class="pill pill-orange">📞 다음 통화 07:40</span>' : '<span class="count-badge">단어 5개</span>') +
+      '</div>' +
+      '<div class="day-review">🔁 워밍업 복습: ' + esc(L.review) + '</div>' +
+      '<div><div class="day-sec-k">🔤 오늘의 단어 5개</div><div class="day-words">' + wordsHTML + '</div></div>' +
+      '<div><div class="day-sec-k">💬 핵심 표현 ' + L.expressions.length + '개</div><div class="day-exprs">' + exprHTML + '</div></div>' +
+      '<div class="day-guide"><h4>🎯 수업 진행 가이드 (선생님·부모님용)</h4><ul>' + L.guide.map(g => '<li>' + esc(g) + '</li>').join('') + '</ul>' +
+        '<p class="sec-sub" style="margin:6px 0 0">🗣 발음 팁: ' + esc(L.pronTip) + '</p></div>' +
+    '</article>';
+  }).join('');
+  dom.innerHTML =
+    '<div class="card yellow">' +
+      '<div class="sec-head"><span class="sec-ico">🗺️</span><h2>다음 수업 커리큘럼 · 1주 로드맵</h2><span class="spacer"></span><span class="count-badge">12-28 월 ~ 01-01 금 · 5일</span></div>' +
+      '<p class="sec-sub">매일 겹치지 않는 새 주제 · 단어 5개 · 핵심 표현 2~3개로 구성했어요. “Yes.”로만 답하던 따라 말하기는 <b>짧은 박자</b>와 <b>A/B 선택 질문</b>으로 이끌어 주세요.</p>' +
+      '<ul class="tips-list">' + CURRICULUM_TIPS.map(t => '<li><b>' + esc(t.k) + ' — ' + esc(t.b) + '</b>' + esc(t.s) + '</li>').join('') + '</ul>' +
+    '</div>' +
+    '<div class="day-list">' + dayCards + '</div>';
+}
+
+/* ══════════════════════════════════════════════════════════════
+   8. 탭 전환 · 이벤트
+   ══════════════════════════════════════════════════════════════ */
+const TABS = ['report', 'prep', 'review', 'curriculum'];
+let currentTab = 'report';
+function showTab(name, updateHash){
+  if (TABS.indexOf(name) < 0) name = 'report';
+  currentTab = name;
+  TABS.forEach(t => {
+    const p = document.getElementById('tab-' + t);
+    const b = document.getElementById('tabBtn-' + t);
+    const on = (t === name);
+    if (p) p.hidden = !on;
+    if (b) b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if (updateHash){ try{ history.replaceState(null, '', '#' + name); }catch(e){ try{ location.hash = name; }catch(_e){} } }
+  if (name === 'review' && !document.getElementById('quizBody')) renderReview();
+  try{ window.scrollTo({ top: 0, behavior: 'auto' }); }catch(e){}
+}
+
+document.addEventListener('click', function(e){
+  const tb = e.target.closest('.tab-btn');
+  if (tb){ showTab(tb.dataset.tab, true); return; }
+  const g = e.target.closest('[data-goto]');
+  if (g){ showTab(g.dataset.goto, true); return; }
+  const sp = e.target.closest('[data-say]');
+  if (sp){ speakEn(sp.dataset.say, sp); return; }
+  const qs = e.target.closest('[data-quiz-say]');
+  if (qs){ speakEn(qs.dataset.quizSay, qs); return; }
+  const ck = e.target.closest('[data-check]');
+  if (ck){
+    const kind = ck.dataset.check, date = ck.dataset.date, key = ck.dataset.key;
+    const on = !ck.classList.contains('on');
+    setChecked(kind, date, key, on);
+    ck.classList.toggle('on', on);
+    ck.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (kind === 'spaced'){ updateSpacedProg(date); return; }
+    updateProg(kind, date);
+    return;
+  }
+  const setb = e.target.closest('[data-setting]');
+  if (setb){
+    setPrepSetting(setb.dataset.setting, setb.dataset.value);
+    renderPrep();
+    return;
+  }
+  const cho = e.target.closest('[data-choice]');
+  if (cho && cho.closest('#quizBody')){ quizPick(Number(cho.dataset.choice)); return; }
+  if (e.target.closest('[data-quiz-hint]')){
+    QUIZ.showHint = !QUIZ.showHint; renderQuiz();
+    return;
+  }
+  if (e.target.closest('[data-quiz-next]')){
+    QUIZ.idx++; QUIZ.fb = ''; QUIZ.fbKind = ''; QUIZ.lastPick = -1; QUIZ.showHint = false;
+    renderQuiz();
+    return;
+  }
+  if (e.target.closest('[data-quiz-restart]')){
+    QUIZ = resetQuizState(QUIZ.date);
+    const prev = document.getElementById('quizPrev'); if (prev) prev.remove();
+    renderQuiz();
+    return;
+  }
+  const rbtn = e.target.closest('[data-report]');
+  if (rbtn){ selectedReportId = rbtn.dataset.report; renderReport(); return; }
+});
+
+document.getElementById('btnPrint').addEventListener('click', function(){ try{ window.print(); }catch(e){} });
+window.addEventListener('hashchange', function(){
+  const h = (location.hash || '').replace('#', '');
+  if (TABS.indexOf(h) >= 0 && h !== currentTab) showTab(h, false);
+});
+
+/* ══════════════════════════════════════════════════════════════
+   9. 시작
+   ══════════════════════════════════════════════════════════════ */
+renderReport();
+renderPrep();
+renderReview();
+renderCurriculum();
+const initHash = (location.hash || '').replace('#', '');
+showTab(TABS.indexOf(initHash) >= 0 ? initHash : 'report', false);
+
+/* 테스트·디버그용 핸들 */
+window.EnglishReport = {
+  reports: () => JSON.parse(JSON.stringify(REPORTS)),
+  curriculum: () => JSON.parse(JSON.stringify(NEXT_CURRICULUM)),
+  quizzes: () => JSON.parse(JSON.stringify(REVIEW_QUIZZES)),
+  store: () => JSON.parse(JSON.stringify(STORE)),
+  prepSettings: () => JSON.parse(JSON.stringify(prepSettings())),
+  spacedPlan: (id) => JSON.parse(JSON.stringify(spacedPlan(reportById(id || REPORTS[0].id)))),
+  tab: () => currentTab,
+  showTab: (name) => showTab(name, true),
+  quiz: () => JSON.parse(JSON.stringify(QUIZ)),
+  speakEn: (t) => speakEn(t)
+};
+})();
+</script>
+</body>
+</html>

@@ -1795,6 +1795,34 @@ body.mompop-open{overflow:hidden}
   .rec-book{font-size:14px;padding:6px 10px;margin-bottom:8px}
 }
 </style>
+<style id="morning-words-style">
+/* ═══════════ 🌅 아침영어 단어 연습 모달 (S.morningWords 슬롯 + 복습·예습 단어 팩) ═══════════ */
+.mw-card{width:min(620px,100%)}
+.mw-sub{margin:2px 0 10px;font-size:14px;font-weight:800;color:#66708a;line-height:1.5}
+.mw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mw-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;padding:6px 8px;border-radius:16px;background:#f6f8fc;border:2px solid #e7ebf4;font-weight:900;font-size:14.5px;color:#5d6780;line-height:1.25;text-align:center}
+.mw-tab small{font-size:11.5px;font-weight:800;color:#8b95a8}
+.mw-tab.on{background:linear-gradient(160deg,#ff9a55,#ff7a3c);border-color:#e86f30;color:#fff;box-shadow:0 5px 12px rgba(232,111,48,.25)}
+.mw-tab.on small{color:rgba(255,255,255,.9)}
+.mw-list{display:flex;flex-direction:column;gap:8px;max-height:min(56vh,520px);overflow-y:auto;padding:2px}
+.mw-word{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #f0ede5;border-radius:18px;padding:8px 10px 8px 14px}
+.mw-word .mw-t{flex:1 1 auto;min-width:0}
+.mw-word b{display:block;font-size:23px;font-weight:900;color:#232838;line-height:1.2;overflow-wrap:anywhere}
+.mw-word small{display:block;font-size:13.5px;font-weight:800;color:#6f7890;margin-top:1px}
+.mw-word small i{font-style:normal;color:#9aa2b5}
+.mw-say{min-height:48px;padding:8px 13px;border-radius:14px;background:#e3faf1;border:2px solid #bdebd9;color:#0d8f68;font-weight:900;font-size:15.5px;flex:0 0 auto}
+.mw-say:active{transform:scale(.96)}
+.mw-ck{min-height:48px;padding:8px 12px;border-radius:14px;background:#fff;border:2px solid #e4e8f1;color:#7d869b;font-weight:900;font-size:14px;flex:0 0 auto}
+.mw-ck.on{background:linear-gradient(160deg,#ffd772,#ffc24d);border-color:#f2b32c;color:#6a4a00}
+.mw-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.mw-prog{font-size:13.5px;font-weight:900;color:#7d869b}
+.mw-foot .btn{min-height:48px;padding:8px 18px;font-size:16px;border-radius:15px}
+@media (max-width:420px){
+  .mw-word{flex-wrap:wrap}
+  .mw-word .mw-t{flex:1 1 100%}
+  .mw-say,.mw-ck{flex:1 1 120px}
+}
+</style>
 </head>
 <body>
 <div id="app">
@@ -1846,6 +1874,7 @@ body.mompop-open{overflow:hidden}
         <div class="panel links-panel">
           <div class="panel-h"><h2>🔗 바로가기</h2></div>
           <div class="chips" id="homeChips">
+            <button class="chip" id="btnMorningWords" type="button"><b>🌅</b>아침영어 단어</button>
             <a class="chip" href="ten-blocks.html"><b>🧱</b>수모형 놀이터</a>
           </div>
           <div class="chips more-chips" id="homeChipsMore" hidden>
@@ -2101,6 +2130,17 @@ body.mompop-open{overflow:hidden}
       <button class="mp-snd" id="mpSnd" type="button">🔊 소리 듣기</button>
       <button class="mp-ok" id="mpOk" type="button">🙋 네, 알겠어요!</button>
       <div class="mp-tip">누르면 엄마한테 ‘확인했어요’ 하고 알려 줘요</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 🌅 아침영어 단어 연습 (복습 + 예습) ═══════════ -->
+  <div class="modal" id="morningWordsModal" hidden>
+    <div class="modal-card mw-card" role="dialog" aria-modal="true" aria-label="아침영어 단어 연습">
+      <div class="set-head"><h3>🌅 아침영어 단어 연습</h3><button class="x-btn" id="mwClose" type="button" aria-label="닫기">✕</button></div>
+      <p class="mw-sub">🔁 어제 배운 단어는 복습하고, 📞 내일 배울 단어는 미리 들어 봐요!</p>
+      <div class="mw-tabs" id="mwTabs" role="tablist" aria-label="아침영어 단어 팩 선택"></div>
+      <div class="mw-list" id="mwList"></div>
+      <div class="mw-foot"><span class="mw-prog" id="mwProg"></span><button class="btn primary" id="mwDone" type="button">다 봤어요!</button></div>
     </div>
   </div>
 
@@ -9463,18 +9503,58 @@ const MORNING_WORD_KO = {
   'run':'달리다', 'jump':'뛰다', 'eat':'먹다', 'drink':'마시다', 'play':'놀다', 'sleep':'자다', 'smile':'웃다',
   'candy':'사탕', 'cake':'케이크', 'balloon':'풍선', 'gift':'선물', 'morning':'아침', 'night':'밤',
   'day':'날', 'sky':'하늘', 'sea':'바다', 'mountain':'산', 'river':'강', 'house':'집', 'door':'문',
-  'window':'창문', 'chair':'의자', 'table':'탁자', 'bed':'침대', 'hand':'손', 'foot':'발', 'eye':'눈', 'ear':'귀', 'nose':'코', 'mouth':'입'
+  'window':'창문', 'chair':'의자', 'table':'탁자', 'bed':'침대', 'hand':'손', 'foot':'발', 'eye':'눈', 'ear':'귀', 'nose':'코', 'mouth':'입',
+  'sunday':'일요일', 'breakfast':'아침 식사', 'warm':'따뜻한', 'coat':'코트', 'hat':'모자'
 };
 const MORNING_WORD_PAD = ['apple', 'dog', 'cat', 'sun', 'book', 'star', 'fish', 'rain', 'milk', 'bear'];
+/* 🌅 아침영어 단어 팩 (2026-12-27 복습 + 2026-12-28 예습) — 예습 → 통화 → 복습 흐름.
+   날짜별 내장 팩이라 S.morningWords가 비어 있어도 오늘 날짜 팩이 있으면 바로 연결된다.
+   (2026-12-27은 복습 5개 + 내일 예습 5개를 합쳐 복습+예습, 2026-12-28은 새 수업 단어 5개) */
+const MORNING_WORD_PACKS = [
+  { date:'2026-12-27', kind:'review', icon:'🔁', label:'복습', sub:'일요일 아침 · 가족', words:[
+    { en:'Sunday', ko:'일요일', pron:'썬데이' },
+    { en:'morning', ko:'아침', pron:'모닝' },
+    { en:'breakfast', ko:'아침 식사', pron:'브렉퍼스트' },
+    { en:'family', ko:'가족', pron:'패밀리' },
+    { en:'happy', ko:'행복한 · 기쁜', pron:'해피' }
+  ] },
+  { date:'2026-12-28', kind:'prep', icon:'📞', label:'예습', sub:'겨울 외출 · 날씨', words:[
+    { en:'cold', ko:'추운', pron:'콜드' },
+    { en:'warm', ko:'따뜻한', pron:'웜' },
+    { en:'coat', ko:'코트 · 외투', pron:'코트' },
+    { en:'hat', ko:'모자', pron:'햇' },
+    { en:'snow', ko:'눈', pron:'스노우' }
+  ] }
+];
+const MORNING_PRACTICE_KEY = 'haeyuli.morningWordPractice.v1';
+let MWP = (function(){ try{ const o = JSON.parse(localStorage.getItem(MORNING_PRACTICE_KEY) || 'null'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } })();
+let mwTabDate = '';
+function mwSave(){ try{ localStorage.setItem(MORNING_PRACTICE_KEY, JSON.stringify(MWP)); }catch(e){} }
+function mwPack(dateStr){ return MORNING_WORD_PACKS.filter(p => p.date === dateStr)[0] || null; }
+function mwDefaultPackFor(ds){
+  const todayPack = mwPack(ds);
+  if (!todayPack) return null;
+  let words = todayPack.words.map(w => w.en);
+  if (todayPack.kind === 'review'){
+    const nextPack = MORNING_WORD_PACKS.filter(p => p.kind === 'prep' && ordinalOf(p.date) === ordinalOf(ds) + 1)[0];
+    if (nextPack) words = words.concat(nextPack.words.map(w => w.en));
+  }
+  return words.length ? { date:ds, words:words, at:0, builtin:true } : null;
+}
 function morningWordsFresh(){
+  const today = dateKey();
   const mw = S && S.morningWords;
-  if (!mw || !Array.isArray(mw.words) || !mw.words.length) return null;
-  const ds = String(mw.date || '');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return null;
-  const diff = ordinalOf(dateKey()) - ordinalOf(ds);
-  if (diff < 0 || diff > 2) return null;
-  const clean = mw.words.map(w => String(w == null ? '' : w).trim()).filter(Boolean);
-  return clean.length ? { date:ds, words:clean, at:Number(mw.at) || 0 } : null;
+  if (mw && Array.isArray(mw.words) && mw.words.length){
+    const ds = String(mw.date || '');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(ds)){
+      const diff = ordinalOf(today) - ordinalOf(ds);
+      if (diff >= 0 && diff <= 2){
+        const clean = mw.words.map(w => String(w == null ? '' : w).trim()).filter(Boolean);
+        if (clean.length) return { date:ds, words:clean, at:Number(mw.at) || 0, source:'stored' };
+      }
+    }
+  }
+  return mwDefaultPackFor(today);
 }
 function setMorningWords(words, dateStr){
   const arr = (Array.isArray(words) ? words : [words]).map(w => String(w == null ? '' : w).trim()).filter(Boolean).slice(0, 12);
@@ -9483,6 +9563,40 @@ function setMorningWords(words, dateStr){
   saveState();
   return S.morningWords;
 }
+function mwCount(pack){ let d = 0; const m = MWP[pack.date] || {}; pack.words.forEach(w => { if (m[w.en]) d++; }); return d; }
+function mwDefaultTabDate(){
+  const today = dateKey();
+  if (mwPack(today)) return today;
+  const prep = MORNING_WORD_PACKS.filter(p => p.kind === 'prep')[0];
+  if (prep) return prep.date;
+  const rev = MORNING_WORD_PACKS.filter(p => p.kind === 'review').slice(-1)[0];
+  return rev ? rev.date : ((MORNING_WORD_PACKS[0] && MORNING_WORD_PACKS[0].date) || '');
+}
+function renderMorningWords(){
+  const tabs = $('#mwTabs'), list = $('#mwList'), prog = $('#mwProg');
+  if (!tabs || !list) return;
+  if (!mwTabDate || !mwPack(mwTabDate)) mwTabDate = mwDefaultTabDate();
+  tabs.innerHTML = MORNING_WORD_PACKS.map(p => {
+    const on = p.date === mwTabDate;
+    return '<button type="button" class="mw-tab' + (on ? ' on' : '') + '" role="tab" data-mwtab="' + p.date + '" aria-selected="' + (on ? 'true' : 'false') + '">' + p.icon + ' ' + escHtml(p.label) + ' · ' + p.date.slice(5).replace('-', '/') + '<small>' + escHtml(p.sub) + ' · ' + mwCount(p) + '/' + p.words.length + '</small></button>';
+  }).join('');
+  const pack = mwPack(mwTabDate);
+  if (!pack){ list.innerHTML = ''; if (prog) prog.textContent = ''; return; }
+  const doneMap = MWP[pack.date] || {};
+  list.innerHTML = pack.words.map(w => {
+    const on = !!doneMap[w.en];
+    return '<div class="mw-word" data-mw="' + escHtml(w.en) + '"><span class="mw-t"><b>' + escHtml(w.en) + '</b><small>' + escHtml(w.ko) + ' · 🗣 <i>' + escHtml(w.pron) + '</i></small></span>' +
+      '<button type="button" class="mw-say" data-mwsay="' + escHtml(w.en) + '" aria-label="' + escHtml(w.en) + ' 듣기">🔊 듣기</button>' +
+      '<button type="button" class="mw-ck' + (on ? ' on' : '') + '" data-mwcheck="' + escHtml(w.en) + '" data-mwdate="' + pack.date + '" aria-pressed="' + (on ? 'true' : 'false') + '">✔ ' + (pack.kind === 'prep' ? '말해 봤어요!' : '따라 했어요!') + '</button></div>';
+  }).join('');
+  if (prog) prog.textContent = pack.icon + ' ' + pack.label + ' ' + mwCount(pack) + ' / ' + pack.words.length + '개 완료';
+}
+function openMorningWords(dateStr){
+  mwTabDate = (dateStr && mwPack(dateStr)) ? dateStr : mwDefaultTabDate();
+  renderMorningWords();
+  const m = $('#morningWordsModal'); if (m) m.hidden = false;
+}
+function closeMorningWords(){ const m = $('#morningWordsModal'); if (m) m.hidden = true; }
 function buildMorningWordQuestion(mw, wd, round){
   const words = (mw && mw.words) ? mw.words.slice() : [];
   if (!words.length) return null;
@@ -11483,6 +11597,22 @@ function setMoreOpen(on){
   const br = document.querySelector('.bottom-row'); if (br) br.classList.toggle('more-open', moreOpen);
 }
 $('#btnMoreToggle').addEventListener('click', () => setMoreOpen(!moreOpen));
+/* 🌅 아침영어 단어 연습 모달 — 복습(12-27) + 예습(12-28) 단어 듣기·체크 */
+$('#btnMorningWords').addEventListener('click', () => openMorningWords());
+$('#morningWordsModal').addEventListener('click', e => {
+  if (e.target === $('#morningWordsModal') || e.target.closest('#mwClose') || e.target.closest('#mwDone')){ closeMorningWords(); return; }
+  const tab = e.target.closest('.mw-tab');
+  if (tab && tab.dataset.mwtab){ mwTabDate = tab.dataset.mwtab; renderMorningWords(); return; }
+  const sp = e.target.closest('[data-mwsay]');
+  if (sp){ speak(sp.dataset.mwsay, 'en'); return; }
+  const ck = e.target.closest('[data-mwcheck]');
+  if (ck){
+    const d = ck.dataset.mwdate, w = ck.dataset.mwcheck;
+    if (!MWP[d]) MWP[d] = {};
+    if (MWP[d][w]) delete MWP[d][w]; else MWP[d][w] = 1;
+    mwSave(); renderMorningWords(); return;
+  }
+});
 $('#videoModal').addEventListener('click', e => {
   if (e.target === $('#videoModal')){ closeVideoModal(); return; }
   if (e.target.closest('#vidClose')){ closeVideoModal(); return; }
@@ -11780,7 +11910,10 @@ window.PadStudy = {
   flow: () => ({ mode:FLOW.mode, wd:FLOW.wd, idx:FLOW.idx, total:FLOW.total, correct:FLOW.correct, locked:FLOW.locked,
     list: FLOW.list.map(q => ({ sub:q.__sub, type:q.type, q:q.q, ans:q.ans, choices:(q.choices || []).slice(), retry:!!q.__retry, morning:!!q.__morning, writeText:q.writeText || '' })) }),
   setMorningWords: (words, dateStr) => setMorningWords(words, dateStr),
-  morningWords: () => JSON.parse(JSON.stringify(S.morningWords || null)),
+  morningWords: () => JSON.parse(JSON.stringify(morningWordsFresh() || null)),
+  morningPacks: () => JSON.parse(JSON.stringify(MORNING_WORD_PACKS)),
+  morningPractice: () => JSON.parse(JSON.stringify(MWP)),
+  openMorningWords: (dateStr) => openMorningWords(dateStr),
   addWrong: (item) => addWrongPoolItem(item),
   wrongPool: () => JSON.parse(JSON.stringify(S.wrongPool || [])),
   setWrongPool: (list) => { S.wrongPool = (Array.isArray(list) ? list : []).filter(w => w && typeof w === 'object').slice(0, WRONG_POOL_MAX); saveState(); return S.wrongPool.length; },
