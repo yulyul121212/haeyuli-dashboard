@@ -8551,10 +8551,10 @@ function markBookReadNow(book, reason){
 /* ══════════════ 3. 상태 저장 ══════════════ */
 const LS = 'haeyuli.padstudy.v1';
 function emptyProg(){ return { korea:0, math:0, english:0, quiz:0, phonics:0 }; }
-function emptyCache(){ return { valid:0, stars:0, money:0, led:{}, study:{}, tama:null }; }
+function emptyCache(){ return { valid:0, stars:0, money:0, led:{}, study:{}, padDays:{}, tama:null }; }
 function emptyWardrobe(){ return { owned:{}, equipped:{ hat:'', top:'', glasses:'', acc:'' } }; }
 function defaultState(){
-  return { v:2, code:'', fam:{ lastSync:0, err:'' }, prog:emptyProg(), days:{}, awards:{}, read:{}, bookLog:{}, bookStamps:{}, bookMarks:{}, coins:0, wardrobe:emptyWardrobe(), ntfy:{ topic:'', on:true, at:0 }, cache:emptyCache(), wrongPool:[], morningWords:null };
+  return { v:2, code:'', fam:{ lastSync:0, err:'' }, prog:emptyProg(), days:{}, undoAt:{}, awards:{}, read:{}, bookLog:{}, bookStamps:{}, bookMarks:{}, coins:0, wardrobe:emptyWardrobe(), ntfy:{ topic:'', on:true, at:0 }, cache:emptyCache(), wrongPool:[], morningWords:null };
 }
 function loadState(){
   try {
@@ -8568,6 +8568,8 @@ function loadState(){
       st.prog = Object.assign(emptyProg(), (o.prog && typeof o.prog === 'object') ? o.prog : {});
       st.days = (o.days && typeof o.days === 'object') ? o.days : {};
       st.awards = (o.awards && typeof o.awards === 'object') ? o.awards : {};
+      /* 오늘 학습을 되돌린 시각(그날 padDone:false 를 올릴 때만 쓴다) */
+      st.undoAt = (o.undoAt && typeof o.undoAt === 'object' && !Array.isArray(o.undoAt)) ? o.undoAt : {};
       st.read = (o.read && typeof o.read === 'object') ? o.read : {};
       st.bookLog = (o.bookLog && typeof o.bookLog === 'object') ? o.bookLog : {};
       st.bookStamps = (o.bookStamps && typeof o.bookStamps === 'object') ? o.bookStamps : {};
@@ -8621,14 +8623,41 @@ function dateStrOfWdInWeek(wd){
   return dateKey(d);
 }
 function weekKeyFor(satDateStr){ return 'padstudy|week|' + satDateStr + '|1000'; }
+/* 가족 문서에서 '패드학습을 끝낸 날'만 뽑는다 (기기가 달라도 출석 도장판에 보이게 · 2026-12-30)
+   · simpleHw.days[날짜].padDone === true — 패드학습이 합의한 공용 스키마(2026-12-19)
+   · 같은 날 padDone === false(완료 되돌림)가 있으면 그 날은 빼 준다
+   · simpleHw 가 비어 있어도 용돈 내역의 rid "padstudy|YYYY-MM-DD|all1000"(그날 학습 전부 완료 보상)은 확실한 기록이라 함께 센다
+   · 용돈 내역 전체 사본이라 다른 개인 기록은 읽지 않는다 */
+function padDoneDaysFromDoc(doc){
+  const out = {}, off = {};
+  if (!doc || typeof doc !== 'object') return out;
+  const sh = (doc.simpleHw && typeof doc.simpleHw === 'object' && !Array.isArray(doc.simpleHw)) ? doc.simpleHw : null;
+  const days = (sh && sh.days && typeof sh.days === 'object' && !Array.isArray(sh.days)) ? sh.days : {};
+  Object.keys(days).forEach(d => {
+    const r = days[d];
+    if (!r || typeof r !== 'object') return;
+    if (r.padDone === true || (typeof r.padDone === 'number' && r.padDone > 0) || r.padStudy === true || r.pad === true) out[d] = 1;
+    else if (r.padDone === false || r.padDone === 0) off[d] = 1;
+  });
+  const log = (doc.money && Array.isArray(doc.money.log)) ? doc.money.log : [];
+  log.forEach(e => {
+    const m = /^padstudy\|(\d{4}-\d{2}-\d{2})\|all1000$/.exec(String((e && e.rid) || ''));
+    if (m && /^\d{4}-\d{2}-\d{2}$/.test(m[1])) out[m[1]] = 1;
+  });
+  Object.keys(off).forEach(d => { if (off[d]) delete out[d]; });
+  return out;
+}
 function attendedDays(){
   const set = {};
   Object.keys(S.days || {}).forEach(d => {
     const day = S.days[d];
     if (day && (day.done || Object.keys(day).some(k => day[k] && day[k].done))) set[d] = 1;
   });
-  if (S.code && S.cache && S.cache.valid && S.cache.study){
-    Object.keys(S.cache.study).forEach(d => { if (Number(S.cache.study[d]) > 0) set[d] = 1; });
+  if (S.code && S.cache && S.cache.valid){
+    const st = S.cache.study || {};
+    Object.keys(st).forEach(d => { if (Number(st[d]) > 0) set[d] = 1; });
+    const pd = S.cache.padDays || {};
+    Object.keys(pd).forEach(d => { if (pd[d]) set[d] = 1; });
   }
   return set;
 }
@@ -10243,6 +10272,7 @@ function finishWholeDay(){
   const dayRec = Object.assign({}, prev, { done:1, at: Date.now(), wd: wd, rounds: Object.assign({}, rounds), total: FLOW.total, first: FLOW.correct, learnMode: isSunday ? 'sunday' : 'base' });
   if (isPhonicsDay) dayRec.phonicsStep = phStep;
   S.days[today] = dayRec;
+  if (S.undoAt) delete S.undoAt[today];
   const key = 'padstudy|' + today + '|all1000';
   let reward = false;
   if (!S.awards[key]){
@@ -10727,29 +10757,38 @@ async function syncCodeInner(manual){
     if (applied.length) out.money = money;   /* 용돈만 올린다 */
     /* 📚 오늘의 학습지 완료 → 가족 문서 simpleHw.days[YYYY-MM-DD].padDone (참외 확정 스키마 · 2026-12-19)
        simpleHw: { v:1, days: { "YYYY-MM-DD": { padDone:true, padAt:<ms>, padTotal:20, padFirst:<n>, padWd:<0~6>, padBy:"pad-study" } } }
-       오늘 완료했으면 padDone:true + padAt(ms)를 기록하고, 완료를 되둘렸으면 padDone:false 로 바꾼다.
-       다른 날짜·다른 필드는 받은 그대로 보존한다. */
+       · 이 기기에서 완료한 날은 오늘뿐 아니라 지난 날도 함께 올린다 — 그날엔 인터넷이 없어 나중에 동기화해도
+         출석 도장판·부모 페이지가 그 날을 출석으로 셀 수 있게 (2026-12-30)
+       · 오늘 padDone:false 는 ‘이 기기에서 되돌렸을 때’(S.undoAt[오늘])만 올린다 — 다른 기기에서 완료한 기록을 지우지 않게
+       · 다른 날짜·다른 앱의 필드는 받은 그대로 보존한다. */
     const todayKey = dateKey();
-    const todayRec = (S.days && S.days[todayKey]) || null;
     const shIn = (out.simpleHw && typeof out.simpleHw === 'object' && !Array.isArray(out.simpleHw)) ? out.simpleHw : {};
     const shDays = (shIn.days && typeof shIn.days === 'object' && !Array.isArray(shIn.days)) ? Object.assign({}, shIn.days) : {};
+    let shChanged = false;
+    Object.keys(S.days || {}).forEach(d => {
+      const rec = S.days[d];
+      if (!rec || !rec.done || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      const cur = (shDays[d] && typeof shDays[d] === 'object') ? shDays[d] : {};
+      const recAt = Number(rec.at) || 0;
+      if (cur.padDone === true && Number(cur.padAt) === recAt) return;
+      if (cur.padDone === false && Number(cur.padUndoneAt) > recAt) return;
+      const wd = (typeof rec.wd === 'number') ? rec.wd : new Date(d + 'T12:00:00').getDay();
+      shDays[d] = Object.assign({}, cur, {
+        padDone: true, padAt: recAt || Date.now(),
+        padTotal: Number(rec.total) || 20, padFirst: Number(rec.first) || 0, padWd: wd,
+        padBy: 'pad-study'   /* 참외 확정 스키마(2026-12-19 09:13) 그대로 */
+      });
+      shChanged = true;
+    });
+    const undAt = (S.undoAt && Number(S.undoAt[todayKey])) || 0;
     const curPad = (shDays[todayKey] && typeof shDays[todayKey] === 'object') ? shDays[todayKey] : {};
-    if (todayRec && todayRec.done){
-      const recAt = Number(todayRec.at) || Date.now();
-      if (curPad.padDone !== true || Number(curPad.padAt) !== recAt){
-        shDays[todayKey] = Object.assign({}, curPad, {
-          padDone: true, padAt: recAt,
-          padTotal: Number(todayRec.total) || 20, padFirst: Number(todayRec.first) || 0,
-          padWd: (typeof todayRec.wd === 'number' ? todayRec.wd : new Date().getDay()),
-          padBy: 'pad-study'   /* 참외 확정 스키마(2026-12-19 09:13) 그대로 */
-        });
-        const dks = Object.keys(shDays).sort(); while (dks.length > 120) delete shDays[dks.shift()];
-        shIn.v = 1; shIn.days = shDays; shIn.updatedAt = Date.now();
-        out.simpleHw = shIn;
-        changed = true;
-      }
-    } else if (curPad.padDone === true){
-      shDays[todayKey] = Object.assign({}, curPad, { padDone: false, padUndoneAt: Date.now() });
+    const todayDone = !!(S.days && S.days[todayKey] && S.days[todayKey].done);
+    if (!todayDone && curPad.padDone === true && undAt && undAt >= (Number(curPad.padAt) || 0)){
+      shDays[todayKey] = Object.assign({}, curPad, { padDone: false, padUndoneAt: undAt });
+      shChanged = true;
+    }
+    if (shChanged){
+      const dks = Object.keys(shDays).sort(); while (dks.length > 120) delete shDays[dks.shift()];
       shIn.v = 1; shIn.days = shDays; shIn.updatedAt = Date.now();
       out.simpleHw = shIn;
       changed = true;
@@ -10796,6 +10835,7 @@ async function syncCodeInner(manual){
       money: Number((out.money || mIn).piggy) || 0,
       led: (out.sled && typeof out.sled === 'object' && !Array.isArray(out.sled)) ? out.sled : {},
       study: (out.study && typeof out.study === 'object' && !Array.isArray(out.study)) ? out.study : {},
+      padDays: padDoneDaysFromDoc(out),
       tama: out.tama || null
     };
     saveState();
@@ -11568,6 +11608,8 @@ function undoToday(){
     S.prog.phonics = Math.max(0, Number(day.phonicsStep) - 1);
   }
   delete S.days[today];
+  S.undoAt = (S.undoAt && typeof S.undoAt === 'object') ? S.undoAt : {};
+  S.undoAt[today] = Date.now();
   saveState();
   renderHome();
   if (isSettingsOpen()) renderHwList();
